@@ -1,28 +1,10 @@
 import { create } from "zustand";
 import { toast } from "@/stores/toast-store";
 
-export type CartLine = {
-  id: string;
-  variantId: string;
-  productSlug: string;
-  name: string;
-  sku: string;
-  size: string;
-  color: string;
-  imagePublicId?: string;
-  unitPrice: number;
-  mrp: number;
-  quantity: number;
-  lineTotal: number;
-  /** Set when the price or availability changed since the item was added. */
-  notice?: string;
-};
+import type { CartLineView, CartView } from "@/modules/cart/types";
 
-export type CartView = {
-  lines: CartLine[];
-  itemCount: number;
-  subtotal: number;
-};
+export type CartLine = CartLineView;
+export type { CartView };
 
 type State = {
   cart: CartView | null;
@@ -33,6 +15,8 @@ type State = {
   add: (variantId: string, quantity?: number) => Promise<boolean>;
   setQuantity: (lineId: string, quantity: number) => Promise<void>;
   remove: (lineId: string) => Promise<void>;
+  applyCoupon: (code: string) => Promise<boolean>;
+  removeCoupon: () => Promise<void>;
 };
 
 async function call(
@@ -94,6 +78,19 @@ export const useCartStore = create<State>((set) => {
     remove: async (lineId) => {
       set({ busy: true });
       apply(await call(`/items/${lineId}`, { method: "DELETE" }));
+      set({ busy: false });
+    },
+    applyCoupon: async (code) => {
+      set({ busy: true });
+      const ok = apply(
+        await call("/coupon", { method: "POST", body: JSON.stringify({ code }) }),
+      );
+      set({ busy: false });
+      return ok;
+    },
+    removeCoupon: async () => {
+      set({ busy: true });
+      apply(await call("/coupon", { method: "DELETE" }));
       set({ busy: false });
     },
   };

@@ -2,33 +2,45 @@
 
 import { motion } from "motion/react";
 import { Heart } from "lucide-react";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { toast } from "@/stores/toast-store";
+import { useWishlistStore } from "@/stores/wishlist-store";
 
-/**
- * UI state only for now; saving to the wishlist API arrives with the shopping
- * engine (Milestone 5). `onChange` is the hook for that.
- */
+/** Heart toggle. Saved state comes from the server for signed-in visitors. */
 export function WishlistButton({
   className,
   label,
-  onChange,
+  productId,
 }: {
   className?: string;
   label: string;
-  onChange?: (saved: boolean) => void;
+  productId?: string;
 }) {
-  const [saved, setSaved] = useState(false);
+  const router = useRouter();
+  const { ids, load, toggle } = useWishlistStore();
+  useEffect(() => {
+    void load();
+  }, [load]);
+  const saved = productId ? ids.has(productId) : false;
+
+  async function onClick() {
+    if (!productId) return;
+    const r = await toggle(productId);
+    if (r === "login") {
+      toast.info("Sign in to save outfits to your wishlist");
+      router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+    } else if (r === "saved") toast.success("Saved to wishlist");
+  }
+
   return (
     <motion.button
       type="button"
       aria-pressed={saved}
       aria-label={saved ? `Remove ${label} from wishlist` : `Save ${label} to wishlist`}
       whileTap={{ scale: 0.85 }}
-      onClick={() => {
-        setSaved(!saved);
-        onChange?.(!saved);
-      }}
+      onClick={onClick}
       className={cn(
         "bg-surface/90 text-wine shadow-soft hover:bg-surface inline-flex size-10 items-center justify-center rounded-full backdrop-blur",
         className,

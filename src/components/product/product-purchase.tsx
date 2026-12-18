@@ -12,10 +12,12 @@ import { useCartStore } from "@/stores/cart-store";
 import type { VariantDTO } from "@/modules/catalogue/types";
 
 export function ProductPurchase({
+  productId,
   name,
   variants,
   madeToOrder,
 }: {
+  productId: string;
   name: string;
   variants: VariantDTO[];
   madeToOrder: boolean;
@@ -195,7 +197,11 @@ export function ProductPurchase({
             {added ? "Added to bag" : "Add to bag"}
           </motion.span>
         </Button>
-        <WishlistButton label={name} className="border-line size-12 border" />
+        <WishlistButton
+          productId={productId}
+          label={name}
+          className="border-line size-12 border"
+        />
       </div>
     </div>
   );

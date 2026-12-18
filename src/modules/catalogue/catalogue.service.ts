@@ -58,11 +58,15 @@ const emptyResult = (page: number, pageSize: number): ProductListResult => ({
   totalPages: 0,
 });
 
-export async function listProducts(query: ListQuery): Promise<ProductListResult> {
+export async function listProducts(
+  query: ListQuery,
+  opts: { productIds?: Types.ObjectId[] } = {},
+): Promise<ProductListResult> {
   await connectToDatabase();
   const { page, limit } = query;
 
   const match: Record<string, unknown> = { status: "PUBLISHED" };
+  if (opts.productIds) match._id = { $in: opts.productIds };
   if (query.q) match.$text = { $search: query.q };
   if (query.category) {
     const ids = await categoryIdsWithDescendants(query.category);

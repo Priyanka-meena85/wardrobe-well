@@ -23,3 +23,7 @@ export {
 } from "./inventory-movement.model";
 export { PurchaseOrderModel, type PurchaseOrder } from "./purchase-order.model";
 export { ProductionOrderModel, type ProductionOrder } from "./production-order.model";
+export { CartModel, type Cart } from "./cart.model";
+export { WishlistModel, type Wishlist } from "./wishlist.model";
+export { CouponModel, type Coupon } from "./coupon.model";
+export { CouponRedemptionModel, type CouponRedemption } from "./coupon-redemption.model";

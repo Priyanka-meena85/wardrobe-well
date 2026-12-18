@@ -5,6 +5,10 @@
 import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
 import { SYSTEM_ROLES } from "../src/modules/auth/permissions";
 import {
+  CartModel,
+  CouponModel,
+  CouponRedemptionModel,
+  WishlistModel,
   InventoryBalanceModel,
   InventoryMovementModel,
   InventoryReservationModel,
@@ -43,6 +47,10 @@ async function main() {
     InventoryMovementModel,
     PurchaseOrderModel,
     ProductionOrderModel,
+    CartModel,
+    WishlistModel,
+    CouponModel,
+    CouponRedemptionModel,
   ];
   for (const model of models) {
     await model.createCollection().catch((e: { codeName?: string }) => {

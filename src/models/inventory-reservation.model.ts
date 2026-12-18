@@ -28,7 +28,11 @@ inventoryReservationSchema.index({ referenceType: 1, referenceId: 1, status: 1 }
 inventoryReservationSchema.index({ status: 1, expiresAt: 1 });
 inventoryReservationSchema.index(
   { idempotencyKey: 1, variantId: 1, balanceId: 1 },
-  { unique: true, partialFilterExpression: { idempotencyKey: { $type: "string" } } },
+  {
+    unique: true,
+    // Only live holds count: once released or committed the same key may reserve again.
+    partialFilterExpression: { idempotencyKey: { $type: "string" }, status: "ACTIVE" },
+  },
 );
 
 export type InventoryReservation = InferSchemaType<typeof inventoryReservationSchema> & {

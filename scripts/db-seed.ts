@@ -12,6 +12,7 @@ import {
 } from "../src/modules/cms/content";
 import {
   CatalogueCollectionModel,
+  CouponModel,
   InventoryBalanceModel,
   WarehouseModel,
   CategoryModel,
@@ -218,6 +219,7 @@ async function main() {
       {},
       { $pull: { productIds: { $in: ids } } },
     );
+    await CouponModel.deleteMany({ description: "sample" });
     const res = await ProductModel.deleteMany({ _id: { $in: ids } });
     console.log(`removed ${res.deletedCount} sample products`);
     return;
@@ -261,6 +263,21 @@ async function main() {
       },
     },
     { upsert: true, returnDocument: "after" },
+  );
+
+  await CouponModel.updateOne(
+    { code: "WELCOME10" },
+    {
+      $setOnInsert: {
+        description: "sample",
+        type: "PERCENT",
+        value: 1000,
+        maxDiscount: 50_000,
+        perUserLimit: 1,
+        status: "ACTIVE",
+      },
+    },
+    { upsert: true },
   );
 
   for (const s of SAMPLES) {

@@ -134,6 +134,7 @@ async function ProductContent({
               ) : null}
             </div>
             <ProductPurchase
+              productId={product.id}
               name={product.name}
               variants={product.variants}
               madeToOrder={product.isMadeToOrderAvailable}

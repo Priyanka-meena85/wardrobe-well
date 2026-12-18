@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
+import { CartBootstrap } from "@/components/cart/cart-bootstrap";
 import { Toaster } from "@/components/ui/toast";
 
 /**
@@ -12,6 +13,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       {children}
+      <CartBootstrap />
       <Toaster />
     </MotionConfig>
   );

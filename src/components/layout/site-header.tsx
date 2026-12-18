@@ -1,4 +1,5 @@
-import { Heart, Search, ShoppingBag, User } from "lucide-react";
+import { HeaderCartLink } from "@/components/cart/header-cart-link";
+import { Heart, Search, User } from "lucide-react";
 import Link from "next/link";
 import { mainNav, siteConfig } from "@/config/site";
 import { MegaMenu } from "./mega-menu";
@@ -50,9 +51,7 @@ export function SiteHeader() {
           >
             <Heart className="size-5" />
           </Link>
-          <Link href="/cart" aria-label="Shopping bag" className={iconLink}>
-            <ShoppingBag className="size-5" />
-          </Link>
+          <HeaderCartLink className={iconLink} />
         </div>
       </div>
     </header>

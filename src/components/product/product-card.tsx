@@ -64,7 +64,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           </div>
         </Link>
       </article>
-      <WishlistButton label={product.name} className="absolute top-3 right-3" />
+      <WishlistButton
+        productId={product.id}
+        label={product.name}
+        className="absolute top-3 right-3"
+      />
       <QuickView slug={product.slug} name={product.name} />
     </TiltCard>
   );
