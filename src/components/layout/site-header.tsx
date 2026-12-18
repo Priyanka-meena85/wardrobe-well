@@ -21,8 +21,8 @@ export function SiteHeader() {
           className="mr-auto lg:mr-8"
           aria-label={`${siteConfig.name}, home`}
         >
-          <span className="font-display text-wine text-2xl font-semibold tracking-wide sm:text-3xl">
-            wardrobe well
+          <span className="font-display text-wine text-xl font-semibold tracking-wider sm:text-2xl">
+            HOUSE OF D&apos;SEEHRA
           </span>
         </Link>
         <nav aria-label="Primary" className="mr-auto hidden items-center gap-7 lg:flex">

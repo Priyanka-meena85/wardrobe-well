@@ -9,12 +9,13 @@ const productMediaSchema = new Schema(
     /** Optional: tie an image to a colour variant. */
     variantId: { type: Schema.Types.ObjectId, ref: "ProductVariant" },
     type: { type: String, enum: MEDIA_TYPES, default: "IMAGE" },
-    /** Cloudinary public ID, e.g. wardrobewell/products/abc123. */
+    /** Cloudinary public ID (e.g. wardrobewell/products/abc123) or local /images/... asset path. */
     publicId: {
       type: String,
       required: true,
       trim: true,
-      match: /^[A-Za-z0-9][A-Za-z0-9_\-/]{0,200}$/,
+      match:
+        /^(?:\/images\/[A-Za-z0-9_\-/]+\.(?:jpg|jpeg|png|webp|avif)|[A-Za-z0-9][A-Za-z0-9_\-/]{0,200})$/,
     },
     alt: { type: String, trim: true, maxlength: 200, default: "" },
     sortOrder: { type: Number, default: 0 },
@@ -25,7 +26,7 @@ const productMediaSchema = new Schema(
 );
 
 productMediaSchema.index({ productId: 1, sortOrder: 1 });
-productMediaSchema.index({ publicId: 1 }, { unique: true });
+productMediaSchema.index({ productId: 1, publicId: 1 }, { unique: true });
 
 export type ProductMedia = InferSchemaType<typeof productMediaSchema> & {
   _id: Types.ObjectId;

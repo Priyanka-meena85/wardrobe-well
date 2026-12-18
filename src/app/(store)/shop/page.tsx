@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/field";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Shop sarees, lehengas, Anarkalis and kurta sets from wardrobe well.",
+  description: "Shop sarees, lehengas, Anarkalis and kurta sets from HOUSE OF D'SEEHRA.",
 };
 
 export default function ShopPage(props: PageProps<"/shop">) {

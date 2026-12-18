@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { formatINR } from "@/lib/money";
 import type { ProductListItem } from "@/modules/catalogue/types";
 
@@ -154,7 +155,7 @@ export function SearchOverlay({ className }: { className?: string }) {
                 }}
               >
                 <label htmlFor="site-search" className="eyebrow">
-                  Search wardrobe well
+                  Search HOUSE OF D&apos;SEEHRA
                 </label>
                 <input
                   id="site-search"
@@ -203,22 +204,20 @@ export function SearchOverlay({ className }: { className?: string }) {
                             className="hover:bg-ivory-dark flex items-center gap-4 p-3 transition-colors"
                           >
                             <div className="bg-ivory-dark relative h-14 w-11 shrink-0 overflow-hidden rounded">
-                              {p.imagePublicId ? (
-                                <CloudImage
-                                  src={p.imagePublicId}
-                                  alt={p.name}
-                                  fill
-                                  sizes="44px"
-                                  className="object-cover"
-                                />
-                              ) : null}
+                              <CloudImage
+                                src={p.imagePublicId ?? localProductFallback(p.slug)}
+                                alt={p.name}
+                                fill
+                                sizes="44px"
+                                className="object-cover"
+                              />
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="font-heading text-ink truncate text-base">
                                 {p.name}
                               </p>
                               <p className="text-ink-muted text-xs">
-                                {p.categoryLabel ?? "wardrobe well"}
+                                {p.categoryLabel ?? "HOUSE OF D'SEEHRA"}
                               </p>
                             </div>
                             <span className="text-wine text-sm font-medium">

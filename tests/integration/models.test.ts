@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { Types } from "mongoose";
-import { ProductModel, ProductVariantModel, UserModel, CategoryModel } from "@/models";
+import {
+  CategoryModel,
+  ProductMediaModel,
+  ProductModel,
+  ProductVariantModel,
+  UserModel,
+} from "@/models";
 import { clearCollections, startTestDatabase, stopTestDatabase } from "./db";
 
 beforeAll(startTestDatabase);
@@ -105,6 +111,28 @@ describe("model constraints", () => {
         color: "Ivory",
         price: { mrp: 100.5, selling: 100 },
       }),
+    ).rejects.toThrow();
+  });
+
+  it("allows shared local product images across products while keeping them unique per product", async () => {
+    const p1 = new Types.ObjectId();
+    const p2 = new Types.ObjectId();
+    await ProductMediaModel.create({
+      productId: p1,
+      publicId: "/images/products/cat-sarees.jpg",
+    });
+    await ProductMediaModel.create({
+      productId: p2,
+      publicId: "/images/products/cat-sarees.jpg",
+    });
+    await expect(
+      ProductMediaModel.create({
+        productId: p1,
+        publicId: "/images/products/cat-sarees.jpg",
+      }),
+    ).rejects.toMatchObject({ code: 11000 });
+    await expect(
+      ProductMediaModel.create({ productId: p1, publicId: "../etc/passwd" }),
     ).rejects.toThrow();
   });
 });

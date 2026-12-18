@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ok, readJson } from "@/lib/api/response";
 import { route } from "@/lib/api/handler";
-import { cloudinaryUrl } from "@/lib/media/cloudinary-url";
+import { cloudinaryUrl, localProductFallback } from "@/lib/media/cloudinary-url";
 import { getPublishedProductBySlug } from "@/modules/catalogue/catalogue.service";
 
 const tryOnSchema = z.object({
@@ -23,8 +23,8 @@ export const POST = route(async (request) => {
     });
   }
 
-  const publicId = product.media[0]?.publicId;
-  const garmentUrl = publicId ? cloudinaryUrl(publicId, { width: 800 }) : null;
+  const publicId = product.media[0]?.publicId ?? localProductFallback(product.slug);
+  const garmentUrl = cloudinaryUrl(publicId, { width: 800 }) ?? null;
   const hasProvider = Boolean(process.env.TRYON_PROVIDER_API_KEY);
 
   return ok({

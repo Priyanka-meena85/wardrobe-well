@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireStaff } from "@/modules/auth/dal";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s | wardrobe well Admin" },
+  title: { default: "Admin", template: "%s | HOUSE OF D'SEEHRA Admin" },
   robots: { index: false, follow: false },
 };
 
@@ -37,9 +37,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         <div className="flex h-16 items-center px-5">
           <Link
             href="/admin/dashboard"
-            className="font-display text-wine text-2xl font-semibold"
+            className="font-display text-wine text-xl font-semibold tracking-wide"
           >
-            wardrobe well
+            HOUSE OF D&apos;SEEHRA
           </Link>
         </div>
         <AdminSidebar />

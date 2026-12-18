@@ -8,7 +8,9 @@ export default defineConfig({
     tsconfigPaths: true,
     alias: {
       // `server-only` throws outside the Next.js server bundle; neutralise it under test.
-      "server-only": fileURLToPath(new URL("./tests/stubs/server-only.ts", import.meta.url)),
+      "server-only": fileURLToPath(
+        new URL("./tests/stubs/server-only.ts", import.meta.url),
+      ),
     },
   },
   test: {

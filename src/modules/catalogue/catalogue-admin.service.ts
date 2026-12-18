@@ -286,6 +286,9 @@ export async function addMedia(productId: string, input: MediaInput) {
   if (!(await ProductModel.exists({ _id: pid })))
     throw new AppError("NOT_FOUND", "Product not found");
   await verifyUploadedImage(input.publicId);
+  if (await ProductMediaModel.exists({ publicId: input.publicId })) {
+    throw new AppError("CONFLICT", "This image is already attached to a product");
+  }
   if (input.variantId) {
     const ok = await ProductVariantModel.exists({
       _id: toObjectId(input.variantId),
@@ -330,7 +333,9 @@ export async function removeMedia(productId: string, mediaId: string) {
     await ProductModel.updateOne({ _id: pid }, { $set: { status: "DRAFT" } });
   }
   // Best effort: the DB row is the source of truth; an orphaned file is harmless.
-  await deleteMedia(doc.publicId).catch(() => undefined);
+  if (!doc.publicId.startsWith("/images/")) {
+    await deleteMedia(doc.publicId).catch(() => undefined);
+  }
 }
 
 export async function reorderMedia(productId: string, order: string[]) {

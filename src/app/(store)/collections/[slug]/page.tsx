@@ -22,11 +22,11 @@ async function resolveCollection(slug: string) {
       slug: doc.slug,
       name: doc.name,
       eyebrow: "Collection",
-      intro: doc.description ?? `Discover ${doc.name} at wardrobe well.`,
+      intro: doc.description ?? `Discover ${doc.name} at HOUSE OF D'SEEHRA.`,
       story: doc.description ? [doc.description] : [],
       seo: {
         title: doc.name,
-        description: doc.description ?? `Shop ${doc.name} at wardrobe well.`,
+        description: doc.description ?? `Shop ${doc.name} at HOUSE OF D'SEEHRA.`,
       },
     };
   } catch {

@@ -114,7 +114,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           </>
         ) : (
           <>
-            New to wardrobe well?{" "}
+            New to HOUSE OF D&apos;SEEHRA?{" "}
             <Link
               href="/register"
               className="text-wine underline-offset-4 hover:underline"

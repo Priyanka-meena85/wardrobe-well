@@ -76,7 +76,7 @@ export function verifyTotp(
   return hit;
 }
 
-export function otpauthUri(secret: string, email: string, issuer = "wardrobe well") {
+export function otpauthUri(secret: string, email: string, issuer = "HOUSE OF D'SEEHRA") {
   const label = encodeURIComponent(`${issuer}:${email}`);
   return `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=${STEP_SECONDS}`;
 }

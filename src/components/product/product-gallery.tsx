@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { X, ZoomIn } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CloudImage } from "@/components/ui/cloud-image";
-import { cloudinaryUrl } from "@/lib/media/cloudinary-url";
+import { cloudinaryUrl, localProductFallback } from "@/lib/media/cloudinary-url";
 import { cn } from "@/lib/utils";
 
 type Img = { publicId: string; alt: string };
@@ -167,7 +167,10 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- full-resolution zoom bypasses the optimiser */}
               <img
-                src={cloudinaryUrl(current.publicId, { width: 1800 })}
+                src={
+                  cloudinaryUrl(current.publicId, { width: 1800 }) ??
+                  localProductFallback(current.publicId)
+                }
                 alt={current.alt || name}
                 className="size-full object-contain transition-transform duration-300"
                 style={{

@@ -268,9 +268,9 @@ export default function HomePage() {
             </h2>
             <div className="text-ink-muted mt-5 max-w-lg space-y-4 leading-relaxed">
               <p>
-                wardrobe well began with a simple belief: the clothes our grandmothers
-                treasured, the weaves, the zari, the hand embroidery, deserve to be worn
-                every day, not only kept for one occasion.
+                HOUSE OF D&apos;SEEHRA began with a simple belief: the clothes our
+                grandmothers treasured, the weaves, the zari, the hand embroidery, deserve
+                to be worn every day, not only kept for one occasion.
               </p>
               <p>
                 We work with weavers and embroiderers across India, choose fabrics that
@@ -311,7 +311,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="border-line bg-surface rounded-lg border p-8">
-            <p className="eyebrow">AI Wardrobe Tools</p>
+            <p className="eyebrow">AI Style Studio</p>
             <h2 className="font-display text-wine mt-2 text-3xl sm:text-4xl">
               Style &amp; Try On Virtually
             </h2>
@@ -349,7 +349,7 @@ export default function HomePage() {
         <SectionHead
           id="gallery"
           eyebrow="Style inspiration"
-          title="The wardrobe well look"
+          title="The HOUSE OF D'SEEHRA look"
         />
         <Stagger className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-6">
           {gallery.map((g) => (

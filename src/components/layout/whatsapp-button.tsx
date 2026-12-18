@@ -5,7 +5,7 @@ export function WhatsAppButton() {
   const num = siteConfig.whatsappNumber.replace(/\D/g, "");
   if (!num) return null;
   const href = `https://wa.me/${num}?text=${encodeURIComponent(
-    "Hello wardrobe well, I would like styling or order assistance.",
+    "Hello HOUSE OF D'SEEHRA, I would like styling or order assistance.",
   )}`;
 
   return (

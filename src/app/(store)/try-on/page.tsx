@@ -3,7 +3,7 @@ import { VirtualTryOn } from "@/components/storefront/virtual-try-on";
 
 export const metadata: Metadata = {
   title: "Virtual Try-On",
-  description: "Preview wardrobe well sarees, lehengas and Anarkalis on your photo.",
+  description: "Preview HOUSE OF D'SEEHRA sarees, lehengas and Anarkalis on your photo.",
 };
 
 export default function TryOnPage() {

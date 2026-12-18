@@ -3,6 +3,7 @@ import { TiltCard } from "@/components/animations/tilt-card";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 import { Badge } from "@/components/ui/badge";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { discountPercent } from "@/lib/money";
 import { QuickView } from "./quick-view";
 import { PriceDisplay } from "./price-display";
@@ -28,34 +29,25 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       <article>
         <Link href={`/products/${product.slug}`} className="block">
           <div className="bg-ivory-dark relative aspect-[4/5] overflow-hidden rounded-lg">
-            {product.imagePublicId ? (
-              <>
+            <>
+              <CloudImage
+                src={product.imagePublicId ?? localProductFallback(product.slug)}
+                alt={product.name}
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                className={`ease-brand object-cover transition-all duration-700 group-hover:scale-105 ${product.secondaryImagePublicId ? "group-hover:opacity-0" : ""}`}
+              />
+              {product.secondaryImagePublicId ? (
                 <CloudImage
-                  src={product.imagePublicId}
-                  alt={product.name}
+                  src={product.secondaryImagePublicId}
+                  alt=""
+                  aria-hidden
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  className={`ease-brand object-cover transition-all duration-700 group-hover:scale-105 ${product.secondaryImagePublicId ? "group-hover:opacity-0" : ""}`}
+                  className="ease-brand object-cover opacity-0 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
                 />
-                {product.secondaryImagePublicId ? (
-                  <CloudImage
-                    src={product.secondaryImagePublicId}
-                    alt=""
-                    aria-hidden
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                    className="ease-brand object-cover opacity-0 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
-                  />
-                ) : null}
-              </>
-            ) : (
-              <div
-                aria-hidden
-                className="from-wine-100 to-ivory-dark font-display text-wine/40 flex size-full items-center justify-center bg-gradient-to-br text-5xl"
-              >
-                ww
-              </div>
-            )}
+              ) : null}
+            </>
             {product.badge ? (
               <Badge tone="gold" className="absolute top-3 left-3">
                 {product.badge}

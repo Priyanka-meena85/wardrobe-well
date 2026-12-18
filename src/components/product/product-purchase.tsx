@@ -178,7 +178,7 @@ export function ProductPurchase({
     }
   }
 
-  const shareText = `Look at ${name} from wardrobe well: ${typeof window !== "undefined" ? window.location.origin : ""}/products/${slug}`;
+  const shareText = `Look at ${name} from HOUSE OF D'SEEHRA: ${typeof window !== "undefined" ? window.location.origin : ""}/products/${slug}`;
 
   return (
     <div className="space-y-6">

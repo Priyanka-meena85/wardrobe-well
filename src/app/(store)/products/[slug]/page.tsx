@@ -15,7 +15,7 @@ import {
 } from "@/components/storefront/recently-viewed";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cloudinaryUrl } from "@/lib/media/cloudinary-url";
+import { cloudinaryUrl, localProductFallback } from "@/lib/media/cloudinary-url";
 import {
   getPublishedProductBySlug,
   listSimilarProducts,
@@ -28,9 +28,10 @@ export async function generateMetadata({
   await connection();
   const product = await getPublishedProductBySlug((await params).slug);
   if (!product) return {};
-  const image = product.media[0]
-    ? cloudinaryUrl(product.media[0].publicId, { width: 1200 })
-    : undefined;
+  const fallbackImage = localProductFallback(product.slug);
+  const image = cloudinaryUrl(product.media[0]?.publicId ?? fallbackImage, {
+    width: 1200,
+  });
   return {
     title: product.seo?.title ?? product.name,
     description: product.seo?.description ?? product.shortDescription,
@@ -70,9 +71,10 @@ async function ProductContent({
     name: product.name,
     description: product.shortDescription ?? product.description,
     sku: product.variants[0]?.sku,
-    image: product.media
-      .map((m) => cloudinaryUrl(m.publicId, { width: 1200 }))
-      .filter(Boolean),
+    image: (product.media.length > 0
+      ? product.media.map((m) => cloudinaryUrl(m.publicId, { width: 1200 }))
+      : [cloudinaryUrl(localProductFallback(product.slug), { width: 1200 })]
+    ).filter(Boolean),
     ...(product.ratingCount > 0
       ? {
           aggregateRating: {
@@ -143,7 +145,11 @@ async function ProductContent({
         />
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
           <ProductGallery
-            images={product.media.map((m) => ({ publicId: m.publicId, alt: m.alt }))}
+            images={
+              product.media.length > 0
+                ? product.media.map((m) => ({ publicId: m.publicId, alt: m.alt }))
+                : [{ publicId: localProductFallback(product.slug), alt: product.name }]
+            }
             name={product.name}
           />
           <div className="space-y-6">

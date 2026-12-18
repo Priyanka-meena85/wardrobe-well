@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { formatINR } from "@/lib/money";
 
 type Detail = {
@@ -93,10 +94,10 @@ export function QuickView({ slug, name }: { slug: string; name: string }) {
                 <X className="size-4" />
               </button>
               <div className="bg-ivory-dark relative aspect-[3/4]">
-                {data?.media[0] ? (
+                {data ? (
                   <CloudImage
-                    src={data.media[0].publicId}
-                    alt={data.media[0].alt || name}
+                    src={data.media[0]?.publicId ?? localProductFallback(slug)}
+                    alt={data.media[0]?.alt || name}
                     fill
                     sizes="(min-width: 640px) 380px, 100vw"
                     className="object-cover"

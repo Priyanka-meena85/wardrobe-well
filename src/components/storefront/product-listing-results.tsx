@@ -8,6 +8,7 @@ import { ProductGrid } from "@/components/product/product-grid";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 import { Badge } from "@/components/ui/badge";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { cn } from "@/lib/utils";
 import type { ProductListItem } from "@/modules/catalogue/types";
 
@@ -60,15 +61,13 @@ export function ProductListingResults({ products }: { products: ProductListItem[
                 href={`/products/${p.slug}`}
                 className="bg-ivory-dark relative aspect-[3/4] w-28 shrink-0 overflow-hidden rounded-md"
               >
-                {p.imagePublicId ? (
-                  <CloudImage
-                    src={p.imagePublicId}
-                    alt={p.name}
-                    fill
-                    sizes="112px"
-                    className="object-cover"
-                  />
-                ) : null}
+                <CloudImage
+                  src={p.imagePublicId ?? localProductFallback(p.slug)}
+                  alt={p.name}
+                  fill
+                  sizes="112px"
+                  className="object-cover"
+                />
               </Link>
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">

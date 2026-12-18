@@ -42,7 +42,9 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         >
           <div className="bg-ivory shadow-soft flex w-[85%] max-w-sm flex-col p-6">
             <div className="flex items-center justify-between">
-              <span className="font-display text-wine text-2xl">wardrobe well</span>
+              <span className="font-display text-wine text-xl font-semibold tracking-wider">
+                HOUSE OF D&apos;SEEHRA
+              </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}

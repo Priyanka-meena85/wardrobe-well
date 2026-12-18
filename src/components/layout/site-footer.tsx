@@ -14,13 +14,13 @@ export function SiteFooter() {
     <footer className="bg-wine-deep text-ivory mt-24">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <p className="font-display text-3xl">wardrobe well</p>
+          <p className="font-display text-3xl tracking-wide">HOUSE OF D&apos;SEEHRA</p>
           <p className="font-display text-gold-light mt-1 text-lg italic">
             {siteConfig.tagline}
           </p>
           <p className="text-ivory/75 mt-4 max-w-xs text-sm leading-relaxed">
-            About wardrobe well: an Indian women’s ethnic fashion house built on heritage
-            weaves, honest craft and considered fits. Designed and made in India.
+            About HOUSE OF D&apos;SEEHRA: an Indian women’s ethnic fashion house built on
+            heritage weaves, honest craft and considered fits. Designed and made in India.
           </p>
           <NewsletterForm />
           {socialLinks.length > 0 ? (

@@ -4,13 +4,13 @@
  * so header, footer and mobile nav share one definition.
  */
 export const siteConfig = {
-  name: "wardrobe well",
+  name: "HOUSE OF D'SEEHRA",
   tagline: "Tradition, Reimagined.",
   description:
-    "wardrobe well is an Indian women's ethnic fashion house: sarees, lehengas, Anarkalis and made-to-measure occasionwear, crafted with heritage techniques.",
+    "HOUSE OF D'SEEHRA is an Indian women's ethnic fashion house: sarees, lehengas, Anarkalis and made-to-measure occasionwear, crafted with heritage techniques.",
   locale: "en_IN",
   currency: "INR",
-  supportEmail: "care@wardrobewell.in",
+  supportEmail: "care@houseofdseehra.in",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919800000000",
   announcement: "Complimentary shipping across India on orders above ₹2,999",
   /** Rotating announcement bar messages. Keep offers factual: update when a real offer ends. */

@@ -6,7 +6,7 @@ import { journalPosts } from "@/modules/cms/content";
 
 export const metadata: Metadata = {
   title: "Journal",
-  description: "Style guides and stories from the wardrobe well house.",
+  description: "Style guides and stories from HOUSE OF D'SEEHRA.",
 };
 
 export default function JournalPage() {
@@ -15,7 +15,7 @@ export default function JournalPage() {
       <PageHero
         eyebrow="The House"
         title="Journal"
-        intro="Style guides and stories from wardrobe well."
+        intro="Style guides and stories from HOUSE OF D'SEEHRA."
         crumbs={[{ label: "Home", href: "/" }, { label: "Journal" }]}
       />
       <Stagger className="container-page grid gap-6 py-12 md:grid-cols-3">

@@ -30,7 +30,11 @@ const LOCAL_FALLBACKS = [
 
 export function localProductFallback(key: string): string {
   const lower = key.toLowerCase();
-  if (lower.includes("saree") || lower.includes("banarasi") || lower.includes("kanjivaram"))
+  if (
+    lower.includes("saree") ||
+    lower.includes("banarasi") ||
+    lower.includes("kanjivaram")
+  )
     return "/images/products/cat-sarees.jpg";
   if (lower.includes("lehenga") || lower.includes("bridal"))
     return "/images/products/cat-lehengas.jpg";
@@ -59,10 +63,9 @@ export function cloudinaryUrl(
     quality?: string;
   } = {},
 ): string | undefined {
-  if (publicId.startsWith("/")) return publicId;
-  if (!cloudName || !PUBLIC_ID_PATTERN.test(publicId)) {
-    return localProductFallback(publicId);
-  }
+  if (publicId.startsWith("/images/")) return publicId;
+  if (!PUBLIC_ID_PATTERN.test(publicId)) return undefined;
+  if (!cloudName) return localProductFallback(publicId);
   const t = ["f_auto", `q_${opts.quality ?? "auto"}`];
   if (opts.width) t.push(`w_${Math.round(opts.width)}`);
   if (opts.height) t.push(`h_${Math.round(opts.height)}`);
@@ -80,7 +83,7 @@ export function cloudinaryLoader({
   width: number;
   quality?: number;
 }) {
-  if (src.startsWith("/")) return src;
+  if (src.startsWith("/images/")) return src;
   return (
     cloudinaryUrl(src, { width, quality: quality ? String(quality) : "auto" }) ??
     localProductFallback(src)

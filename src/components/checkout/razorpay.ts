@@ -56,7 +56,7 @@ export async function openRazorpay(
       order_id: intent.providerOrderId,
       amount: intent.amount,
       currency: intent.currency,
-      name: "wardrobe well",
+      name: "HOUSE OF D'SEEHRA",
       description: "Your order",
       prefill,
       theme: { color: "#315B82" },

@@ -59,7 +59,7 @@ const serverEnvSchema = z.object({
 
   /** Email (Resend). Without a key, emails are not sent and stay queued. */
   RESEND_API_KEY: z.string().min(1).optional(),
-  /** e.g. "wardrobe well <orders@yourdomain.com>": the domain must be verified in Resend. */
+  /** e.g. "HOUSE OF D'SEEHRA <orders@yourdomain.com>": the domain must be verified in Resend. */
   EMAIL_FROM: z.string().min(3).optional(),
   /** WhatsApp Business Cloud API. Business-initiated messages must use pre-approved templates. */
   WHATSAPP_TOKEN: z.string().min(1).optional(),
@@ -83,7 +83,7 @@ const serverEnvSchema = z.object({
   AI_MODEL: z.string().min(1).default("claude-sonnet-5-5"),
 
   /** Printed on tax invoices. Placeholders until the business details are confirmed. */
-  SELLER_NAME: z.string().default("wardrobe well"),
+  SELLER_NAME: z.string().default("HOUSE OF D'SEEHRA"),
   SELLER_GSTIN: z.string().optional(),
   SELLER_ADDRESS: z.string().default(""),
   /** State the goods ship from; decides CGST+SGST versus IGST. */

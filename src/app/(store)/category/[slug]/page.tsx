@@ -22,12 +22,14 @@ async function resolveCategory(slug: string) {
       slug: doc.slug,
       name: doc.name,
       tagline: "Curated Category",
-      intro: doc.description ?? `Explore ${doc.name} crafted by wardrobe well.`,
+      intro: doc.description ?? `Explore ${doc.name} crafted by HOUSE OF D'SEEHRA.`,
       subcategories: [] as string[],
       seo: {
         title: doc.seo?.title ?? doc.name,
         description:
-          doc.seo?.description ?? doc.description ?? `Shop ${doc.name} at wardrobe well.`,
+          doc.seo?.description ??
+          doc.description ??
+          `Shop ${doc.name} at HOUSE OF D'SEEHRA.`,
       },
     };
   } catch {

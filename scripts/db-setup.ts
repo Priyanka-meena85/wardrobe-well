@@ -40,6 +40,7 @@ import {
   ProductVariantModel,
   RoleModel,
   SessionModel,
+  SupportTicketModel,
   UserModel,
 } from "../src/models";
 
@@ -67,6 +68,7 @@ async function main() {
     AuditLogModel,
     NotificationModel,
     RateLimitModel,
+    SupportTicketModel,
     NewsletterSubscriberModel,
     CampaignModel,
     BackInStockModel,

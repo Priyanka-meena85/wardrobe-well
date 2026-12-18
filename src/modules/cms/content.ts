@@ -17,7 +17,7 @@ export const categories: CategoryContent[] = [
     seo: {
       title: "Sarees",
       description:
-        "Shop silk, georgette and handcrafted sarees for weddings, festivals and every day at wardrobe well.",
+        "Shop silk, georgette and handcrafted sarees for weddings, festivals and every day at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -147,7 +147,7 @@ export const categories: CategoryContent[] = [
     seo: {
       title: "Kurtis",
       description:
-        "Shop cotton, mulmul and handcrafted kurtis for work and everyday wear at wardrobe well.",
+        "Shop cotton, mulmul and handcrafted kurtis for work and everyday wear at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -199,7 +199,7 @@ export const categories: CategoryContent[] = [
     seo: {
       title: "Accessories",
       description:
-        "Embroidered potlis, clutches and ethnic accessories curated by wardrobe well.",
+        "Embroidered potlis, clutches and ethnic accessories curated by HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -212,7 +212,7 @@ export const categories: CategoryContent[] = [
     seo: {
       title: "Custom-Stitched Outfits",
       description:
-        "Ethnic outfits tailored to your exact measurements and produced to order at wardrobe well.",
+        "Ethnic outfits tailored to your exact measurements and produced to order at HOUSE OF D'SEEHRA.",
     },
   },
 ];
@@ -273,7 +273,7 @@ export const collections: CollectionContent[] = [
     seo: {
       title: "Wedding Trousseau",
       description:
-        "Bridal lehengas, zardozi sarees and reception outfits at wardrobe well.",
+        "Bridal lehengas, zardozi sarees and reception outfits at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -287,7 +287,7 @@ export const collections: CollectionContent[] = [
     seo: {
       title: "Limited Edition",
       description:
-        "Small-batch artisan weaves and embroidered occasionwear at wardrobe well.",
+        "Small-batch artisan weaves and embroidered occasionwear at HOUSE OF D'SEEHRA.",
     },
   },
 ];
@@ -298,7 +298,7 @@ export const infoPages: InfoPage[] = [
     title: "Our Story",
     eyebrow: "The House",
     intro:
-      "wardrobe well is an Indian women's ethnic fashion house. Tradition, Reimagined.",
+      "HOUSE OF D'SEEHRA is an Indian women's ethnic fashion house. Tradition, Reimagined.",
     status: "published",
     sections: [
       {
@@ -312,7 +312,7 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "Our Story",
       description:
-        "wardrobe well: an independent Indian women's ethnic fashion house. Tradition, Reimagined.",
+        "HOUSE OF D'SEEHRA: an independent Indian women's ethnic fashion house. Tradition, Reimagined.",
     },
   },
   {
@@ -338,7 +338,7 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "Craftsmanship",
       description:
-        "The fabric, embroidery and finishing standards behind every wardrobe well piece.",
+        "The fabric, embroidery and finishing standards behind every HOUSE OF D'SEEHRA piece.",
     },
   },
   {
@@ -369,7 +369,7 @@ export const infoPages: InfoPage[] = [
     ],
     seo: {
       title: "Size Guide",
-      description: "How to measure yourself and choose the right wardrobe well size.",
+      description: "How to measure yourself and choose the right HOUSE OF D'SEEHRA size.",
     },
   },
   {
@@ -387,7 +387,8 @@ export const infoPages: InfoPage[] = [
     ],
     seo: {
       title: "Customisation & Alterations",
-      description: "Made-to-measure, alterations and special requests at wardrobe well.",
+      description:
+        "Made-to-measure, alterations and special requests at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -406,7 +407,7 @@ export const infoPages: InfoPage[] = [
     ],
     seo: {
       title: "Shipping & Delivery",
-      description: "Delivery information for wardrobe well orders.",
+      description: "Delivery information for HOUSE OF D'SEEHRA orders.",
     },
   },
   {
@@ -425,7 +426,7 @@ export const infoPages: InfoPage[] = [
     ],
     seo: {
       title: "Returns & Exchanges",
-      description: "Return, exchange and refund policy for wardrobe well.",
+      description: "Return, exchange and refund policy for HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -441,7 +442,7 @@ export const infoPages: InfoPage[] = [
         ],
       },
     ],
-    seo: { title: "Contact", description: "Contact wardrobe well customer care." },
+    seo: { title: "Contact", description: "Contact HOUSE OF D'SEEHRA customer care." },
   },
   {
     slug: "faq",
@@ -481,7 +482,7 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "FAQs",
       description:
-        "Answers on sizing, orders, payment, delivery, returns and fabric care at wardrobe well.",
+        "Answers on sizing, orders, payment, delivery, returns and fabric care at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -514,14 +515,14 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "Privacy policy",
       description:
-        "How wardrobe well collects, uses and protects your personal information.",
+        "How HOUSE OF D'SEEHRA collects, uses and protects your personal information.",
     },
   },
   {
     slug: "terms",
     title: "Terms & conditions",
     eyebrow: "Legal",
-    intro: "The terms that apply when you shop with wardrobe well.",
+    intro: "The terms that apply when you shop with HOUSE OF D'SEEHRA.",
     status: "draft",
     sections: [
       {
@@ -545,7 +546,7 @@ export const infoPages: InfoPage[] = [
     ],
     seo: {
       title: "Terms & conditions",
-      description: "The terms that apply when you shop with wardrobe well.",
+      description: "The terms that apply when you shop with HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -570,7 +571,7 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "Fabric Guide",
       description:
-        "Guide to silks, Chanderi, georgette and garment care at wardrobe well.",
+        "Guide to silks, Chanderi, georgette and garment care at HOUSE OF D'SEEHRA.",
     },
   },
   {
@@ -591,7 +592,7 @@ export const infoPages: InfoPage[] = [
     seo: {
       title: "Refund Policy",
       description:
-        "Refund eligibility and processing timelines for wardrobe well orders.",
+        "Refund eligibility and processing timelines for HOUSE OF D'SEEHRA orders.",
     },
   },
 ];
@@ -628,7 +629,7 @@ export const journalPosts: JournalPost[] = [
     ],
     seo: {
       title: "What made to measure means",
-      description: "How made-to-measure ordering works at wardrobe well.",
+      description: "How made-to-measure ordering works at HOUSE OF D'SEEHRA.",
     },
   },
   {

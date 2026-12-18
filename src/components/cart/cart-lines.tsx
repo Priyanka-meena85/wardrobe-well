@@ -3,6 +3,7 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { formatINR } from "@/lib/money";
 import { useCartStore } from "@/stores/cart-store";
 
@@ -18,15 +19,20 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
             onClick={() => setDrawer(false)}
             className="bg-ivory-dark relative block aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-md sm:w-24"
           >
-            {l.imagePublicId ? (
-              <CloudImage
-                src={l.imagePublicId}
-                alt={l.name}
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
-            ) : null}
+            {(() => {
+              const imgSrc =
+                l.imagePublicId ??
+                (l.productSlug ? localProductFallback(l.productSlug) : undefined);
+              return imgSrc ? (
+                <CloudImage
+                  src={imgSrc}
+                  alt={l.name}
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
+              ) : null;
+            })()}
           </Link>
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex justify-between gap-3">

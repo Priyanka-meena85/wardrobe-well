@@ -6,6 +6,8 @@
  * Product images are generated illustrations, uploaded to Cloudinary when CLOUDINARY_URL is set.
  * Replace them with real photography in /admin/products. Ratings are demonstration values too.
  */
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { v2 as cloudinary } from "cloudinary";
 import type { Types } from "mongoose";
 import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
@@ -24,10 +26,8 @@ import {
   WarehouseModel,
 } from "../src/models";
 import { CATALOG, careFor, type CatalogProduct } from "./catalog-data";
-import { renderProductImages } from "./illustrate";
 
 const unseed = process.argv.includes("--unseed");
-const SAMPLE_FOLDER = "wardrobewell/products/catalog";
 const SIZES = {
   std: ["XS", "S", "M", "L", "XL", "XXL"],
   free: ["FREE"],
@@ -40,6 +40,13 @@ const COLLECTIONS: Record<string, (p: CatalogProduct) => boolean> = {
       `${p.fabric} ${p.tags.join(" ")}`,
     ),
   "made-to-measure": (p) => !!p.mto || p.category === "wedding-collection",
+  wedding: (p) =>
+    p.occasion.includes("wedding") ||
+    p.category === "wedding-collection" ||
+    p.category === "lehengas",
+  "limited-edition": (p) =>
+    !!p.flags?.includes("featured") ||
+    /handloom|zardozi|kanjivaram|banarasi/i.test(`${p.fabric} ${p.workType}`),
 };
 
 const hash = (s: string) => {
@@ -70,46 +77,118 @@ async function upload(publicId: string, buf: Buffer) {
   await new Promise<void>((resolve, reject) =>
     cloudinary.uploader
       .upload_stream(
-        { public_id: publicId, overwrite: true, resource_type: "image" },
+        {
+          public_id: publicId,
+          overwrite: true,
+          invalidate: true,
+          resource_type: "image",
+        },
         (e) => (e ? reject(e) : resolve()),
       )
       .end(buf),
   );
 }
 
-/** Uploads (once) three views and records them as product media, in order: front, back, detail. */
+const CATEGORY_PHOTOS: Record<string, string[]> = {
+  sarees: ["cat-sarees.jpg", "saree-2.jpg", "saree-3.jpg", "saree-4.jpg", "saree-5.jpg"],
+  "kurta-sets": [
+    "cat-kurta-sets.jpg",
+    "kurta-2.jpg",
+    "occasion-everyday.jpg",
+    "social-d.jpg",
+  ],
+  anarkalis: [
+    "cat-anarkalis.jpg",
+    "occasion-wedding-guest.jpg",
+    "occasion-party.jpg",
+    "social-f.jpg",
+  ],
+  lehengas: ["cat-lehengas.jpg", "lehenga-2.jpg", "lehenga-3.jpg", "social-c.jpg"],
+  "co-ord-sets": ["cat-co-ord-sets.jpg", "social-b.jpg", "occasion-everyday.jpg"],
+  "salwar-suits": [
+    "cat-festive-wear.jpg",
+    "kurta-2.jpg",
+    "cat-kurta-sets.jpg",
+    "social-d.jpg",
+  ],
+  "indo-western": [
+    "occasion-party.jpg",
+    "cat-anarkalis.jpg",
+    "social-e.jpg",
+    "cat-co-ord-sets.jpg",
+  ],
+  "festive-wear": [
+    "cat-festive-wear.jpg",
+    "occasion-festive.jpg",
+    "saree-4.jpg",
+    "social-f.jpg",
+  ],
+  "wedding-collection": [
+    "lehenga-3.jpg",
+    "occasion-wedding.jpg",
+    "saree-2.jpg",
+    "lehenga-2.jpg",
+  ],
+  dupattas: ["social-e.jpg", "saree-3.jpg", "occasion-festive.jpg", "cat-sarees.jpg"],
+};
+
+const photoBufCache = new Map<string, Buffer>();
+function loadRealPhoto(file: string): Buffer {
+  const cached = photoBufCache.get(file);
+  if (cached) return cached;
+  const buf = readFileSync(
+    path.join(process.cwd(), "public", "images", "products", file),
+  );
+  photoBufCache.set(file, buf);
+  return buf;
+}
+
+/** Attaches three real photography views per product, uploading real photos to Cloudinary when configured. */
 async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
-  if (!process.env.CLOUDINARY_URL) return 0;
-  const labels = ["front view", "back view", "fabric and work detail"];
-  let buffers: Buffer[] | null = null;
-  let n = 0;
-  for (let i = 0; i < 3; i++) {
-    const publicId = `${SAMPLE_FOLDER}/${p.slug}-${i + 1}`;
-    if (!(await ProductMediaModel.exists({ publicId }))) {
-      buffers ??= await renderProductImages(p);
-      await upload(publicId, buffers[i]!);
-      await ProductMediaModel.create({
-        productId,
-        type: "IMAGE",
-        publicId,
-        alt: `${p.name}, ${labels[i]}`,
-        sortOrder: i,
-        width: 1200,
-        height: 1500,
-      });
+  const pool = CATEGORY_PHOTOS[p.category] ?? [
+    "cat-sarees.jpg",
+    "saree-2.jpg",
+    "saree-3.jpg",
+  ];
+  const offset = hash(p.slug) % pool.length;
+  const files = [
+    pool[offset % pool.length]!,
+    pool[(offset + 1) % pool.length]!,
+    pool[(offset + 2) % pool.length]!,
+  ];
+  const labels = ["front view", "alternate view", "detail view"];
+  const ids: string[] = [];
+
+  await ProductMediaModel.deleteMany({ productId });
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i]!;
+    const publicId = process.env.CLOUDINARY_URL
+      ? `wardrobewell/products/catalog/${p.slug}-${i + 1}`
+      : `/images/products/${file}`;
+    if (process.env.CLOUDINARY_URL) {
+      await upload(publicId, loadRealPhoto(file));
     }
-    n++;
+    await ProductMediaModel.create({
+      productId,
+      type: "IMAGE",
+      publicId,
+      alt: `${p.name}, ${labels[i]}`,
+      sortOrder: i,
+      width: 900,
+      height: 1200,
+    });
+    ids.push(publicId);
   }
   await ProductModel.updateOne(
     { _id: productId },
     {
       $set: {
-        primaryImagePublicId: `${SAMPLE_FOLDER}/${p.slug}-1`,
-        secondaryImagePublicId: `${SAMPLE_FOLDER}/${p.slug}-2`,
+        primaryImagePublicId: ids[0]!,
+        secondaryImagePublicId: ids[1]!,
       },
     },
   );
-  return n;
+  return ids.length;
 }
 
 async function removeSamples() {
@@ -123,10 +202,13 @@ async function removeSamples() {
     { publicId: 1 },
   ).lean();
   if (process.env.CLOUDINARY_URL && media.length) {
-    for (const m of media)
-      await cloudinary.uploader
-        .destroy(m.publicId, { invalidate: true })
-        .catch(() => undefined);
+    for (const m of media) {
+      if (!m.publicId.startsWith("/images/")) {
+        await cloudinary.uploader
+          .destroy(m.publicId, { invalidate: true })
+          .catch(() => undefined);
+      }
+    }
   }
   await ProductMediaModel.deleteMany({ productId: { $in: ids } });
   await InventoryBalanceModel.deleteMany({ variantId: { $in: variantIds } });
@@ -138,6 +220,7 @@ async function removeSamples() {
 
 async function main() {
   await connectToDatabase();
+  await ProductMediaModel.syncIndexes();
 
   if (unseed) {
     await CouponModel.deleteMany({ description: "sample" });
