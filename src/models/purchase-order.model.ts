@@ -24,6 +24,18 @@ const purchaseOrderSchema = new Schema(
     notes: { type: String, trim: true, maxlength: 1000 },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
     sentAt: { type: Date },
+    /** Entered by the supplier when goods leave their premises. */
+    dispatch: {
+      type: new Schema(
+        {
+          carrier: { type: String, trim: true, maxlength: 60 },
+          awb: { type: String, trim: true, maxlength: 60 },
+          note: { type: String, trim: true, maxlength: 300 },
+          at: { type: Date },
+        },
+        { _id: false },
+      ),
+    },
   },
   { timestamps: true, collection: "purchaseOrders" },
 );

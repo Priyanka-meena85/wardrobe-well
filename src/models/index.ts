@@ -28,6 +28,7 @@ export { WishlistModel, type Wishlist } from "./wishlist.model";
 export { CouponModel, type Coupon } from "./coupon.model";
 export { CouponRedemptionModel, type CouponRedemption } from "./coupon-redemption.model";
 export { CounterModel, nextSequence } from "./counter.model";
+export { AuditLogModel, type AuditLog } from "./audit-log.model";
 export { AddressModel, type Address } from "./address.model";
 export { OrderModel, type Order } from "./order.model";
 export { PaymentModel, WebhookEventModel, type Payment } from "./payment.model";
@@ -36,3 +37,11 @@ export { ShipmentModel, type Shipment } from "./shipment.model";
 export { ReturnRequestModel, type ReturnRequest } from "./return-request.model";
 export { InvoiceModel, type Invoice } from "./invoice.model";
 export { CodChallengeModel, type CodChallenge } from "./cod-challenge.model";
+export { NotificationModel, type Notification } from "./notification.model";
+export {
+  NewsletterSubscriberModel,
+  type NewsletterSubscriber,
+} from "./newsletter-subscriber.model";
+export { CampaignModel, type Campaign } from "./campaign.model";
+export { BackInStockModel, type BackInStockRequest } from "./back-in-stock.model";
+export { RateLimitModel } from "./rate-limit.model";

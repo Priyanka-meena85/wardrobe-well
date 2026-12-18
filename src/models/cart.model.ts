@@ -36,6 +36,8 @@ const cartSchema = new Schema(
       default: [],
     },
     couponCode: { type: String, trim: true, uppercase: true, maxlength: 30 },
+    /** Set once a "you left something behind" email has been queued for this bag. */
+    abandonedReminderAt: { type: Date },
     /** Guest carts vanish after inactivity (TTL index). Null for user carts. */
     expiresAt: { type: Date },
   },

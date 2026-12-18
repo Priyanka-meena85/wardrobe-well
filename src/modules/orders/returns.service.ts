@@ -5,6 +5,7 @@ import { OrderModel, ReturnRequestModel } from "@/models";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
 import { restockUnits } from "@/modules/inventory/inventory.service";
 import { ORDER_POLICY, type RETURN_REASONS, type ReturnStatus } from "./constants";
+import { notifyReturn } from "@/modules/notifications/events";
 import { refundOrder } from "./refund.service";
 
 type ReturnItemInput = {
@@ -99,11 +100,15 @@ async function transition(
 
 export async function approveReturn(id: string, note?: string) {
   await connectToDatabase();
-  return transition(id, ["REQUESTED"], { status: "APPROVED", staffNote: note });
+  const r = await transition(id, ["REQUESTED"], { status: "APPROVED", staffNote: note });
+  void notifyReturn(String(r.orderId), id, "APPROVED", note);
+  return r;
 }
 export async function rejectReturn(id: string, note: string) {
   await connectToDatabase();
-  return transition(id, ["REQUESTED"], { status: "REJECTED", staffNote: note });
+  const r = await transition(id, ["REQUESTED"], { status: "REJECTED", staffNote: note });
+  void notifyReturn(String(r.orderId), id, "REJECTED", note);
+  return r;
 }
 
 /**

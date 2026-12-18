@@ -8,6 +8,9 @@ import {
   Users,
   Settings,
   Tag,
+  UserCog,
+  ShieldCheck,
+  ScrollText,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,7 +23,10 @@ const items = [
   { label: "Inventory", href: "/admin/inventory", icon: Boxes, ready: true },
   { label: "Coupons", href: "/admin/coupons", icon: Tag, ready: true },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart, ready: true },
-  { label: "Customers", href: "/admin/customers", icon: Users, ready: false },
+  { label: "Customers", href: "/admin/customers", icon: Users, ready: true },
+  { label: "Team", href: "/admin/staff", icon: UserCog, ready: true },
+  { label: "Roles", href: "/admin/roles", icon: ShieldCheck, ready: true },
+  { label: "Audit log", href: "/admin/audit", icon: ScrollText, ready: true },
   { label: "Settings", href: "/admin/settings", icon: Settings, ready: false },
 ];
 

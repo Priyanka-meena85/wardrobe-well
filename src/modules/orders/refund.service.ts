@@ -3,6 +3,7 @@ import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { OrderModel, PaymentModel, RefundModel } from "@/models";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
+import { notifyRefund } from "@/modules/notifications/events";
 import { getPaymentGateway } from "@/modules/payments/gateway";
 
 export type RefundInput = {
@@ -94,6 +95,7 @@ export async function refundOrder(input: RefundInput) {
   if (!online) {
     // Staff pays the customer out and marks it processed.
     await OrderModel.updateOne({ _id: orderId }, { $set: { paymentStatus } });
+    void notifyRefund(input.orderId, String(refund._id), input.amount);
     return refund.toObject();
   }
 
@@ -110,6 +112,7 @@ export async function refundOrder(input: RefundInput) {
       { $set: { status: r.status, providerRefundId: r.providerRefundId } },
     );
     await OrderModel.updateOne({ _id: orderId }, { $set: { paymentStatus } });
+    void notifyRefund(input.orderId, String(refund._id), input.amount);
     return {
       ...refund.toObject(),
       status: r.status,

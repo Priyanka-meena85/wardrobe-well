@@ -3,6 +3,7 @@ import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { OrderModel, PaymentModel, ShipmentModel } from "@/models";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
+import { notifyOrder } from "@/modules/notifications/events";
 import type { ShipmentStatus } from "./constants";
 
 const push = (status: string, by?: string, note?: string) => ({
@@ -53,6 +54,7 @@ export async function createShipment(
       shippedAt: new Date(),
       events: [{ status: "CREATED", at: new Date(), note: "Handed to courier" }],
     });
+    void notifyOrder(orderId, "SHIPPED", { carrier: input.carrier, awb: input.awb });
     return doc.toObject();
   } catch (e) {
     // Roll the status back so the order is not "shipped" without a shipment record.
@@ -102,6 +104,7 @@ export async function addTrackingEvent(
       },
       { returnDocument: "after" },
     ).lean();
+    if (order) void notifyOrder(String(order._id), "DELIVERED");
     if (order?.paymentMethod === "COD") {
       await OrderModel.updateOne(
         { _id: order._id },

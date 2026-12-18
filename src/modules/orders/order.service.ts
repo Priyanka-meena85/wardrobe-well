@@ -27,6 +27,7 @@ import { redeemCoupon, releaseCouponRedemption } from "@/modules/pricing/coupons
 import { CANCELLABLE, ORDER_POLICY } from "./constants";
 import { startCodVerification } from "./cod.service";
 import { createInvoiceForOrder } from "./invoice.service";
+import { notifyOrder } from "@/modules/notifications/events";
 import { refundOrder } from "./refund.service";
 
 const orderRef = (orderNumber: string) => ({
@@ -292,6 +293,7 @@ export async function confirmOrder(orderId: string, opts: { actorId?: string } =
       },
     );
   }
+  void notifyOrder(orderId, "CONFIRMED");
   return completeConfirmation(orderId);
 }
 
@@ -374,6 +376,7 @@ export async function cancelOrder(input: CancelInput) {
   if (wasConfirmed) await restockCommitted(ref, input.staffId);
   if (before.couponCode)
     await releaseCouponRedemption(before.couponCode, before.orderNumber);
+  if (wasConfirmed || !input.system) void notifyOrder(input.orderId, "CANCELLED");
 
   // Money back if the customer already paid online.
   if (before.paymentMethod === "ONLINE" && wasConfirmed) {

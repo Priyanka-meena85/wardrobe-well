@@ -44,6 +44,18 @@ const serverEnvSchema = z.object({
   /** Local testing only: "console" prints COD OTPs to the server log instead of sending them. */
   NOTIFY_MODE: z.enum(["console"]).optional(),
 
+  /** Email (Resend). Without a key, emails are not sent and stay queued. */
+  RESEND_API_KEY: z.string().min(1).optional(),
+  /** e.g. "wardrobe well <orders@yourdomain.com>": the domain must be verified in Resend. */
+  EMAIL_FROM: z.string().min(3).optional(),
+  /** WhatsApp Business Cloud API. Business-initiated messages must use pre-approved templates. */
+  WHATSAPP_TOKEN: z.string().min(1).optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().min(1).optional(),
+  /** Name of your approved authentication (OTP) template. */
+  WHATSAPP_OTP_TEMPLATE: z.string().min(1).optional(),
+  /** Bearer secret for POST /api/v1/internal/cron. Without it the endpoint is disabled. */
+  CRON_SECRET: z.string().min(24).optional(),
+
   /** Printed on tax invoices. Placeholders until the business details are confirmed. */
   SELLER_NAME: z.string().default("wardrobe well"),
   SELLER_GSTIN: z.string().optional(),

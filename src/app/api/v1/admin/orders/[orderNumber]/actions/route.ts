@@ -2,6 +2,7 @@ import { z } from "zod";
 import { AppError } from "@/lib/api/errors";
 import { route } from "@/lib/api/handler";
 import { ok, readJson } from "@/lib/api/response";
+import { recordAudit } from "@/modules/admin/audit.service";
 import { requireApiStaff } from "@/modules/auth/api-guards";
 import {
   addTrackingEvent,
@@ -89,6 +90,14 @@ export const POST = route<RouteContext<"/api/v1/admin/orders/[orderNumber]/actio
       default:
         throw new AppError("VALIDATION_ERROR", "Unknown action");
     }
+    await recordAudit({
+      actor: staff,
+      action: `order.${body.action}`,
+      entityType: "order",
+      entityId: orderNumber,
+      summary: `Order ${orderNumber}: ${body.action}`,
+      meta: body.action === "refund" ? { amount: body.amount } : undefined,
+    });
     return ok(await getOrderDetailForStaff(orderNumber), "Done");
   },
 );
