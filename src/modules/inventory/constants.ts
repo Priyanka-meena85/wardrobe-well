@@ -8,6 +8,7 @@ export const RESERVATION_STATUSES = [
   "COMMITTED",
   "RELEASED",
   "EXPIRED",
+  "RETURNED", // sold, then cancelled: units went back on the shelf
 ] as const;
 export type ReservationStatus = (typeof RESERVATION_STATUSES)[number];
 

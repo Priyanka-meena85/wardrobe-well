@@ -30,6 +30,26 @@ const serverEnvSchema = z.object({
     )
     .optional(),
   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
+
+  /** Razorpay. Without these, online payment is unavailable (never faked in production). */
+  RAZORPAY_KEY_ID: z.string().min(1).optional(),
+  RAZORPAY_KEY_SECRET: z.string().min(1).optional(),
+  RAZORPAY_WEBHOOK_SECRET: z.string().min(1).optional(),
+
+  /**
+   * Local testing only: "mock" swaps the gateway for an in-process fake. Refused unless
+   * NEXT_PUBLIC_APP_URL is localhost, so it can never run on a real deployment.
+   */
+  PAYMENT_GATEWAY: z.enum(["razorpay", "mock"]).optional(),
+  /** Local testing only: "console" prints COD OTPs to the server log instead of sending them. */
+  NOTIFY_MODE: z.enum(["console"]).optional(),
+
+  /** Printed on tax invoices. Placeholders until the business details are confirmed. */
+  SELLER_NAME: z.string().default("wardrobe well"),
+  SELLER_GSTIN: z.string().optional(),
+  SELLER_ADDRESS: z.string().default(""),
+  /** State the goods ship from; decides CGST+SGST versus IGST. */
+  SELLER_STATE: z.string().default("Rajasthan"),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

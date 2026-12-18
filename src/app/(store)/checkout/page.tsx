@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CheckoutHold } from "@/components/cart/checkout-hold";
+import { CheckoutFlow } from "@/components/checkout/checkout-flow";
 import { PageHero } from "@/components/storefront/page-hero";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/modules/auth/dal";
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 
 async function Gate() {
   await requireUser("/checkout");
-  return <CheckoutHold />;
+  return <CheckoutFlow />;
 }
 
 export default function Page() {

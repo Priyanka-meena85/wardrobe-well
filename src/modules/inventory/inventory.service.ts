@@ -676,3 +676,137 @@ export async function expireReservations(now = new Date(), limit = 500) {
   if (stale.length === 0) return 0;
   return settle({ ids: stale.map((s) => String(s._id)) }, "EXPIRED", { now });
 }
+
+/**
+ * Point a customer's checkout holds at the order they became, and give the customer
+ * time to pay. Only live holds move.
+ */
+export async function reassignReservations(
+  from: { referenceType: string; referenceId: string },
+  to: { referenceType: string; referenceId: string },
+  extendMinutes: number,
+  now = new Date(),
+) {
+  await connectToDatabase();
+  const r = await InventoryReservationModel.updateMany(
+    { ...from, status: "ACTIVE" },
+    {
+      $set: {
+        referenceType: to.referenceType,
+        referenceId: to.referenceId,
+        expiresAt: new Date(now.getTime() + extendMinutes * 60_000),
+      },
+    },
+  );
+  return r.modifiedCount;
+}
+
+/** Keep live holds alive (used right before confirming, so the sweeper can never free sold stock). */
+export async function extendReservations(
+  target: { referenceType: string; referenceId: string },
+  minutes: number,
+  now = new Date(),
+) {
+  await connectToDatabase();
+  await InventoryReservationModel.updateMany(
+    { ...target, status: "ACTIVE" },
+    { $set: { expiresAt: new Date(now.getTime() + minutes * 60_000) } },
+  );
+}
+
+/**
+ * A sold order was cancelled before it shipped: put every unit back and close any
+ * made-to-order job. Each reservation flips COMMITTED -> RETURNED exactly once.
+ */
+export async function restockCommitted(
+  target: { referenceType: string; referenceId: string },
+  actorId?: string,
+  reason = "Order cancelled",
+) {
+  await connectToDatabase();
+  const found = await InventoryReservationModel.find({
+    ...target,
+    status: "COMMITTED",
+  }).lean();
+  let restocked = 0;
+  for (const r of found) {
+    await mongoose.connection.transaction(async (session) => {
+      const flipped = await InventoryReservationModel.findOneAndUpdate(
+        { _id: r._id, status: "COMMITTED" },
+        { $set: { status: "RETURNED", settledAt: new Date() } },
+        { session },
+      ).lean();
+      if (!flipped) return;
+      restocked++;
+      if (!r.balanceId) {
+        await ProductionOrderModel.updateMany(
+          { reservationId: r._id, status: { $in: ["REQUESTED", "IN_PRODUCTION"] } },
+          {
+            $set: { status: "CANCELLED" },
+            $push: { history: { status: "CANCELLED", at: new Date() } },
+          },
+          { session },
+        );
+        return;
+      }
+      const after = await applyDelta(r.balanceId, r.quantity, 0, session);
+      if (!after) throw new AppError("INTERNAL_ERROR", "Could not restock");
+      await recordMovement(
+        {
+          variantId: r.variantId,
+          balanceId: r.balanceId,
+          type: "RECEIPT",
+          deltaOnHand: r.quantity,
+          onHandAfter: after.onHand,
+          reservedAfter: after.reserved,
+          reason,
+          actorId,
+          referenceType: r.referenceType,
+          referenceId: r.referenceId,
+        },
+        session,
+      );
+    });
+  }
+  return restocked;
+}
+
+/** A returned parcel arrived back in good condition: add these units back to the shelf. */
+export async function restockUnits(input: {
+  referenceType: string;
+  referenceId: string;
+  variantId: string;
+  quantity: number;
+  actorId?: string;
+  reason: string;
+}) {
+  await connectToDatabase();
+  const reservations = await InventoryReservationModel.find({
+    referenceType: input.referenceType,
+    referenceId: input.referenceId,
+    variantId: toObjectId(input.variantId),
+    status: { $in: ["COMMITTED", "RETURNED"] },
+    balanceId: { $exists: true, $ne: null },
+  }).lean();
+  let left = input.quantity;
+  for (const r of reservations) {
+    if (left <= 0) break;
+    const take = Math.min(left, r.quantity);
+    const after = await applyDelta(r.balanceId!, take, 0);
+    if (!after) continue;
+    await recordMovement({
+      variantId: r.variantId,
+      balanceId: r.balanceId!,
+      type: "RECEIPT",
+      deltaOnHand: take,
+      onHandAfter: after.onHand,
+      reservedAfter: after.reserved,
+      reason: input.reason,
+      actorId: input.actorId,
+      referenceType: input.referenceType,
+      referenceId: input.referenceId,
+    });
+    left -= take;
+  }
+  return input.quantity - left;
+}

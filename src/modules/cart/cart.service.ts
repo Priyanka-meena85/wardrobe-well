@@ -366,6 +366,10 @@ export async function buildCartView(
   });
 
   return {
+    pricedLines: pricing.lines.map((l) => ({
+      ...l,
+      taxRateBps: taxByVariant.get(l.variantId) ?? 0,
+    })),
     lines,
     itemCount: lines.reduce((n, l) => n + l.quantity, 0),
     subtotal: pricing.subtotal,

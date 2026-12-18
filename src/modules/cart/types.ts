@@ -17,7 +17,20 @@ export type CartLineView = {
   madeToOrderDays?: number;
 };
 
+export type PricedLineView = {
+  variantId: string;
+  quantity: number;
+  unitPrice: number;
+  lineSubtotal: number;
+  discount: number;
+  net: number;
+  taxIncluded: number;
+  taxRateBps: number;
+};
+
 export type CartView = {
+  /** Priced, available lines only: what an order would contain. */
+  pricedLines: PricedLineView[];
   lines: CartLineView[];
   itemCount: number;
   subtotal: number;
