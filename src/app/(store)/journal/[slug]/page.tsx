@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/storefront/page-hero";
+import { getJournalPost, journalPosts } from "@/modules/cms/content";
+
+export function generateStaticParams() {
+  return journalPosts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/journal/[slug]">): Promise<Metadata> {
+  const post = getJournalPost((await params).slug);
+  return post ? { title: post.seo.title, description: post.seo.description } : {};
+}
+
+export default async function JournalPostPage({ params }: PageProps<"/journal/[slug]">) {
+  const post = getJournalPost((await params).slug);
+  if (!post) notFound();
+
+  return (
+    <>
+      <PageHero
+        eyebrow={post.category}
+        title={post.title}
+        intro={post.excerpt}
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Journal", href: "/journal" },
+          { label: post.title },
+        ]}
+      />
+      <article className="container-page text-ink max-w-2xl space-y-5 py-12 text-lg leading-relaxed">
+        {post.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </article>
+    </>
+  );
+}
