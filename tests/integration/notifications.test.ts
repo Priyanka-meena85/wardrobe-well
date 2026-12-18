@@ -11,6 +11,7 @@ import {
   UserModel,
   WarehouseModel,
 } from "@/models";
+import type { OrderStatus } from "@/modules/orders/constants";
 import { rateLimit } from "@/lib/rate-limit";
 import { adjustStock } from "@/modules/inventory/inventory.service";
 import { notifyOrder } from "@/modules/notifications/events";
@@ -150,7 +151,7 @@ describe("outbox", () => {
 });
 
 describe("transactional emails", () => {
-  async function order(status = "CONFIRMED") {
+  async function order(status: OrderStatus = "CONFIRMED") {
     n++;
     const u = await UserModel.create({
       name: "Asha Rao",
@@ -204,7 +205,7 @@ describe("transactional emails", () => {
     await processOutbox();
     const conf = p.sent.find((m) => m.subject.includes("confirmed"))!;
     expect(conf.to).toBe(u.email);
-    expect(conf.html).toContain("12,34");
+    expect(conf.html).toContain("1,234");
     expect(conf.html).toContain(`/account/orders/${o.orderNumber}`);
     expect(p.sent.find((m) => m.subject.includes("on its way"))!.text).toContain("AWB9");
   });

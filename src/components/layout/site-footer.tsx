@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { footerNav, siteConfig } from "@/config/site";
+import { NewsletterForm } from "./newsletter-form";
 
 async function CopyrightYear() {
   "use cache";
@@ -20,6 +21,7 @@ export function SiteFooter() {
           <p className="text-ivory/75 mt-4 max-w-xs text-sm leading-relaxed">
             Heritage craft, reimagined for today. Designed and made in India.
           </p>
+          <NewsletterForm />
         </div>
         {footerNav.map((group) => (
           <nav key={group.title} aria-label={group.title}>

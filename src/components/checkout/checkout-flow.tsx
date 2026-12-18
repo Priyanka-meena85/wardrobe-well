@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CartLines } from "@/components/cart/cart-lines";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { rupees, track } from "@/lib/analytics/analytics";
 import { ApiClientError, apiFetch } from "@/lib/api/client";
 import { formatINR } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -119,14 +120,20 @@ export function CheckoutFlow() {
     setError(null);
     try {
       const r = await apiFetch<{
-        order: { orderNumber: string };
+        order: { orderNumber: string; pricing: { total: number } };
         payment: PaymentIntent | null;
       }>("/api/v1/orders", {
         method: "POST",
         json: { addressId, paymentMethod: method, idempotencyKey: idemKey.current },
       });
       const n = r.order.orderNumber;
+      const sale = {
+        currency: "INR" as const,
+        transaction_id: n,
+        value: rupees(r.order.pricing.total),
+      };
       if (method === "COD" || !r.payment) {
+        track("purchase", sale);
         router.push(`/account/orders/${n}?placed=1`);
         return;
       }
@@ -149,6 +156,7 @@ export function CheckoutFlow() {
         },
       });
       await refresh();
+      track("purchase", sale);
       router.push(`/account/orders/${n}?placed=1`);
     } catch (e) {
       // A refusal from the server (stock changed, bag edited…) means this attempt is over: start a fresh one.

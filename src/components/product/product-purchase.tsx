@@ -4,8 +4,10 @@ import { motion } from "motion/react";
 import { Check, ShoppingBag } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { BackInStock } from "@/components/product/back-in-stock";
 import { PriceDisplay } from "@/components/product/price-display";
 import { WishlistButton } from "@/components/shop/wishlist-button";
+import { rupees, track } from "@/lib/analytics/analytics";
 import { cn } from "@/lib/utils";
 import type { VariantAvailability } from "@/modules/inventory/types";
 import { useCartStore } from "@/stores/cart-store";
@@ -65,6 +67,18 @@ export function ProductPurchase({
     if (!selected || stock[selected.id]?.purchasable === false) return;
     const ok = await add(selected.id, 1);
     if (ok) {
+      track("add_to_cart", {
+        currency: "INR",
+        value: rupees(selected.selling),
+        items: [
+          {
+            item_id: selected.sku,
+            item_name: selected.sku,
+            price: rupees(selected.selling),
+            quantity: 1,
+          },
+        ],
+      });
       setAdded(true);
       setTimeout(() => setAdded(false), 2200);
     }
@@ -156,6 +170,9 @@ export function ProductPurchase({
         <p role="status" className="text-danger text-sm">
           Currently out of stock in this size.
         </p>
+      ) : null}
+      {selected && stock[selected.id]?.status === "OUT_OF_STOCK" ? (
+        <BackInStock variantId={selected.id} />
       ) : null}
       {selected && stock[selected.id]?.status === "LOW_STOCK" ? (
         <p role="status" className="text-wine text-sm">

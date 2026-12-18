@@ -5,24 +5,24 @@
  */
 :root {
   /* Brand palette */
-  --ww-wine: #762f3a; /* primary */
-  --ww-wine-deep: #4b202a; /* secondary */
-  --ww-ivory: #f8f3ea; /* background */
-  --ww-gold: #b3935a; /* accent */
+  --ww-wine: #2e5e88; /* primary: Steel Blue #659CC8 deepened so white text on it passes contrast */
+  --ww-wine-deep: #1c3a56; /* secondary */
+  --ww-ivory: #f4f8fc; /* background */
+  --ww-gold: #659cc8; /* accent: Steel Blue */
 
-  /* Derived tints, kept within the palette's warmth */
-  --ww-wine-50: #f7eced;
-  --ww-wine-100: #ecd3d6;
-  --ww-wine-700: #5f2530;
-  --ww-ivory-dark: #efe6d6;
-  --ww-gold-light: #d8c39b;
-  --ww-gold-dark: #8a6f3f;
+  /* Derived tints, kept within the Steel Blue family */
+  --ww-wine-50: #edf4fa;
+  --ww-wine-100: #d3e3f1;
+  --ww-wine-700: #244c6f;
+  --ww-ivory-dark: #e6eef6;
+  --ww-gold-light: #a9cbe4;
+  --ww-gold-dark: #3d6c96;
 
-  /* Neutrals (warm) */
-  --ww-ink: #2a1a1d;
-  --ww-ink-muted: #6b5a5d;
-  --ww-line: #e3d8c6;
-  --ww-surface: #fffdf9;
+  /* Neutrals (cool) */
+  --ww-ink: #17222d;
+  --ww-ink-muted: #526273;
+  --ww-line: #d3dfeb;
+  --ww-surface: #fdfeff;
 
   /* Status */
   --ww-success: #2f6b4a;
@@ -33,7 +33,7 @@
   --ww-radius-sm: 0.25rem;
   --ww-radius: 0.5rem;
   --ww-radius-lg: 1rem;
-  --ww-shadow-soft: 0 1px 2px rgb(75 32 42 / 0.06), 0 8px 24px rgb(75 32 42 / 0.06);
+  --ww-shadow-soft: 0 1px 2px rgb(28 58 86 / 0.06), 0 8px 24px rgb(28 58 86 / 0.07);
 
   /* Motion */
   --ww-ease-out: cubic-bezier(0.22, 1, 0.36, 1);

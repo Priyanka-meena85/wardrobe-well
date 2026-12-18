@@ -56,6 +56,10 @@ const serverEnvSchema = z.object({
   /** Bearer secret for POST /api/v1/internal/cron. Without it the endpoint is disabled. */
   CRON_SECRET: z.string().min(24).optional(),
 
+  /** AI stylist and copy drafting. Without a key the stylist falls back to simple matching. */
+  ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  AI_MODEL: z.string().min(1).default("claude-sonnet-5-5"),
+
   /** Printed on tax invoices. Placeholders until the business details are confirmed. */
   SELLER_NAME: z.string().default("wardrobe well"),
   SELLER_GSTIN: z.string().optional(),

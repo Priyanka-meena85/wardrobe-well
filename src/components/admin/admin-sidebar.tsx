@@ -11,6 +11,8 @@ import {
   UserCog,
   ShieldCheck,
   ScrollText,
+  Megaphone,
+  Mail,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,6 +28,8 @@ const items = [
   { label: "Customers", href: "/admin/customers", icon: Users, ready: true },
   { label: "Team", href: "/admin/staff", icon: UserCog, ready: true },
   { label: "Roles", href: "/admin/roles", icon: ShieldCheck, ready: true },
+  { label: "Campaigns", href: "/admin/campaigns", icon: Megaphone, ready: true },
+  { label: "Messages", href: "/admin/notifications", icon: Mail, ready: true },
   { label: "Audit log", href: "/admin/audit", icon: ScrollText, ready: true },
   { label: "Settings", href: "/admin/settings", icon: Settings, ready: false },
 ];

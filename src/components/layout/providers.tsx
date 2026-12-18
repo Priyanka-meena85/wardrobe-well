@@ -3,6 +3,7 @@
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 import { CartBootstrap } from "@/components/cart/cart-bootstrap";
+import { ConsentBanner } from "@/components/layout/consent-banner";
 import { Toaster } from "@/components/ui/toast";
 
 /**
@@ -15,6 +16,7 @@ export function Providers({ children }: { children: ReactNode }) {
       {children}
       <CartBootstrap />
       <Toaster />
+      <ConsentBanner />
     </MotionConfig>
   );
 }
