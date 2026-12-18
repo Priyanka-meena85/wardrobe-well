@@ -12,6 +12,8 @@ import {
 } from "../src/modules/cms/content";
 import {
   CatalogueCollectionModel,
+  InventoryBalanceModel,
+  WarehouseModel,
   CategoryModel,
   ProductModel,
   ProductVariantModel,
@@ -207,6 +209,10 @@ async function main() {
   if (unseed) {
     const sample = await ProductModel.find({ tags: "sample" }, { _id: 1 }).lean();
     const ids = sample.map((p) => p._id);
+    const variantIds = (
+      await ProductVariantModel.find({ productId: { $in: ids } }, { _id: 1 }).lean()
+    ).map((v) => v._id);
+    await InventoryBalanceModel.deleteMany({ variantId: { $in: variantIds } });
     await ProductVariantModel.deleteMany({ productId: { $in: ids } });
     await CatalogueCollectionModel.updateMany(
       {},
@@ -244,6 +250,19 @@ async function main() {
     colDocs.set(c.slug, doc);
   }
 
+  const warehouse = await WarehouseModel.findOneAndUpdate(
+    { code: "WH-MAIN" },
+    {
+      $set: {
+        name: "Main Warehouse",
+        city: "Jaipur",
+        state: "Rajasthan",
+        status: "ACTIVE",
+      },
+    },
+    { upsert: true, returnDocument: "after" },
+  );
+
   for (const s of SAMPLES) {
     const product = await ProductModel.findOneAndUpdate(
       { slug: s.slug },
@@ -273,7 +292,7 @@ async function main() {
             /[^A-Z0-9-]/g,
             "",
           );
-        await ProductVariantModel.findOneAndUpdate(
+        const variant = await ProductVariantModel.findOneAndUpdate(
           { productId: product._id, color: v.color, size },
           {
             $set: {
@@ -286,8 +305,19 @@ async function main() {
               sortOrder: n,
             },
           },
-          { upsert: true },
+          { upsert: true, returnDocument: "after" },
         );
+        if (v.policy !== "MADE_TO_ORDER_ONLY") {
+          await InventoryBalanceModel.updateOne(
+            {
+              variantId: variant!._id,
+              sourceType: "OWN",
+              locationKey: String(warehouse._id),
+            },
+            { $setOnInsert: { warehouseId: warehouse._id, onHand: 8, reserved: 0 } },
+            { upsert: true },
+          );
+        }
       }
     }
     for (const c of s.collections) {

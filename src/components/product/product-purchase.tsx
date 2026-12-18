@@ -2,11 +2,12 @@
 
 import { motion } from "motion/react";
 import { Check, ShoppingBag } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PriceDisplay } from "@/components/product/price-display";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 import { cn } from "@/lib/utils";
+import type { VariantAvailability } from "@/modules/inventory/types";
 import { useCartStore } from "@/stores/cart-store";
 import type { VariantDTO } from "@/modules/catalogue/types";
 
@@ -30,6 +31,23 @@ export function ProductPurchase({
   const [added, setAdded] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const { add, busy } = useCartStore();
+  const [stock, setStock] = useState<Record<string, VariantAvailability>>({});
+
+  // Stock status loads after first paint so the page itself stays cacheable.
+  useEffect(() => {
+    const ids = variants.map((v) => v.id).join(",");
+    const controller = new AbortController();
+    fetch(`/api/v1/inventory/availability?variantIds=${ids}`, {
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body: { data?: VariantAvailability[] } | null) => {
+        if (body?.data)
+          setStock(Object.fromEntries(body.data.map((a) => [a.variantId, a])));
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [variants]);
 
   const forColor = variants.filter((v) => v.color === color);
   const selected = forColor.find((v) => v.size === size);
@@ -42,7 +60,7 @@ export function ProductPurchase({
 
   async function onAdd() {
     setAttempted(true);
-    if (!selected) return;
+    if (!selected || stock[selected.id]?.purchasable === false) return;
     const ok = await add(selected.id, 1);
     if (ok) {
       setAdded(true);
@@ -110,6 +128,7 @@ export function ProductPurchase({
                 className={cn(
                   "border-line relative flex h-11 min-w-12 items-center justify-center rounded-md border px-3 text-sm",
                   active && "text-wine",
+                  stock[v.id]?.purchasable === false && "text-ink-muted/60 line-through",
                 )}
               >
                 {active ? (
@@ -131,6 +150,23 @@ export function ProductPurchase({
         ) : null}
       </fieldset>
 
+      {selected && stock[selected.id]?.status === "OUT_OF_STOCK" ? (
+        <p role="status" className="text-danger text-sm">
+          Currently out of stock in this size.
+        </p>
+      ) : null}
+      {selected && stock[selected.id]?.status === "LOW_STOCK" ? (
+        <p role="status" className="text-wine text-sm">
+          Only a few left in this size.
+        </p>
+      ) : null}
+      {selected && stock[selected.id]?.status === "MADE_TO_ORDER" ? (
+        <p role="status" className="bg-gold-light/30 rounded-md px-3 py-2 text-sm">
+          Made for you: ready in about {stock[selected.id]?.leadDays} days before
+          dispatch.
+        </p>
+      ) : null}
+
       {madeToOrder || selected?.fulfillmentPolicy === "MADE_TO_ORDER_ONLY" ? (
         <p className="bg-gold-light/30 rounded-md px-3 py-2 text-sm">
           Made to order
@@ -146,7 +182,7 @@ export function ProductPurchase({
           size="lg"
           className="flex-1"
           onClick={onAdd}
-          disabled={busy}
+          disabled={busy || (!!selected && stock[selected.id]?.purchasable === false)}
           aria-live="polite"
         >
           <motion.span

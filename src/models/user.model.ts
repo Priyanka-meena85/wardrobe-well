@@ -31,6 +31,9 @@ const userSchema = new Schema(
     /** Staff only. Effective permissions are the union of these roles' permissions. */
     roleIds: { type: [{ type: Schema.Types.ObjectId, ref: "Role" }], default: [] },
 
+    /** Supplier accounts only: the one supplier this login may see and update. */
+    supplierId: { type: Schema.Types.ObjectId, ref: "Supplier" },
+
     blockedAt: { type: Date },
     blockedReason: { type: String, trim: true, maxlength: 500 },
 

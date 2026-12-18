@@ -1,5 +1,8 @@
 import "server-only";
 import { AppError } from "@/lib/api/errors";
+import { connectToDatabase } from "@/lib/db/mongoose";
+import { SupplierModel } from "@/models/supplier.model";
+import { UserModel } from "@/models/user.model";
 import { getCurrentUser, type CurrentUser } from "./dal";
 import { hasPermission, type Permission } from "./permissions";
 
@@ -22,4 +25,26 @@ export async function requireApiStaff(
     throw new AppError("FORBIDDEN", "You do not have permission to do this");
   }
   return user;
+}
+
+/**
+ * Supplier portal guard. The supplier id comes from the signed-in account, never from the
+ * request, so one supplier can never read or change another supplier's data.
+ */
+export async function requireApiSupplier(): Promise<
+  CurrentUser & { supplierId: string }
+> {
+  const user = await requireApiUser();
+  if (user.accountType !== "SUPPLIER") {
+    throw new AppError("FORBIDDEN", "You do not have permission to do this");
+  }
+  await connectToDatabase();
+  const doc = await UserModel.findById(user.id, { supplierId: 1 }).lean();
+  const supplier = doc?.supplierId
+    ? await SupplierModel.findById(doc.supplierId).lean()
+    : null;
+  if (!supplier || supplier.status !== "ACTIVE") {
+    throw new AppError("FORBIDDEN", "Supplier account is not active");
+  }
+  return { ...user, supplierId: String(supplier._id) };
 }

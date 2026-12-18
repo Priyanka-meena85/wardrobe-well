@@ -10,3 +10,16 @@ export {
   type CatalogueCollection,
 } from "./catalogue-collection.model";
 export { ProductReviewModel, type ProductReview } from "./product-review.model";
+export { WarehouseModel, type Warehouse } from "./warehouse.model";
+export { SupplierModel, type Supplier } from "./supplier.model";
+export { InventoryBalanceModel, type InventoryBalance } from "./inventory-balance.model";
+export {
+  InventoryReservationModel,
+  type InventoryReservation,
+} from "./inventory-reservation.model";
+export {
+  InventoryMovementModel,
+  type InventoryMovement,
+} from "./inventory-movement.model";
+export { PurchaseOrderModel, type PurchaseOrder } from "./purchase-order.model";
+export { ProductionOrderModel, type ProductionOrder } from "./production-order.model";
