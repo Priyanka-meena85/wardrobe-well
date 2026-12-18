@@ -158,26 +158,43 @@ async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
   ];
   const labels = ["front view", "alternate view", "detail view"];
   const ids: string[] = [];
+  const existing = await ProductMediaModel.find(
+    { productId },
+    { publicId: 1, width: 1 },
+  ).lean();
+  const alreadyReal =
+    existing.length === files.length && existing.every((m) => m.width === 900);
 
-  await ProductMediaModel.deleteMany({ productId });
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i]!;
-    const publicId = process.env.CLOUDINARY_URL
-      ? `wardrobewell/products/catalog/${p.slug}-${i + 1}`
-      : `/images/products/${file}`;
-    if (process.env.CLOUDINARY_URL) {
-      await upload(publicId, loadRealPhoto(file));
+  if (!alreadyReal) {
+    await ProductMediaModel.deleteMany({ productId });
+    await Promise.all(
+      files.map(async (file, i) => {
+        const publicId = process.env.CLOUDINARY_URL
+          ? `wardrobewell/products/catalog/${p.slug}-${i + 1}`
+          : `/images/products/${file}`;
+        if (process.env.CLOUDINARY_URL) {
+          await upload(publicId, loadRealPhoto(file));
+        }
+        await ProductMediaModel.create({
+          productId,
+          type: "IMAGE",
+          publicId,
+          alt: `${p.name}, ${labels[i]}`,
+          sortOrder: i,
+          width: 900,
+          height: 1200,
+        });
+        ids[i] = publicId;
+      }),
+    );
+  } else {
+    for (let i = 0; i < files.length; i++) {
+      ids.push(
+        process.env.CLOUDINARY_URL
+          ? `wardrobewell/products/catalog/${p.slug}-${i + 1}`
+          : `/images/products/${files[i]!}`,
+      );
     }
-    await ProductMediaModel.create({
-      productId,
-      type: "IMAGE",
-      publicId,
-      alt: `${p.name}, ${labels[i]}`,
-      sortOrder: i,
-      width: 900,
-      height: 1200,
-    });
-    ids.push(publicId);
   }
   await ProductModel.updateOne(
     { _id: productId },
@@ -188,6 +205,7 @@ async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
       },
     },
   );
+  console.log(`seeded images: ${p.slug}`);
   return ids.length;
 }
 

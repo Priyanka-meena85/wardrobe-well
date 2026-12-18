@@ -493,22 +493,87 @@ export const infoPages: InfoPage[] = [
     status: "draft",
     sections: [
       {
+        heading: "Who we are",
+        paragraphs: [
+          "This policy explains how HOUSE OF D'SEEHRA (“we”, “us”) collects and uses personal data when you visit our website, create an account, place an order or contact us. We are the data fiduciary for the data described here. Contact us at care@houseofdseehra.in for any privacy question.",
+        ],
+      },
+      {
         heading: "What we collect",
-        paragraphs: [
-          "Account details (name, email, phone), delivery addresses, order and payment status, and the messages you send us. Card and UPI details are entered with our payment provider and are never stored by us.",
+        paragraphs: ["We collect only what we need to serve you:"],
+        bullets: [
+          "Account details: name, email address, phone number and password (stored only as a one-way hash).",
+          "Order details: delivery and billing addresses, items bought, order and payment status, returns and refunds.",
+          "Fit details you choose to save, such as body measurements for made-to-measure pieces.",
+          "Messages you send us, including support requests and styling questions.",
+          "Technical data: device and browser type, pages viewed and approximate location, collected through cookies if you accept analytics.",
         ],
       },
       {
-        heading: "How we use it",
+        heading: "Payments",
         paragraphs: [
-          "To process and deliver orders, provide support, and, only if you subscribe, to send our newsletter. You can unsubscribe from any email.",
-          "Analytics cookies are used only if you accept them in the cookie banner.",
+          "Card, UPI and netbanking details are entered with our payment provider (Razorpay) and are never stored on our servers. We receive only the payment status and a reference number.",
         ],
       },
       {
-        heading: "Your choices",
+        heading: "How we use your data",
+        paragraphs: ["We use your data to:"],
+        bullets: [
+          "Process, deliver, track and support your orders, returns and refunds.",
+          "Verify your account and keep it secure, including detecting fraud and misuse.",
+          "Send order updates by email, SMS or WhatsApp.",
+          "Send our newsletter and offers, only if you subscribe. Each message has an unsubscribe link.",
+          "Understand and improve the site, using analytics only with your consent.",
+          "Meet our legal duties, such as tax and invoicing records.",
+        ],
+      },
+      {
+        heading: "Who we share it with",
         paragraphs: [
-          "You can ask to see, correct or delete your data by writing to our care address.",
+          "We do not sell your personal data. We share it only with service providers who help us run the store, under obligations to protect it: payment processing, courier and logistics partners, email and messaging services, image and cloud hosting, analytics (with your consent), and, where you use the styling assistant, an AI service that receives your question and the products shown. We may also disclose data where required by law or to protect our rights.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        paragraphs: [
+          "We use essential cookies to keep you signed in and remember your bag. Analytics cookies are set only after you accept them in the cookie banner, and you can change your choice at any time by clearing site data.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        paragraphs: [
+          "We keep account and order data while your account is active and for as long as the law requires us to retain tax and transaction records. Newsletter data is kept until you unsubscribe. When data is no longer needed we delete or anonymise it.",
+        ],
+      },
+      {
+        heading: "Security",
+        paragraphs: [
+          "We protect your data with encrypted connections, hashed passwords, optional two-factor sign-in, access controls and rate limiting. No system is perfectly secure; if a breach affecting your data occurs we will notify you and the authorities as the law requires.",
+        ],
+      },
+      {
+        heading: "Your rights",
+        paragraphs: [
+          "Under applicable Indian law, including the Digital Personal Data Protection Act, 2023, you may:",
+        ],
+        bullets: [
+          "Ask what personal data we hold about you and how it is used.",
+          "Ask us to correct or complete inaccurate data.",
+          "Ask us to delete your data, subject to records we must keep by law. You can also request account deletion from your account page.",
+          "Withdraw consent to marketing at any time.",
+          "Nominate someone to exercise these rights on your behalf, and make a complaint to us or to the Data Protection Board of India.",
+        ],
+      },
+      {
+        heading: "Children",
+        paragraphs: [
+          "Our store is intended for adults. We do not knowingly collect data from children under 18 without a parent or guardian’s consent.",
+        ],
+      },
+      {
+        heading: "Changes and contact",
+        paragraphs: [
+          "We may update this policy and will change the date on this page when we do. Write to care@houseofdseehra.in for questions or to exercise your rights; we aim to reply within 7 working days.",
         ],
       },
     ],
@@ -526,21 +591,87 @@ export const infoPages: InfoPage[] = [
     status: "draft",
     sections: [
       {
-        heading: "Orders and pricing",
+        heading: "About these terms",
         paragraphs: [
-          "Prices are in Indian rupees and include GST. An order is confirmed when payment is received (or, for cash on delivery, when you verify the order). We may cancel an order if an item cannot be supplied, and will refund any payment.",
-        ],
-      },
-      {
-        heading: "Returns, exchanges and refunds",
-        paragraphs: [
-          "Our Returns & Exchanges page sets out what can be returned and how refunds are paid.",
+          "These terms apply when you use this website and buy from HOUSE OF D'SEEHRA (“we”, “us”). By placing an order you agree to them. If you do not agree, please do not use the site.",
         ],
       },
       {
         heading: "Your account",
         paragraphs: [
-          "Keep your password private. Tell us immediately if you think someone else has used your account.",
+          "You must be at least 18 to create an account and buy. Give accurate details, keep your password private and tell us at once if you suspect misuse. You are responsible for activity on your account. We may suspend accounts used for fraud or abuse.",
+        ],
+      },
+      {
+        heading: "Products and descriptions",
+        paragraphs: [
+          "We take care to show colours, fabrics and embroidery accurately, but screens differ and handcrafted pieces vary slightly. Slight variations in weave, dye lots and handwork are natural and are not defects. Please use the size guide and product details before ordering.",
+        ],
+      },
+      {
+        heading: "Prices and payment",
+        paragraphs: [
+          "Prices are in Indian rupees and include GST unless stated. Shipping and any cash-on-delivery fee are shown at checkout before you pay. We may correct pricing errors and will tell you before the order is processed, giving you the option to cancel for a full refund. Online payments are handled by our payment provider; we never see your card or UPI details.",
+        ],
+      },
+      {
+        heading: "Orders and cancellation",
+        paragraphs: [
+          "An order is confirmed when payment is received or, for cash on delivery, when you verify it. We may decline or cancel an order if stock is unavailable, payment fails or we suspect fraud, and will refund any amount paid. You can cancel from your account before the order ships.",
+        ],
+      },
+      {
+        heading: "Made-to-order pieces",
+        paragraphs: [
+          "Made-to-measure items are cut for you using the measurements you provide, with a lead time shown on the product page. Because they are made specifically for you, they can be cancelled only before production starts and are not returnable except for defects or errors on our part.",
+        ],
+      },
+      {
+        heading: "Delivery",
+        paragraphs: [
+          "Delivery timelines are estimates and depend on your pincode and the courier. Risk in the goods passes to you on delivery. See Shipping & Delivery for details. Please inspect the parcel on receipt and tell us promptly about any damage.",
+        ],
+      },
+      {
+        heading: "Returns, exchanges and refunds",
+        paragraphs: [
+          "Eligible items can be returned or exchanged within the period set out on our Returns & Exchanges page, unworn, unwashed and with tags. Refunds go to the original payment method (or by bank transfer for cash-on-delivery orders) once we have received and checked the item.",
+        ],
+      },
+      {
+        heading: "Coupons and offers",
+        paragraphs: [
+          "Coupons and offers are valid for the stated period, cannot be combined unless stated, have no cash value and may be withdrawn if misused.",
+        ],
+      },
+      {
+        heading: "Intellectual property",
+        paragraphs: [
+          "All designs, images, text, logos and illustrations on this site belong to us or our licensors. You may not copy, reproduce or use them commercially without our written permission.",
+        ],
+      },
+      {
+        heading: "Acceptable use",
+        paragraphs: [
+          "Do not misuse the site: no attempts to gain unauthorised access, interfere with its operation, scrape it at scale, or submit unlawful, false or abusive content.",
+        ],
+      },
+      {
+        heading: "Liability",
+        paragraphs: [
+          "To the extent the law allows, we are not liable for indirect or consequential loss arising from use of the site, and our total liability for any order is limited to the amount you paid for it. Nothing in these terms limits rights you have under the Consumer Protection Act, 2019 or any other law that cannot be excluded.",
+        ],
+      },
+      {
+        heading: "Governing law and disputes",
+        paragraphs: [
+          "These terms are governed by the laws of India. Courts at Jaipur, Rajasthan have jurisdiction, without affecting your right to approach a consumer commission available to you. If you have a complaint, write to care@houseofdseehra.in first: our grievance officer will acknowledge it within 48 hours and aim to resolve it within one month.",
+        ],
+      },
+      {
+        heading: "Changes",
+        paragraphs: [
+          "We may update these terms; the version on this page when you order applies to that order.",
         ],
       },
     ],
