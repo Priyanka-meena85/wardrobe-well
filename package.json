@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3470",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3470",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
@@ -15,12 +15,15 @@
     "test:integration": "vitest run --project integration",
     "test:watch": "vitest",
     "db:setup": "tsx --conditions=react-server --env-file=.env.local scripts/db-setup.ts",
-    "admin:create": "tsx --conditions=react-server --env-file=.env.local scripts/create-admin.ts"
+    "admin:create": "tsx --conditions=react-server --env-file=.env.local scripts/create-admin.ts",
+    "db:seed": "tsx --conditions=react-server --env-file=.env.local scripts/db-seed.ts",
+    "db:unseed": "tsx --conditions=react-server --env-file=.env.local scripts/db-seed.ts --unseed"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
+    "cloudinary": "^2.12.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.94.0",
     "mongoose": "^9.13.6",

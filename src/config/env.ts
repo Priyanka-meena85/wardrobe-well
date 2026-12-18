@@ -20,6 +20,16 @@ const serverEnvSchema = z.object({
 
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
   AUTH_SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
+
+  /** cloudinary://<api_key>:<api_secret>@<cloud_name>. Optional so the app runs without uploads. */
+  CLOUDINARY_URL: z
+    .string()
+    .regex(
+      /^cloudinary:\/\/\d+:[^@:\s]+@[a-z0-9_-]+$/i,
+      "CLOUDINARY_URL must look like cloudinary://key:secret@cloud",
+    )
+    .optional(),
+  NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FilterDrawer } from "@/components/shop/filter-drawer";
-import { CatalogueEmpty } from "@/components/storefront/catalogue-empty";
+import { Suspense } from "react";
+import { ProductGridSkeleton } from "@/components/product/product-grid";
+import { ProductListing } from "@/components/storefront/product-listing";
 import { PageHero } from "@/components/storefront/page-hero";
 import { categories, getCategory } from "@/modules/cms/content";
 
@@ -18,8 +19,8 @@ export async function generateMetadata({
   return { title: category.seo.title, description: category.seo.description };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
-  const category = getCategory((await params).slug);
+export default async function CategoryPage(props: PageProps<"/category/[slug]">) {
+  const category = getCategory((await props.params).slug);
   if (!category) notFound();
 
   return (
@@ -48,14 +49,16 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
               </li>
             ))}
           </ul>
-          <FilterDrawer>
-            <p className="text-ink-muted text-sm">
-              Size, price, colour, fabric and occasion filters arrive with the catalogue.
-            </p>
-          </FilterDrawer>
         </div>
         <div className="mt-10">
-          <CatalogueEmpty label={category.name.toLowerCase()} />
+          <Suspense fallback={<ProductGridSkeleton />}>
+            <ProductListing
+              searchParams={props.searchParams}
+              fixed={{ category: category.slug }}
+              basePath={`/category/${category.slug}`}
+              emptyLabel={category.name.toLowerCase()}
+            />
+          </Suspense>
         </div>
       </div>
     </>

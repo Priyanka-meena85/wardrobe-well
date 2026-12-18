@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 /** Links to sections built in later milestones are shown disabled rather than hidden or broken. */
 const items = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard, ready: true },
-  { label: "Products", href: "/admin/products", icon: Package, ready: false },
+  { label: "Products", href: "/admin/products", icon: Package, ready: true },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes, ready: false },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart, ready: false },
   { label: "Customers", href: "/admin/customers", icon: Users, ready: false },
@@ -27,7 +27,7 @@ export function AdminSidebar() {
   return (
     <nav aria-label="Admin" className="flex gap-1 overflow-x-auto p-3 md:flex-col md:p-4">
       {items.map(({ label, href, icon: Icon, ready }) => {
-        const active = pathname === href;
+        const active = pathname === href || pathname.startsWith(`${href}/`);
         const base =
           "flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors";
         return ready ? (

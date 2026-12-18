@@ -5,7 +5,10 @@
 import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
 import { SYSTEM_ROLES } from "../src/modules/auth/permissions";
 import {
+  CatalogueCollectionModel,
   CategoryModel,
+  ProductMediaModel,
+  ProductReviewModel,
   ProductModel,
   ProductVariantModel,
   RoleModel,
@@ -23,6 +26,9 @@ async function main() {
     CategoryModel,
     ProductModel,
     ProductVariantModel,
+    ProductMediaModel,
+    CatalogueCollectionModel,
+    ProductReviewModel,
   ];
   for (const model of models) {
     await model.createCollection().catch((e: { codeName?: string }) => {

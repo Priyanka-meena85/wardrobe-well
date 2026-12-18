@@ -38,6 +38,9 @@ const productSchema = new Schema(
       title: { type: String, trim: true, maxlength: 70 },
       description: { type: String, trim: true, maxlength: 160 },
     },
+    /** Denormalised from approved reviews; recomputed by the review service. */
+    ratingAverage: { type: Number, default: 0, min: 0, max: 5 },
+    ratingCount: { type: Number, default: 0, min: 0 },
     publishedAt: { type: Date },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
     updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
@@ -49,6 +52,21 @@ productSchema.index({ slug: 1 }, { unique: true });
 productSchema.index({ status: 1, categoryIds: 1 });
 productSchema.index({ status: 1, publishedAt: -1 });
 productSchema.index({ tags: 1 });
+productSchema.index({ status: 1, fabric: 1 });
+productSchema.index({ status: 1, occasion: 1 });
+productSchema.index(
+  {
+    name: "text",
+    shortDescription: "text",
+    tags: "text",
+    fabric: "text",
+    workType: "text",
+  },
+  {
+    weights: { name: 10, tags: 5, fabric: 3, workType: 3, shortDescription: 1 },
+    name: "product_text",
+  },
+);
 
 export type Product = InferSchemaType<typeof productSchema> & { _id: Types.ObjectId };
 export const ProductModel = defineModel<Product>("Product", productSchema);

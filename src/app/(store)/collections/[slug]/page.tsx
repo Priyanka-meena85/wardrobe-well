@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/animations/reveal";
-import { CatalogueEmpty } from "@/components/storefront/catalogue-empty";
+import { Suspense } from "react";
+import { ProductGridSkeleton } from "@/components/product/product-grid";
+import { ProductListing } from "@/components/storefront/product-listing";
 import { PageHero } from "@/components/storefront/page-hero";
 import { collections, getCollection } from "@/modules/cms/content";
 
@@ -16,10 +18,8 @@ export async function generateMetadata({
   return c ? { title: c.seo.title, description: c.seo.description } : {};
 }
 
-export default async function CollectionPage({
-  params,
-}: PageProps<"/collections/[slug]">) {
-  const collection = getCollection((await params).slug);
+export default async function CollectionPage(props: PageProps<"/collections/[slug]">) {
+  const collection = getCollection((await props.params).slug);
   if (!collection) notFound();
 
   return (
@@ -41,7 +41,14 @@ export default async function CollectionPage({
           ))}
         </Reveal>
         <div className="mt-12">
-          <CatalogueEmpty label="pieces" />
+          <Suspense fallback={<ProductGridSkeleton />}>
+            <ProductListing
+              searchParams={props.searchParams}
+              fixed={{ collection: collection.slug }}
+              basePath={`/collections/${collection.slug}`}
+              emptyLabel="pieces"
+            />
+          </Suspense>
         </div>
       </div>
     </>
