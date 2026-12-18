@@ -31,15 +31,40 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    // Pages with their own image (products) override this; everything else shares it in WhatsApp/LinkedIn previews.
+    images: [
+      {
+        url: "/og-default.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name}: ${siteConfig.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: ["/og-default.jpg"],
+  },
+  // Search Console and Bing Webmaster ownership tags, only emitted when configured.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2E5E88",
+  themeColor: "#315B82",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

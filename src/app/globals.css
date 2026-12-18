@@ -11,6 +11,8 @@
   --color-ivory: var(--ww-ivory);
   --color-ivory-dark: var(--ww-ivory-dark);
   --color-gold: var(--ww-gold);
+  --color-steel: var(--ww-steel);
+  --color-powder: var(--ww-powder);
   --color-gold-light: var(--ww-gold-light);
   --color-gold-dark: var(--ww-gold-dark);
   --color-ink: var(--ww-ink);
@@ -42,6 +44,7 @@
   }
 
   body {
+    overflow-x: clip;
     background: var(--ww-ivory);
     color: var(--ww-ink);
     font-family: var(--font-sans);

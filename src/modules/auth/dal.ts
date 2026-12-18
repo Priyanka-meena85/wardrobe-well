@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
+import { getServerEnv } from "@/config/env";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { RoleModel } from "@/models/role.model";
 import { UserModel } from "@/models/user.model";
@@ -15,6 +16,7 @@ export type CurrentUser = {
   email: string;
   accountType: AccountType;
   permissions: string[];
+  mfaEnabled?: boolean;
 };
 
 /**
@@ -46,6 +48,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: user.email,
     accountType: user.accountType,
     permissions,
+    mfaEnabled: !!user.mfaEnabled,
   };
 });
 
@@ -73,6 +76,9 @@ export async function requireStaff(
   ) {
     // 404 rather than 403 so the admin surface is not advertised to customers.
     notFound();
+  }
+  if (getServerEnv().REQUIRE_STAFF_MFA === "true" && !user.mfaEnabled) {
+    redirect("/account/security?required=1");
   }
   return user;
 }

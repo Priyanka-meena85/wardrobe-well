@@ -4,14 +4,22 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Reveal } from "@/components/animations/reveal";
+import { ProductGrid } from "@/components/product/product-grid";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
 import { ReviewForm, Stars } from "@/components/product/review-section";
 import { Accordion } from "@/components/shop/accordion";
+import {
+  RecentlyViewed,
+  TrackRecentlyViewed,
+} from "@/components/storefront/recently-viewed";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cloudinaryUrl } from "@/lib/media/cloudinary-url";
-import { getPublishedProductBySlug } from "@/modules/catalogue/catalogue.service";
+import {
+  getPublishedProductBySlug,
+  listSimilarProducts,
+} from "@/modules/catalogue/catalogue.service";
 import { listApprovedReviews } from "@/modules/catalogue/review.service";
 
 export async function generateMetadata({
@@ -26,7 +34,14 @@ export async function generateMetadata({
   return {
     title: product.seo?.title ?? product.name,
     description: product.seo?.description ?? product.shortDescription,
-    openGraph: { images: image ? [image] : undefined },
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      type: "website",
+      title: product.seo?.title ?? product.name,
+      description: product.seo?.description ?? product.shortDescription,
+      images: image ? [{ url: image, alt: product.name }] : undefined,
+    },
+    twitter: { card: "summary_large_image", images: image ? [image] : undefined },
   };
 }
 
@@ -39,7 +54,14 @@ async function ProductContent({
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug);
   if (!product) notFound();
-  const reviews = await listApprovedReviews(product.id);
+  const [reviews, similar] = await Promise.all([
+    listApprovedReviews(product.id),
+    listSimilarProducts(
+      product.id,
+      product.categories.map((c) => c.id),
+      4,
+    ),
+  ]);
 
   const prices = product.variants.map((v) => v.selling);
   const jsonLd = {
@@ -76,11 +98,18 @@ async function ProductContent({
       title: "Description",
       content: product.description ?? product.shortDescription ?? "",
     },
-    ...(product.fabric || product.workType
+    ...(product.fabric || product.workType || product.pattern || product.fit
       ? [
           {
-            title: "Fabric & work",
-            content: [product.fabric, product.workType].filter(Boolean).join(" · "),
+            title: "Fabric, fit & work",
+            content: [
+              product.fabric && `Fabric: ${product.fabric}`,
+              product.workType && `Work: ${product.workType}`,
+              product.pattern && `Pattern: ${product.pattern}`,
+              product.fit && `Fit: ${product.fit}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
           },
         ]
       : []),
@@ -135,6 +164,7 @@ async function ProductContent({
             </div>
             <ProductPurchase
               productId={product.id}
+              slug={product.slug}
               name={product.name}
               variants={product.variants}
               madeToOrder={product.isMadeToOrderAvailable}
@@ -185,6 +215,36 @@ async function ProductContent({
             </div>
           </Reveal>
         </section>
+
+        {similar.length > 0 ? (
+          <section aria-labelledby="similar" className="border-line mt-16 border-t pt-12">
+            <p className="eyebrow">Complete the look</p>
+            <h2 id="similar" className="font-display text-wine mt-1 mb-6 text-3xl">
+              You may also love
+            </h2>
+            <ProductGrid products={similar} />
+          </section>
+        ) : null}
+
+        <RecentlyViewed excludeSlug={product.slug} />
+        <TrackRecentlyViewed
+          product={{
+            id: product.id,
+            slug: product.slug,
+            name: product.name,
+            categoryLabel: primaryCat?.name,
+            imagePublicId: product.media[0]?.publicId,
+            mrp: Math.min(...product.variants.map((v) => v.mrp)),
+            selling: Math.min(...prices),
+            badge: product.isBestseller
+              ? "Bestseller"
+              : product.isNewArrival
+                ? "New"
+                : undefined,
+            ratingAverage: product.ratingAverage,
+            ratingCount: product.ratingCount,
+          }}
+        />
       </div>
     </>
   );

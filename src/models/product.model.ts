@@ -25,6 +25,14 @@ const productSchema = new Schema(
     },
     tags: { type: [{ type: String, trim: true, lowercase: true }], default: [] },
 
+    /** Merchandising attributes shown on the product page and used by filters and the homepage. */
+    subcategory: { type: String, trim: true, maxlength: 60 },
+    pattern: { type: String, trim: true, maxlength: 60 },
+    fit: { type: String, trim: true, maxlength: 60 },
+    isFeatured: { type: Boolean, default: false },
+    isBestseller: { type: Boolean, default: false },
+    isNewArrival: { type: Boolean, default: false },
+
     fabric: { type: String, trim: true, maxlength: 80 },
     workType: { type: String, trim: true, maxlength: 80 },
     occasion: { type: [{ type: String, trim: true }], default: [] },
@@ -33,6 +41,8 @@ const productSchema = new Schema(
 
     /** Cloudinary public ID of the primary image, denormalised for listing cards. */
     primaryImagePublicId: { type: String, trim: true },
+    /** Second image (usually the back view), shown when a listing card is hovered. */
+    secondaryImagePublicId: { type: String, trim: true },
 
     seo: {
       title: { type: String, trim: true, maxlength: 70 },
@@ -52,6 +62,8 @@ productSchema.index({ slug: 1 }, { unique: true });
 productSchema.index({ status: 1, categoryIds: 1 });
 productSchema.index({ status: 1, publishedAt: -1 });
 productSchema.index({ tags: 1 });
+productSchema.index({ status: 1, isBestseller: 1, ratingCount: -1 });
+productSchema.index({ status: 1, isNewArrival: 1, publishedAt: -1 });
 productSchema.index({ status: 1, fabric: 1 });
 productSchema.index({ status: 1, occasion: 1 });
 productSchema.index(

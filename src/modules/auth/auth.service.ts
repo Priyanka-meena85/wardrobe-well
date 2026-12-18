@@ -2,6 +2,7 @@ import "server-only";
 import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { UserModel } from "@/models/user.model";
+import { checkSecondFactor } from "./mfa.service";
 import { LOCK_MINUTES, MAX_FAILED_LOGINS } from "./constants";
 import { DUMMY_HASH, hashPassword, verifyPassword } from "./password";
 import type { LoginInput, RegisterInput } from "./schemas";
@@ -42,7 +43,9 @@ export async function registerCustomer(input: RegisterInput, meta: SessionMeta) 
 export async function loginWithPassword(input: LoginInput, meta: SessionMeta) {
   await connectToDatabase();
 
-  const user = await UserModel.findOne({ email: input.email }).select("+passwordHash");
+  const user = await UserModel.findOne({ email: input.email }).select(
+    "+passwordHash +mfaSecretEnc +mfaRecovery",
+  );
 
   if (!user?.passwordHash) {
     await verifyPassword(input.password, DUMMY_HASH);
@@ -78,6 +81,29 @@ export async function loginWithPassword(input: LoginInput, meta: SessionMeta) {
   }
   if (user.status !== "ACTIVE") {
     throw new AppError("UNAUTHENTICATED", "Incorrect email or password");
+  }
+
+  if (user.mfaEnabled) {
+    if (!input.code) {
+      throw new AppError("MFA_REQUIRED", "Enter the code from your authenticator app");
+    }
+    if (!(await checkSecondFactor(user, input.code))) {
+      // A wrong second factor counts toward the same lockout as a wrong password.
+      const attempts = (user.failedLoginAttempts ?? 0) + 1;
+      const lock = attempts >= MAX_FAILED_LOGINS;
+      await UserModel.updateOne(
+        { _id: user._id },
+        {
+          $set: {
+            failedLoginAttempts: lock ? 0 : attempts,
+            ...(lock
+              ? { lockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) }
+              : {}),
+          },
+        },
+      );
+      throw new AppError("UNAUTHENTICATED", "Incorrect authentication code");
+    }
   }
 
   await UserModel.updateOne(

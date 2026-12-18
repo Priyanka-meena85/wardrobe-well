@@ -44,7 +44,9 @@ describe("navigation resolves to real content", () => {
     const [, root, slug] = path.split("/");
     if (
       path === "/" ||
-      ["shop", "journal", "account", "cart", "wishlist", "stylist"].includes(root ?? "")
+      ["shop", "journal", "account", "cart", "wishlist", "stylist", "try-on"].includes(
+        root ?? "",
+      )
     )
       return true;
     if (root === "category") return !!getCategory(slug ?? "");

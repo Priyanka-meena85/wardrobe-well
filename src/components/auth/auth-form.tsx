@@ -13,11 +13,12 @@ import { safeRedirectPath } from "@/lib/utils";
 
 type Mode = "login" | "register";
 
-type FormValues = { name?: string; email: string; password: string };
+type FormValues = { name?: string; email: string; password: string; code?: string };
 
 export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [needCode, setNeedCode] = useState(false);
   const isRegister = mode === "register";
 
   const {
@@ -26,7 +27,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(isRegister ? registerSchema : loginSchema) as never,
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: "", email: "", password: "", code: "" },
   });
 
   async function onSubmit(values: FormValues) {
@@ -39,6 +40,10 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       });
       const body = await res.json();
       if (!res.ok) {
+        if (body?.error?.code === "MFA_REQUIRED") {
+          setNeedCode(true);
+          return;
+        }
         toast.error(body?.error?.message ?? "Something went wrong. Please try again.");
         return;
       }
@@ -81,6 +86,21 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           {...register("password")}
         />
       </Field>
+      {needCode && !isRegister ? (
+        <Field id="code" label="Authentication code">
+          <Input
+            id="code"
+            autoComplete="one-time-code"
+            inputMode="text"
+            autoFocus
+            placeholder="6-digit code or recovery code"
+            {...register("code")}
+          />
+          <p className="text-ink-muted mt-1 text-xs">
+            Open your authenticator app. Lost your phone? Use one of your recovery codes.
+          </p>
+        </Field>
+      ) : null}
       <Button type="submit" size="lg" className="w-full" disabled={submitting}>
         {submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
       </Button>

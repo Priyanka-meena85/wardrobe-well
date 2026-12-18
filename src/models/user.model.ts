@@ -37,10 +37,30 @@ const userSchema = new Schema(
     blockedAt: { type: Date },
     blockedReason: { type: String, trim: true, maxlength: 500 },
 
+    /** Two-step verification (TOTP). Secrets are AES-GCM encrypted and never selected by default. */
+    mfaEnabled: { type: Boolean, default: false },
+    mfaSecretEnc: { type: String, select: false },
+    mfaPendingEnc: { type: String, select: false },
+    /** Keyed hashes of unused single-use recovery codes. */
+    mfaRecovery: { type: [String], select: false, default: undefined },
+    /** Last accepted TOTP time step: stops the same code being used twice. */
+    mfaLastStep: { type: Number, select: false },
+
     /** Brute-force protection: consecutive failures and temporary lock. */
     failedLoginAttempts: { type: Number, default: 0, min: 0 },
     lockedUntil: { type: Date },
     lastLoginAt: { type: Date },
+
+    /** Saved body measurements for made-to-order stitching. */
+    measurements: {
+      bust: { type: String, trim: true, maxlength: 30 },
+      waist: { type: String, trim: true, maxlength: 30 },
+      hips: { type: String, trim: true, maxlength: 30 },
+      length: { type: String, trim: true, maxlength: 30 },
+      shoulder: { type: String, trim: true, maxlength: 30 },
+      note: { type: String, trim: true, maxlength: 300 },
+    },
+    deletionRequestedAt: { type: Date },
   },
   { timestamps: true, collection: "users" },
 );

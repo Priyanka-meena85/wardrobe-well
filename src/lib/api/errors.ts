@@ -4,6 +4,7 @@ export type ApiErrorCode =
   | "FORBIDDEN"
   | "NOT_FOUND"
   | "CONFLICT"
+  | "MFA_REQUIRED"
   | "ACCOUNT_LOCKED"
   | "ACCOUNT_BLOCKED"
   | "RATE_LIMITED"
@@ -15,6 +16,7 @@ const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
+  MFA_REQUIRED: 401,
   ACCOUNT_LOCKED: 429,
   ACCOUNT_BLOCKED: 403,
   RATE_LIMITED: 429,

@@ -45,3 +45,4 @@ export {
 export { CampaignModel, type Campaign } from "./campaign.model";
 export { BackInStockModel, type BackInStockRequest } from "./back-in-stock.model";
 export { RateLimitModel } from "./rate-limit.model";
+export { SupportTicketModel, type SupportTicket } from "./support-ticket.model";

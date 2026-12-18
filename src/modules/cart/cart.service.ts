@@ -133,7 +133,12 @@ async function assertQuantityAvailable(
     throw new AppError("CONFLICT", `Only ${max} available in this size`);
 }
 
-export async function addItem(owner: CartOwner, variantId: string, quantity: number) {
+export async function addItem(
+  owner: CartOwner,
+  variantId: string,
+  quantity: number,
+  customisation?: Record<string, string | undefined>,
+) {
   if (
     !Number.isInteger(quantity) ||
     quantity < 1 ||
@@ -155,6 +160,10 @@ export async function addItem(owner: CartOwner, variantId: string, quantity: num
     );
   }
   await assertQuantityAvailable(variantId, target, cart._id);
+  const cleanCustom =
+    customisation && Object.values(customisation).some((v) => v && v.trim())
+      ? Object.fromEntries(Object.entries(customisation).filter(([, v]) => v && v.trim()))
+      : undefined;
 
   if (existing) {
     const r = await CartModel.updateOne(
@@ -167,7 +176,10 @@ export async function addItem(owner: CartOwner, variantId: string, quantity: num
           },
         },
       },
-      { $inc: { "lines.$.quantity": quantity } },
+      {
+        $inc: { "lines.$.quantity": quantity },
+        ...(cleanCustom ? { $set: { "lines.$.customisation": cleanCustom } } : {}),
+      },
     );
     if (r.modifiedCount !== 1)
       throw new AppError(
@@ -186,11 +198,12 @@ export async function addItem(owner: CartOwner, variantId: string, quantity: num
             quantity,
             priceAtAdd: variant.price.selling,
             addedAt: new Date(),
+            ...(cleanCustom ? { customisation: cleanCustom } : {}),
           },
         },
       },
     );
-    if (r.modifiedCount !== 1) return addItem(owner, variantId, quantity); // added concurrently: retry as an increment
+    if (r.modifiedCount !== 1) return addItem(owner, variantId, quantity, customisation); // added concurrently: retry as an increment
   }
 }
 
@@ -251,7 +264,12 @@ import type { CartLineView, CartView } from "./types";
 
 type CartLike = {
   _id?: Types.ObjectId;
-  lines: { variantId: Types.ObjectId; quantity: number; priceAtAdd: number }[];
+  lines: {
+    variantId: Types.ObjectId;
+    quantity: number;
+    priceAtAdd: number;
+    customisation?: Record<string, string | undefined>;
+  }[];
   couponCode?: string | null;
 };
 
@@ -328,6 +346,7 @@ export async function buildCartView(
       notice,
       unavailable,
       madeToOrderDays: a?.status === "MADE_TO_ORDER" ? a.leadDays : undefined,
+      customisation: l.customisation,
     };
   });
 

@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { footerNav, siteConfig } from "@/config/site";
+import { footerNav, siteConfig, socialLinks } from "@/config/site";
 import { NewsletterForm } from "./newsletter-form";
 
 async function CopyrightYear() {
@@ -19,9 +19,26 @@ export function SiteFooter() {
             {siteConfig.tagline}
           </p>
           <p className="text-ivory/75 mt-4 max-w-xs text-sm leading-relaxed">
-            Heritage craft, reimagined for today. Designed and made in India.
+            About wardrobe well: an Indian women’s ethnic fashion house built on heritage
+            weaves, honest craft and considered fits. Designed and made in India.
           </p>
           <NewsletterForm />
+          {socialLinks.length > 0 ? (
+            <ul className="mt-6 flex gap-4 text-sm" aria-label="Social media">
+              {socialLinks.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="text-ivory/80 hover:text-gold-light underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
         {footerNav.map((group) => (
           <nav key={group.title} aria-label={group.title}>

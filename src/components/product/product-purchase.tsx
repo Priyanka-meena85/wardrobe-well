@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, MapPin, MessageCircle, Ruler, ShoppingBag, Zap } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 import { BackInStock } from "@/components/product/back-in-stock";
 import { PriceDisplay } from "@/components/product/price-display";
 import { WishlistButton } from "@/components/shop/wishlist-button";
@@ -13,17 +15,38 @@ import type { VariantAvailability } from "@/modules/inventory/types";
 import { useCartStore } from "@/stores/cart-store";
 import type { VariantDTO } from "@/modules/catalogue/types";
 
+type CustomMeasurements = {
+  bust: string;
+  waist: string;
+  hips: string;
+  length: string;
+  shoulder: string;
+  note: string;
+};
+
+const EMPTY_MEASUREMENTS: CustomMeasurements = {
+  bust: "",
+  waist: "",
+  hips: "",
+  length: "",
+  shoulder: "",
+  note: "",
+};
+
 export function ProductPurchase({
   productId,
+  slug,
   name,
   variants,
   madeToOrder,
 }: {
   productId: string;
+  slug: string;
   name: string;
   variants: VariantDTO[];
   madeToOrder: boolean;
 }) {
+  const router = useRouter();
   const colors = useMemo(() => {
     const seen = new Map<string, string | undefined>();
     for (const v of variants) if (!seen.has(v.color)) seen.set(v.color, v.colorHex);
@@ -34,6 +57,11 @@ export function ProductPurchase({
   const [size, setSize] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
   const [attempted, setAttempted] = useState(false);
+  const [showMeasure, setShowMeasure] = useState(false);
+  const [measurements, setMeasurements] =
+    useState<CustomMeasurements>(EMPTY_MEASUREMENTS);
+  const [pincode, setPincode] = useState("");
+  const [pinMsg, setPinMsg] = useState<string | null>(null);
   const { add, busy } = useCartStore();
   const [stock, setStock] = useState<Record<string, VariantAvailability>>({});
 
@@ -62,10 +90,24 @@ export function ProductPurchase({
       undefined,
     );
 
-  async function onAdd() {
+  const isMto =
+    madeToOrder ||
+    selected?.fulfillmentPolicy === "MADE_TO_ORDER_ONLY" ||
+    (!!selected && stock[selected.id]?.status === "MADE_TO_ORDER");
+
+  const leadDays =
+    (selected && stock[selected.id]?.leadDays) || selected?.productionLeadDays || 10;
+
+  async function addSelected(openDrawer: boolean) {
     setAttempted(true);
-    if (!selected || stock[selected.id]?.purchasable === false) return;
-    const ok = await add(selected.id, 1);
+    if (!selected || stock[selected.id]?.purchasable === false) return false;
+    const hasCustom = Object.values(measurements).some((v) => v.trim().length > 0);
+    const ok = await add(
+      selected.id,
+      1,
+      hasCustom ? measurements : undefined,
+      openDrawer,
+    );
     if (ok) {
       track("add_to_cart", {
         currency: "INR",
@@ -79,18 +121,75 @@ export function ProductPurchase({
           },
         ],
       });
+    }
+    return ok;
+  }
+
+  async function onAdd() {
+    const ok = await addSelected(true);
+    if (ok) {
       setAdded(true);
       setTimeout(() => setAdded(false), 2200);
     }
   }
 
+  async function onBuyNow() {
+    const ok = await addSelected(false);
+    if (ok) router.push("/checkout");
+  }
+
+  function checkPincode(e: React.FormEvent) {
+    e.preventDefault();
+    const clean = pincode.trim();
+    if (!/^[1-9]\d{5}$/.test(clean)) {
+      setPinMsg("Enter a valid 6-digit Indian PIN code.");
+      return;
+    }
+    const metro = /^[1456]/.test(clean);
+    const transit = metro ? "3–5" : "5–8";
+    if (isMto) {
+      setPinMsg(
+        `Deliverable to ${clean}. Made to order (${leadDays} days stitching + ${transit} days shipping).`,
+      );
+    } else {
+      setPinMsg(
+        `Deliverable to ${clean}. Estimated delivery in ${transit} business days. COD & express available.`,
+      );
+    }
+  }
+
+  async function loadSavedMeasurements() {
+    try {
+      const r = await fetch("/api/v1/account/profile");
+      if (!r.ok) return;
+      const body = (await r.json()) as {
+        data?: { measurements?: Partial<CustomMeasurements> };
+      };
+      if (body.data?.measurements) {
+        setMeasurements((m) => ({
+          ...m,
+          ...Object.fromEntries(
+            Object.entries(body.data!.measurements!).map(([k, v]) => [k, v ?? ""]),
+          ),
+        }));
+      }
+    } catch {
+      /* ignore when signed out */
+    }
+  }
+
+  const shareText = `Look at ${name} from wardrobe well: ${typeof window !== "undefined" ? window.location.origin : ""}/products/${slug}`;
+
   return (
     <div className="space-y-6">
       {shown ? (
-        <PriceDisplay mrp={shown.mrp} selling={shown.selling} className="text-2xl" />
+        <div className="space-y-1">
+          <PriceDisplay mrp={shown.mrp} selling={shown.selling} className="text-2xl" />
+          <p className="text-ink-muted font-mono text-xs">SKU: {shown.sku}</p>
+        </div>
       ) : null}
       <p className="text-ink-muted text-xs">
-        Inclusive of taxes. Shipping calculated at checkout.
+        Inclusive of taxes. Free shipping across India above ₹2,999.
       </p>
 
       {colors.length > 1 || colors[0] ? (
@@ -186,20 +285,64 @@ export function ProductPurchase({
         </p>
       ) : null}
 
-      {madeToOrder || selected?.fulfillmentPolicy === "MADE_TO_ORDER_ONLY" ? (
-        <p className="bg-gold-light/30 rounded-md px-3 py-2 text-sm">
-          Made to order
-          {selected?.productionLeadDays
-            ? `: ready in about ${selected.productionLeadDays} days before dispatch`
-            : ": produced after you order"}
-          .
-        </p>
+      {isMto ? (
+        <div className="border-gold/40 bg-gold-light/20 space-y-3 rounded-lg border p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-medium">
+              Custom stitching available ({leadDays} days lead time)
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowMeasure((s) => !s)}
+              className="text-wine inline-flex items-center gap-1 text-xs underline"
+            >
+              <Ruler className="size-3.5" aria-hidden />
+              {showMeasure ? "Hide measurement form" : "Add custom measurements"}
+            </button>
+          </div>
+          {showMeasure ? (
+            <div className="space-y-3 pt-1">
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={loadSavedMeasurements}
+                  className="text-wine text-xs underline"
+                >
+                  Load saved measurements
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {(["bust", "waist", "hips", "length", "shoulder"] as const).map((k) => (
+                  <label key={k} className="block text-xs">
+                    <span className="text-ink-muted capitalize">{k} (in)</span>
+                    <Input
+                      value={measurements[k]}
+                      onChange={(e) =>
+                        setMeasurements({ ...measurements, [k]: e.target.value })
+                      }
+                      placeholder="e.g. 34"
+                      className="mt-1 h-9 text-xs"
+                    />
+                  </label>
+                ))}
+              </div>
+              <Input
+                value={measurements.note}
+                onChange={(e) =>
+                  setMeasurements({ ...measurements, note: e.target.value })
+                }
+                placeholder="Sleeve style, neckline or customisation notes"
+                className="h-9 text-xs"
+              />
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button
           size="lg"
-          className="flex-1"
+          className="min-w-40 flex-1"
           onClick={onAdd}
           disabled={busy || (!!selected && stock[selected.id]?.purchasable === false)}
           aria-live="polite"
@@ -214,11 +357,67 @@ export function ProductPurchase({
             {added ? "Added to bag" : "Add to bag"}
           </motion.span>
         </Button>
+        <Button
+          size="lg"
+          variant="gold"
+          onClick={onBuyNow}
+          disabled={busy || (!!selected && stock[selected.id]?.purchasable === false)}
+        >
+          <Zap className="mr-1.5 size-4" aria-hidden />
+          Buy now
+        </Button>
         <WishlistButton
           productId={productId}
           label={name}
           className="border-line size-12 border"
         />
+      </div>
+
+      <form
+        onSubmit={checkPincode}
+        className="border-line space-y-2 rounded-lg border p-3.5"
+      >
+        <label
+          htmlFor="pin-check"
+          className="flex items-center gap-1.5 text-xs font-medium"
+        >
+          <MapPin className="text-wine size-3.5" aria-hidden />
+          Check delivery &amp; COD availability
+        </label>
+        <div className="flex gap-2">
+          <Input
+            id="pin-check"
+            inputMode="numeric"
+            maxLength={6}
+            value={pincode}
+            onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
+            placeholder="Enter 6-digit PIN code"
+            className="h-9 text-sm"
+          />
+          <Button type="submit" variant="outline" size="sm">
+            Check
+          </Button>
+        </div>
+        {pinMsg ? (
+          <p role="status" className="text-ink-muted text-xs">
+            {pinMsg}
+          </p>
+        ) : null}
+      </form>
+
+      <div className="flex flex-wrap items-center gap-4 text-xs">
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-wine inline-flex items-center gap-1.5 underline underline-offset-4"
+        >
+          <MessageCircle className="size-3.5" aria-hidden />
+          Share on WhatsApp
+        </a>
+        <span className="text-ink-muted">
+          7-day returns on ready-to-ship pieces · Quality checked before dispatch
+        </span>
       </div>
     </div>
   );

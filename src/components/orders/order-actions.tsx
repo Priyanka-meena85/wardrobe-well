@@ -191,6 +191,8 @@ export function ReturnForm({
 }) {
   const { busy, error, run } = useAction();
   const [open, setOpen] = useState(false);
+  const [requestType, setRequestType] = useState<"RETURN" | "EXCHANGE">("RETURN");
+  const [exchangeSize, setExchangeSize] = useState("");
   const [qty, setQty] = useState<Record<string, number>>({});
   const [reason, setReason] = useState("WRONG_SIZE");
   const [comment, setComment] = useState("");
@@ -200,13 +202,40 @@ export function ReturnForm({
   if (!open) {
     return (
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Return items
+        Return or exchange items
       </Button>
     );
   }
   return (
     <div className="border-line bg-surface max-w-xl space-y-4 rounded-lg border p-5">
-      <h3 className="font-heading text-lg">Return items</h3>
+      <h3 className="font-heading text-lg">Return or exchange items</h3>
+      <div className="flex gap-3 text-sm">
+        {(["RETURN", "EXCHANGE"] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setRequestType(t)}
+            className={`rounded-md border px-3 py-1.5 ${
+              requestType === t
+                ? "border-wine bg-wine text-ivory"
+                : "border-line hover:border-wine"
+            }`}
+          >
+            {t === "RETURN" ? "Return for refund" : "Exchange size / piece"}
+          </button>
+        ))}
+      </div>
+      {requestType === "EXCHANGE" ? (
+        <Field id="ex-size" label="Requested size for exchange">
+          <Input
+            id="ex-size"
+            value={exchangeSize}
+            onChange={(e) => setExchangeSize(e.target.value)}
+            placeholder="e.g. M, L, XL"
+            maxLength={30}
+          />
+        </Field>
+      ) : null}
       <ul className="space-y-3">
         {items.map((i) => (
           <li key={i.id} className="flex items-center justify-between gap-4 text-sm">
@@ -261,6 +290,10 @@ export function ReturnForm({
               await apiFetch(`/api/v1/orders/${orderNumber}/returns`, {
                 method: "POST",
                 json: {
+                  requestType,
+                  ...(requestType === "EXCHANGE" && exchangeSize.trim()
+                    ? { exchangeSize: exchangeSize.trim() }
+                    : {}),
                   items: chosen.map((i) => ({
                     itemId: i.id,
                     quantity: qty[i.id],
@@ -270,11 +303,13 @@ export function ReturnForm({
                 },
               });
               setOpen(false);
-              return "Return requested. We will email you once it is reviewed.";
+              return requestType === "EXCHANGE"
+                ? "Exchange requested. We will email you once it is reviewed."
+                : "Return requested. We will email you once it is reviewed.";
             })
           }
         >
-          Request return
+          {requestType === "EXCHANGE" ? "Request exchange" : "Request return"}
         </Button>
         <Button variant="ghost" onClick={() => setOpen(false)}>
           Close

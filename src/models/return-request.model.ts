@@ -22,6 +22,8 @@ const returnSchema = new Schema(
       validate: (v: unknown[]) => v.length > 0,
     },
     status: { type: String, enum: RETURN_STATUSES, default: "REQUESTED" },
+    requestType: { type: String, enum: ["RETURN", "EXCHANGE"], default: "RETURN" },
+    exchangeSize: { type: String, trim: true, maxlength: 30 },
     refundAmount: { type: Number, min: 0 },
     restock: { type: Boolean, default: false },
     staffNote: { type: String, maxlength: 500 },

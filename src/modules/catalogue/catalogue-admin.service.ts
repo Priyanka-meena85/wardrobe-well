@@ -2,7 +2,11 @@ import "server-only";
 import { Types } from "mongoose";
 import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
-import { deleteMedia, isProductMediaId } from "@/lib/media/cloudinary.server";
+import {
+  deleteMedia,
+  isProductMediaId,
+  verifyUploadedImage,
+} from "@/lib/media/cloudinary.server";
 import {
   CategoryModel,
   ProductMediaModel,
@@ -249,15 +253,27 @@ export async function deleteVariant(productId: string, variantId: string) {
 
 /* ---------- media ---------- */
 
-async function syncPrimaryImage(productId: Types.ObjectId) {
-  const first = await ProductMediaModel.findOne({ productId })
+export async function syncPrimaryImage(productId: Types.ObjectId) {
+  const [first, second] = await ProductMediaModel.find({ productId })
     .sort({ sortOrder: 1 })
+    .limit(2)
     .lean();
   await ProductModel.updateOne(
     { _id: productId },
-    first
-      ? { $set: { primaryImagePublicId: first.publicId } }
-      : { $unset: { primaryImagePublicId: "" } },
+    {
+      ...(first
+        ? {
+            $set: {
+              primaryImagePublicId: first.publicId,
+              ...(second ? { secondaryImagePublicId: second.publicId } : {}),
+            },
+          }
+        : {}),
+      $unset: {
+        ...(first ? {} : { primaryImagePublicId: "" }),
+        ...(second ? {} : { secondaryImagePublicId: "" }),
+      },
+    },
   );
 }
 
@@ -269,6 +285,7 @@ export async function addMedia(productId: string, input: MediaInput) {
   }
   if (!(await ProductModel.exists({ _id: pid })))
     throw new AppError("NOT_FOUND", "Product not found");
+  await verifyUploadedImage(input.publicId);
   if (input.variantId) {
     const ok = await ProductVariantModel.exists({
       _id: toObjectId(input.variantId),

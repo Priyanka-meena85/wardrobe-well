@@ -29,6 +29,12 @@ export function BasicTab({
     shortDescription: product.shortDescription ?? "",
     description: product.description ?? "",
     categoryIds: product.categories.map((c) => c.id),
+    subcategory: product.subcategory ?? "",
+    pattern: product.pattern ?? "",
+    fit: product.fit ?? "",
+    isFeatured: product.isFeatured,
+    isBestseller: product.isBestseller,
+    isNewArrival: product.isNewArrival,
     fabric: product.fabric ?? "",
     workType: product.workType ?? "",
     occasion: product.occasion.join(", "),
@@ -51,6 +57,12 @@ export function BasicTab({
         shortDescription: f.shortDescription || undefined,
         description: f.description || undefined,
         categoryIds: f.categoryIds,
+        subcategory: f.subcategory || undefined,
+        pattern: f.pattern || undefined,
+        fit: f.fit || undefined,
+        isFeatured: f.isFeatured,
+        isBestseller: f.isBestseller,
+        isNewArrival: f.isNewArrival,
         fabric: f.fabric || undefined,
         workType: f.workType || undefined,
         occasion: csv(f.occasion),
@@ -149,6 +161,48 @@ export function BasicTab({
             maxLength={80}
           />
         </Field>
+        <Field id="sub" label="Subcategory">
+          <Input
+            id="sub"
+            value={f.subcategory}
+            onChange={(e) => set("subcategory", e.target.value)}
+            maxLength={60}
+          />
+        </Field>
+        <Field id="pattern" label="Pattern">
+          <Input
+            id="pattern"
+            value={f.pattern}
+            onChange={(e) => set("pattern", e.target.value)}
+            maxLength={60}
+          />
+        </Field>
+        <Field id="fit" label="Fit">
+          <Input
+            id="fit"
+            value={f.fit}
+            onChange={(e) => set("fit", e.target.value)}
+            maxLength={60}
+          />
+        </Field>
+        <div className="flex flex-wrap items-center gap-5 text-sm sm:col-span-2">
+          {(
+            [
+              ["isNewArrival", "New arrival"],
+              ["isBestseller", "Bestseller"],
+              ["isFeatured", "Featured"],
+            ] as const
+          ).map(([k, label]) => (
+            <label key={k} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={f[k]}
+                onChange={(e) => set(k, e.target.checked)}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
         <Field id="work" label="Work type">
           <Input
             id="work"

@@ -35,7 +35,7 @@ export const categories: CategoryContent[] = [
   },
   {
     slug: "anarkalis",
-    name: "Anarkalis",
+    name: "Anarkali Suits",
     tagline: "Flow, in full circle",
     intro:
       "Floor-grazing Anarkalis in rich fabrics, from embroidered festive sets to lighter daytime pieces.",
@@ -57,6 +57,162 @@ export const categories: CategoryContent[] = [
       title: "Kurta Sets",
       description:
         "Chikankari, cotton and silk-blend kurta sets that move from daytime to celebration.",
+    },
+  },
+  {
+    slug: "co-ord-sets",
+    name: "Co-ord Sets",
+    tagline: "Matched, modern, effortless",
+    intro:
+      "Tailored top-and-trouser and kurta-and-sharara sets in breathable weaves, made to be worn together or mixed apart.",
+    subcategories: ["Chanderi", "Linen blend", "Cotton silk", "Printed"],
+    seo: {
+      title: "Co-ord Sets",
+      description:
+        "Ethnic co-ord sets in Chanderi, linen blend and cotton silk: polished, comfortable and easy to style.",
+    },
+  },
+  {
+    slug: "salwar-suits",
+    name: "Salwar Suits",
+    tagline: "Classic cuts, fresh colour",
+    intro:
+      "Straight-cut and Patiala salwar suits with mirror work, phulkari and block prints, finished with matching dupattas.",
+    subcategories: ["Straight suit", "Patiala", "Mirror work", "Phulkari"],
+    seo: {
+      title: "Salwar Suits",
+      description:
+        "Salwar suit sets with mirror work, phulkari and block prints, complete with a matching dupatta.",
+    },
+  },
+  {
+    slug: "indo-western",
+    name: "Indo-Western Dresses",
+    tagline: "Heritage, cut differently",
+    intro:
+      "Gowns, jacket sets and fusion dresses that carry Indian weaves and embroidery into contemporary silhouettes.",
+    subcategories: ["Gowns", "Jacket sets", "Fusion dresses", "Capes"],
+    seo: {
+      title: "Indo-Western Dresses",
+      description:
+        "Indo-western gowns, jacket sets and fusion dresses with Indian weaves in contemporary silhouettes.",
+    },
+  },
+  {
+    slug: "festive-wear",
+    name: "Festive Wear",
+    tagline: "Made for the celebrations",
+    intro:
+      "Sharara sets, embroidered kurtas and silk ensembles for Diwali, Eid, Karwa Chauth and every family gathering.",
+    subcategories: ["Sharara sets", "Silk kurtas", "Gharara", "Embroidered sets"],
+    seo: {
+      title: "Festive Wear",
+      description:
+        "Festive ethnic wear for Diwali, Eid and family celebrations: sharara sets, silk kurtas and embroidered ensembles.",
+    },
+  },
+  {
+    slug: "wedding-collection",
+    name: "Wedding Collection",
+    tagline: "For the main event",
+    intro:
+      "Bridal lehengas, heavily worked sarees and couture-level ensembles for the bride and the wedding party.",
+    subcategories: ["Bridal lehenga", "Bridal saree", "Reception", "Wedding guest"],
+    seo: {
+      title: "Wedding Collection",
+      description:
+        "Bridal lehengas, wedding sarees and reception looks with hand embroidery, ready to ship or made to measure.",
+    },
+  },
+  {
+    slug: "dupattas",
+    name: "Dupattas",
+    tagline: "The finishing touch",
+    intro:
+      "Banarasi, phulkari, Chanderi and organza dupattas that lift a plain suit into an occasion outfit.",
+    subcategories: ["Banarasi", "Phulkari", "Chanderi", "Organza"],
+    seo: {
+      title: "Dupattas",
+      description:
+        "Banarasi, phulkari, Chanderi and organza dupattas to complete any ethnic outfit.",
+    },
+  },
+  {
+    slug: "kurtis",
+    name: "Kurtis",
+    tagline: "Effortless everyday craft",
+    intro:
+      "Breathable cotton, mulmul and block-printed kurtis tailored for workdays, errands and casual gatherings.",
+    subcategories: ["A-line", "Straight", "Anarkali", "Short kurtis"],
+    seo: {
+      title: "Kurtis",
+      description:
+        "Shop cotton, mulmul and handcrafted kurtis for work and everyday wear at wardrobe well.",
+    },
+  },
+  {
+    slug: "ethnic-gowns",
+    name: "Ethnic Gowns",
+    tagline: "Fluid evening silhouettes",
+    intro:
+      "Floor-length embroidered and flared gowns crafted for receptions, sangeets and cocktail evenings.",
+    subcategories: ["Reception", "Cape gowns", "Silk gowns", "Embroidered"],
+    seo: {
+      title: "Ethnic Gowns",
+      description:
+        "Floor-length ethnic gowns with hand embroidery for receptions and evening celebrations.",
+    },
+  },
+  {
+    slug: "blouses",
+    name: "Blouses",
+    tagline: "Tailored to the drape",
+    intro:
+      "Brocade, raw silk and hand-embroidered saree blouses available ready-to-wear or stitched to measure.",
+    subcategories: ["Brocade", "Raw silk", "Embroidered", "Custom stitched"],
+    seo: {
+      title: "Blouses",
+      description:
+        "Brocade, raw silk and embroidered saree blouses, ready to wear or made to measure.",
+    },
+  },
+  {
+    slug: "ethnic-bottoms",
+    name: "Ethnic Bottoms",
+    tagline: "Paired with precision",
+    intro:
+      "Palazzos, shararas, churidars and tapered trousers cut to complement kurtas and tunics.",
+    subcategories: ["Palazzos", "Shararas", "Cigarette pants", "Skirts"],
+    seo: {
+      title: "Ethnic Bottoms",
+      description:
+        "Palazzos, shararas and tailored ethnic trousers in cotton, Chanderi and silk blends.",
+    },
+  },
+  {
+    slug: "accessories",
+    name: "Accessories",
+    tagline: "Heirloom accents",
+    intro:
+      "Potlis, embroidered clutches, stoles and finishing accents chosen to pair with your ensemble.",
+    subcategories: ["Potlis", "Clutches", "Stoles", "Hair accents"],
+    seo: {
+      title: "Accessories",
+      description:
+        "Embroidered potlis, clutches and ethnic accessories curated by wardrobe well.",
+    },
+  },
+  {
+    slug: "custom-stitched",
+    name: "Custom-Stitched Outfits",
+    tagline: "Made to your measure",
+    intro:
+      "Bespoke lehengas, sarees with custom blouses and occasionwear tailored to your exact measurements.",
+    subcategories: ["Bridal", "Custom lehengas", "Custom blouses", "Anarkalis"],
+    seo: {
+      title: "Custom-Stitched Outfits",
+      description:
+        "Ethnic outfits tailored to your exact measurements and produced to order at wardrobe well.",
     },
   },
 ];
@@ -103,6 +259,35 @@ export const collections: CollectionContent[] = [
     seo: {
       title: "Made to Measure",
       description: "Outfits stitched to your measurements, produced after you order.",
+    },
+  },
+  {
+    slug: "wedding",
+    name: "Wedding Trousseau",
+    eyebrow: "Collection",
+    intro: "Bridal lehengas, zardozi sarees and reception silhouettes.",
+    story: [
+      "Our Wedding Trousseau brings together heirloom weaves and bridal embroidery for pheras, sangeet and reception evenings.",
+      "Every piece can be ordered ready-to-ship or tailored to your measurements.",
+    ],
+    seo: {
+      title: "Wedding Trousseau",
+      description:
+        "Bridal lehengas, zardozi sarees and reception outfits at wardrobe well.",
+    },
+  },
+  {
+    slug: "limited-edition",
+    name: "Limited Edition",
+    eyebrow: "Collection",
+    intro: "Small-batch weaves crafted in numbered runs.",
+    story: [
+      "Woven and embroidered in small batches with artisan clusters across India, never mass-reproduced.",
+    ],
+    seo: {
+      title: "Limited Edition",
+      description:
+        "Small-batch artisan weaves and embroidered occasionwear at wardrobe well.",
     },
   },
 ];
@@ -258,6 +443,157 @@ export const infoPages: InfoPage[] = [
     ],
     seo: { title: "Contact", description: "Contact wardrobe well customer care." },
   },
+  {
+    slug: "faq",
+    title: "Frequently asked questions",
+    eyebrow: "Client Care",
+    intro: "Quick answers on sizing, orders, delivery and care.",
+    status: "published",
+    sections: [
+      {
+        heading: "Sizing and fit",
+        paragraphs: [
+          "Every product page lists the fit. Use the size guide to match your measurements, and if you are between sizes, choose the larger one: we can advise on alterations.",
+          "Selected lehengas and bridal pieces can be made to your measurements. Look for the Made to order label.",
+        ],
+      },
+      {
+        heading: "Orders and payment",
+        paragraphs: [
+          "You can pay online by UPI, card or netbanking. Cash on delivery is available on eligible orders up to the limit shown at checkout.",
+          "You can cancel an order from your account until it ships. Paid orders are refunded to the original payment method.",
+        ],
+      },
+      {
+        heading: "Delivery and returns",
+        paragraphs: [
+          "Delivery across India is complimentary on orders above ₹2,999. See Shipping & Delivery for timelines.",
+          "Eligible items can be returned within 7 days of delivery. See Returns & Exchanges for what qualifies.",
+        ],
+      },
+      {
+        heading: "Fabric care",
+        paragraphs: [
+          "Silks, velvets, nets and organza: dry clean only. Cottons and linen blends: gentle hand wash in cold water and dry in shade. Each product page lists its care instructions.",
+        ],
+      },
+    ],
+    seo: {
+      title: "FAQs",
+      description:
+        "Answers on sizing, orders, payment, delivery, returns and fabric care at wardrobe well.",
+    },
+  },
+  {
+    slug: "privacy",
+    title: "Privacy policy",
+    eyebrow: "Legal",
+    intro: "How we collect, use and protect your personal information.",
+    status: "draft",
+    sections: [
+      {
+        heading: "What we collect",
+        paragraphs: [
+          "Account details (name, email, phone), delivery addresses, order and payment status, and the messages you send us. Card and UPI details are entered with our payment provider and are never stored by us.",
+        ],
+      },
+      {
+        heading: "How we use it",
+        paragraphs: [
+          "To process and deliver orders, provide support, and, only if you subscribe, to send our newsletter. You can unsubscribe from any email.",
+          "Analytics cookies are used only if you accept them in the cookie banner.",
+        ],
+      },
+      {
+        heading: "Your choices",
+        paragraphs: [
+          "You can ask to see, correct or delete your data by writing to our care address.",
+        ],
+      },
+    ],
+    seo: {
+      title: "Privacy policy",
+      description:
+        "How wardrobe well collects, uses and protects your personal information.",
+    },
+  },
+  {
+    slug: "terms",
+    title: "Terms & conditions",
+    eyebrow: "Legal",
+    intro: "The terms that apply when you shop with wardrobe well.",
+    status: "draft",
+    sections: [
+      {
+        heading: "Orders and pricing",
+        paragraphs: [
+          "Prices are in Indian rupees and include GST. An order is confirmed when payment is received (or, for cash on delivery, when you verify the order). We may cancel an order if an item cannot be supplied, and will refund any payment.",
+        ],
+      },
+      {
+        heading: "Returns, exchanges and refunds",
+        paragraphs: [
+          "Our Returns & Exchanges page sets out what can be returned and how refunds are paid.",
+        ],
+      },
+      {
+        heading: "Your account",
+        paragraphs: [
+          "Keep your password private. Tell us immediately if you think someone else has used your account.",
+        ],
+      },
+    ],
+    seo: {
+      title: "Terms & conditions",
+      description: "The terms that apply when you shop with wardrobe well.",
+    },
+  },
+  {
+    slug: "fabric-guide",
+    title: "Fabric Guide",
+    eyebrow: "Client Care",
+    intro: "Understand our silks, cottons, organzas and care standards.",
+    status: "published",
+    sections: [
+      {
+        heading: "Natural & handloom weaves",
+        paragraphs: [
+          "Pure Banarasi silk, Chanderi and raw silk have subtle slubs that mark authentic handloom weaving.",
+        ],
+        bullets: [
+          "Katan & Banarasi silk: dry clean only, store wrapped in muslin",
+          "Georgette & Organza: steam gently on low heat, dry clean recommended",
+          "Mulmul & Chikankari cotton: gentle cold hand wash, dry in shade",
+        ],
+      },
+    ],
+    seo: {
+      title: "Fabric Guide",
+      description:
+        "Guide to silks, Chanderi, georgette and garment care at wardrobe well.",
+    },
+  },
+  {
+    slug: "refunds",
+    title: "Refund Policy",
+    eyebrow: "Client Care",
+    intro: "How refunds are processed for online and Cash on Delivery orders.",
+    status: "draft",
+    sections: [
+      {
+        heading: "Refund timelines",
+        paragraphs: [
+          "Online payments are refunded to the original UPI, card or bank account within 5–7 working days after quality inspection.",
+          "Cash on Delivery refunds are transferred via bank/UPI payout once your return is received and inspected.",
+        ],
+      },
+    ],
+    seo: {
+      title: "Refund Policy",
+      description:
+        "Refund eligibility and processing timelines for wardrobe well orders.",
+    },
+  },
 ];
 
 export const journalPosts: JournalPost[] = [
@@ -313,10 +649,11 @@ export const journalPosts: JournalPost[] = [
 ];
 
 export const occasions = [
-  { label: "Wedding", slug: "wedding" },
-  { label: "Haldi", slug: "haldi" },
-  { label: "Mehendi", slug: "mehendi" },
-  { label: "Festive", slug: "festive" },
+  { label: "Wedding Guest", slug: "wedding-guest" },
+  { label: "Festive Celebrations", slug: "festive" },
+  { label: "Everyday Elegance", slug: "everyday" },
+  { label: "Party Wear", slug: "party" },
+  { label: "Wedding Collection", slug: "wedding" },
 ] as const;
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);

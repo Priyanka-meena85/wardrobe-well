@@ -1,4 +1,5 @@
 import "server-only";
+import { getServerEnv } from "@/config/env";
 import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { SupplierModel } from "@/models/supplier.model";
@@ -23,6 +24,12 @@ export async function requireApiStaff(
     !hasPermission(user.permissions, ["admin.access", ...needed])
   ) {
     throw new AppError("FORBIDDEN", "You do not have permission to do this");
+  }
+  if (getServerEnv().REQUIRE_STAFF_MFA === "true" && !user.mfaEnabled) {
+    throw new AppError(
+      "FORBIDDEN",
+      "Turn on two-step verification to use the admin area",
+    );
   }
   return user;
 }

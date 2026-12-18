@@ -8,8 +8,16 @@ export const POST = route<RouteContext<"/api/v1/orders/[orderNumber]/returns">>(
   async (request, ctx) => {
     const user = await requireApiUser();
     const { orderNumber } = await ctx.params;
-    const { items } = returnRequestSchema.parse(await readJson(request));
-    const r = await requestReturn(user.id, orderNumber, items);
-    return created({ id: String(r._id), status: r.status }, "Return requested");
+    const { items, requestType, exchangeSize } = returnRequestSchema.parse(
+      await readJson(request),
+    );
+    const r = await requestReturn(user.id, orderNumber, items, new Date(), {
+      requestType,
+      exchangeSize,
+    });
+    return created(
+      { id: String(r._id), status: r.status },
+      requestType === "EXCHANGE" ? "Exchange requested" : "Return requested",
+    );
   },
 );

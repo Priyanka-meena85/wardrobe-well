@@ -1,29 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
+import { Suspense } from "react";
 import { Parallax } from "@/components/animations/parallax";
-import { Hero } from "@/components/layout/hero";
-import { CollectionRail } from "@/components/storefront/collection-rail";
+import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
+import { HeroCarousel } from "@/components/home/hero-carousel";
+import {
+  BestsellersRail,
+  NewArrivalsRail,
+  RailSkeleton,
+  TrendingRail,
+  TrendingSkeleton,
+} from "@/components/home/rails";
+import { Testimonials } from "@/components/home/testimonials";
+import { NewsletterForm } from "@/components/layout/newsletter-form";
+import { RecentlyViewed } from "@/components/storefront/recently-viewed";
 import { ButtonLink } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { categories, occasions } from "@/modules/cms/content";
 
-const services = [
-  {
-    title: "Made to measure",
-    body: "Share your measurements and we stitch your outfit after you order.",
-    href: "/collections/made-to-measure",
-  },
-  {
-    title: "Personal styling",
-    body: "Tell us the occasion and we will suggest the look.",
-    href: "/stylist",
-  },
-  {
-    title: "Size guide",
-    body: "Measure once and choose with confidence.",
-    href: "/pages/size-guide",
-  },
+const homeCategories = [
+  { slug: "sarees", name: "Sarees", note: "Six yards of heritage" },
+  { slug: "kurta-sets", name: "Kurta Sets", note: "Everyday, elevated" },
+  { slug: "lehengas", name: "Lehengas", note: "For the days that matter" },
+  { slug: "anarkalis", name: "Anarkalis", note: "Flow, in full circle" },
+  { slug: "co-ord-sets", name: "Co-ord Sets", note: "Matched, modern" },
+  { slug: "festive-wear", name: "Festive Wear", note: "Made for celebrations" },
 ];
+
+const occasionImages: Record<string, { src: string; note: string }> = {
+  "wedding-guest": { src: "occasion-wedding-guest", note: "Dress for the baraat" },
+  festive: { src: "occasion-festive", note: "Diwali to Eid" },
+  everyday: { src: "occasion-everyday", note: "Light, easy, polished" },
+  party: { src: "occasion-party", note: "After-dark glamour" },
+  wedding: { src: "occasion-wedding", note: "For the main event" },
+};
+
+const gallery = ["a", "b", "c", "d", "e", "f"];
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -34,6 +46,39 @@ const organizationJsonLd = {
   email: siteConfig.supportEmail,
 };
 
+function SectionHead({
+  id,
+  eyebrow,
+  title,
+  href,
+  cta,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  href?: string;
+  cta?: string;
+}) {
+  return (
+    <Reveal className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id={id} className="font-display text-wine mt-2 text-4xl sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+      {href ? (
+        <Link
+          href={href}
+          className="text-wine text-sm underline-offset-4 hover:underline"
+        >
+          {cta ?? "View all"}
+        </Link>
+      ) : null}
+    </Reveal>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
@@ -43,31 +88,38 @@ export default function HomePage() {
           __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero />
+      <HeroCarousel />
 
       <section aria-labelledby="shop-by-category" className="container-page mt-20">
-        <Reveal>
-          <p className="eyebrow">Shop by category</p>
-          <h2
-            id="shop-by-category"
-            className="font-display text-wine mt-2 text-4xl sm:text-5xl"
-          >
-            Find your silhouette
-          </h2>
-        </Reveal>
-        <Stagger className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {categories.map((c) => (
+        <SectionHead
+          id="shop-by-category"
+          eyebrow="Shop by category"
+          title="Find your silhouette"
+        />
+        <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {homeCategories.map((c) => (
             <StaggerItem key={c.slug}>
               <MaskReveal>
                 <Link
                   href={`/category/${c.slug}`}
-                  className="group from-wine-100 to-ivory-dark hover:from-wine hover:to-wine-deep flex aspect-[4/5] flex-col justify-end rounded-lg bg-gradient-to-br p-5 transition-colors duration-500"
+                  className="group relative block aspect-[4/5] overflow-hidden rounded-md"
                 >
-                  <span className="eyebrow group-hover:!text-gold-light">
-                    {c.tagline}
-                  </span>
-                  <span className="font-heading text-wine-deep group-hover:text-ivory mt-1 text-xl">
-                    {c.name}
+                  <Image
+                    src={`/images/site/cat-${c.slug}.jpg`}
+                    alt={`${c.name} collection`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 50vw"
+                    className="ease-brand object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden
+                    className="from-wine-deep/75 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
+                  />
+                  <span className="text-ivory absolute inset-x-4 bottom-4">
+                    <span className="eyebrow !text-gold-light block">{c.note}</span>
+                    <span className="font-display mt-1 block text-2xl sm:text-3xl">
+                      {c.name}
+                    </span>
                   </span>
                 </Link>
               </MaskReveal>
@@ -76,89 +128,261 @@ export default function HomePage() {
         </Stagger>
       </section>
 
-      <section aria-labelledby="collections" className="container-page mt-24">
-        <Reveal>
-          <p className="eyebrow">Collections</p>
-          <h2
-            id="collections"
-            className="font-display text-wine mt-2 text-4xl sm:text-5xl"
-          >
-            Stories worth wearing
-          </h2>
-        </Reveal>
-        <CollectionRail />
+      <section aria-labelledby="new-arrivals" className="container-page mt-24">
+        <SectionHead
+          id="new-arrivals"
+          eyebrow="Just in"
+          title="New Arrivals"
+          href="/shop?flag=new&sort=newest"
+        />
+        <div className="mt-8">
+          <Suspense fallback={<RailSkeleton />}>
+            <NewArrivalsRail />
+          </Suspense>
+        </div>
       </section>
 
-      <section aria-labelledby="occasions" className="bg-ivory-dark mt-24 py-16">
-        <div className="container-page">
-          <Reveal className="text-center">
-            <p className="eyebrow">Occasion finder</p>
-            <h2
-              id="occasions"
-              className="font-display text-wine mt-2 text-4xl sm:text-5xl"
-            >
-              What are you celebrating?
-            </h2>
-          </Reveal>
-          <ul className="mt-8 flex flex-wrap justify-center gap-3">
-            {occasions.map((o) => (
-              <li key={o.slug}>
-                <ButtonLink href={`/shop?occasion=${o.slug}`} variant="outline" size="lg">
-                  {o.label}
-                </ButtonLink>
-              </li>
-            ))}
-          </ul>
+      <section aria-labelledby="bestsellers" className="container-page mt-24">
+        <SectionHead
+          id="bestsellers"
+          eyebrow="Most loved"
+          title="Bestsellers"
+          href="/shop?sort=popular"
+        />
+        <div className="mt-8">
+          <Suspense fallback={<RailSkeleton />}>
+            <BestsellersRail />
+          </Suspense>
         </div>
       </section>
 
       <section
-        aria-labelledby="craft"
+        aria-labelledby="campaign"
         className="bg-wine-deep text-ivory relative mt-24 overflow-hidden"
       >
-        <Parallax className="absolute inset-0" distance={80}>
-          <div
-            aria-hidden
-            className="size-full scale-125 bg-[radial-gradient(circle_at_20%_30%,rgba(179,147,90,0.35),transparent_50%),radial-gradient(circle_at_80%_70%,rgba(118,47,58,0.9),transparent_55%)]"
+        <Parallax className="absolute inset-0" distance={70}>
+          <Image
+            src="/images/site/campaign.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="scale-125 object-cover object-right opacity-90"
           />
         </Parallax>
-        <div className="container-page relative py-24">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow !text-gold-light">Craftsmanship</p>
-            <h2 id="craft" className="font-display mt-2 text-5xl sm:text-6xl">
-              Tradition, reimagined
+        <div
+          aria-hidden
+          className="from-wine-deep via-wine-deep/70 absolute inset-0 bg-gradient-to-r to-transparent"
+        />
+        <div className="container-page relative py-24 sm:py-32">
+          <Reveal className="max-w-xl">
+            <p className="eyebrow !text-gold-light">The Campaign</p>
+            <h2 id="campaign" className="font-display mt-2 text-5xl sm:text-7xl">
+              Tradition, Reimagined.
             </h2>
-            <p className="text-ivory/80 mt-5 text-lg leading-relaxed">
-              Embroidery, weaves and finishing reviewed piece by piece, so what reaches
-              you is made to last.
+            <p className="text-ivory/85 mt-5 text-lg leading-relaxed">
+              Heritage weaves and hand embroidery, cut for the way you live now. Pieces
+              made to be worn, loved and passed on.
             </p>
-            <ButtonLink href="/pages/craft" variant="gold" size="lg" className="mt-8">
-              Our craft
+            <ButtonLink
+              href="/shop?flag=featured"
+              variant="gold"
+              size="lg"
+              className="mt-8"
+            >
+              Shop the Edit
             </ButtonLink>
           </Reveal>
         </div>
       </section>
 
-      <section aria-labelledby="services" className="container-page mt-24">
-        <h2 id="services" className="sr-only">
-          Services
-        </h2>
-        <Stagger className="grid gap-4 md:grid-cols-3">
-          {services.map((s) => (
-            <StaggerItem key={s.title}>
-              <Link
-                href={s.href}
-                className="group border-line bg-surface hover:shadow-soft block h-full rounded-lg border p-6 transition-shadow"
-              >
-                <h3 className="font-heading text-wine text-xl">{s.title}</h3>
-                <p className="text-ink-muted mt-2 text-sm leading-relaxed">{s.body}</p>
-                <span className="text-wine mt-4 inline-block text-sm underline-offset-4 group-hover:underline">
-                  Learn more
-                </span>
-              </Link>
+      <section aria-labelledby="occasions" className="container-page mt-24">
+        <SectionHead
+          id="occasions"
+          eyebrow="Shop by occasion"
+          title="What are you celebrating?"
+        />
+        <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+          {occasions.map((o) => {
+            const img = occasionImages[o.slug]!;
+            return (
+              <StaggerItem key={o.slug}>
+                <Link
+                  href={`/shop?occasion=${o.slug}`}
+                  className="group relative block aspect-[4/5] overflow-hidden rounded-md"
+                >
+                  <Image
+                    src={`/images/site/${img.src}.jpg`}
+                    alt={`${o.label}`}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, 50vw"
+                    className="ease-brand object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden
+                    className="from-wine-deep/80 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
+                  />
+                  <span className="text-ivory absolute inset-x-3 bottom-3">
+                    <span className="font-heading block text-lg leading-tight">
+                      {o.label}
+                    </span>
+                    <span className="text-gold-light block text-xs">{img.note}</span>
+                  </span>
+                </Link>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
+      </section>
+
+      <section aria-labelledby="trending" className="container-page mt-24">
+        <SectionHead
+          id="trending"
+          eyebrow="Trending now"
+          title="What everyone is wearing"
+          href="/shop?sort=popular"
+        />
+        <div className="mt-8">
+          <Suspense fallback={<TrendingSkeleton />}>
+            <TrendingRail />
+          </Suspense>
+        </div>
+      </section>
+
+      <section aria-labelledby="story" className="bg-powder mt-24 py-16 sm:py-24">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-md">
+              <Image
+                src="/images/site/story.jpg"
+                alt="Model in a steel-blue saree with a woven border (illustration)"
+                fill
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="eyebrow">Our story</p>
+            <h2 id="story" className="font-display text-wine mt-2 text-4xl sm:text-5xl">
+              The Art of Indian Elegance
+            </h2>
+            <div className="text-ink-muted mt-5 max-w-lg space-y-4 leading-relaxed">
+              <p>
+                wardrobe well began with a simple belief: the clothes our grandmothers
+                treasured, the weaves, the zari, the hand embroidery, deserve to be worn
+                every day, not only kept for one occasion.
+              </p>
+              <p>
+                We work with weavers and embroiderers across India, choose fabrics that
+                feel as good as they look, and cut each piece for the way women dress
+                today. Every outfit is checked by hand before it reaches you.
+              </p>
+            </div>
+            <ButtonLink href="/pages/about" variant="outline" size="lg" className="mt-8">
+              Read our story
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+
+      <Testimonials />
+
+      <section aria-labelledby="offers-ai" className="container-page mt-20">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="border-gold/40 bg-gold-light/20 rounded-lg border p-8">
+            <p className="eyebrow">Seasonal Offers</p>
+            <h2
+              id="offers-ai"
+              className="font-display text-wine mt-2 text-3xl sm:text-4xl"
+            >
+              Festive Savings &amp; Studio Exclusives
+            </h2>
+            <p className="text-ink-muted mt-3 text-sm leading-relaxed">
+              Explore marked-down silks, Anarkalis and ready-to-ship occasion pieces with
+              instant savings.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/shop?onSale=1" variant="primary">
+                Shop Offers &amp; Sale
+              </ButtonLink>
+              <ButtonLink href="/collections/limited-edition" variant="outline">
+                Limited Edition
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="border-line bg-surface rounded-lg border p-8">
+            <p className="eyebrow">AI Wardrobe Tools</p>
+            <h2 className="font-display text-wine mt-2 text-3xl sm:text-4xl">
+              Style &amp; Try On Virtually
+            </h2>
+            <p className="text-ink-muted mt-3 text-sm leading-relaxed">
+              Describe your occasion for curated outfit picks, or preview silhouettes with
+              our Virtual Try-On studio.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/stylist" variant="gold">
+                AI Fashion Stylist
+              </ButtonLink>
+              <ButtonLink href="/try-on" variant="outline">
+                Virtual Try-On
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <span className="eyebrow mr-2">All Categories:</span>
+          {categories.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="border-line hover:border-wine hover:text-wine rounded-full border px-3 py-1 text-xs"
+            >
+              {cat.name}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <RecentlyViewed />
+
+      <section aria-labelledby="gallery" className="container-page mt-24">
+        <SectionHead
+          id="gallery"
+          eyebrow="Style inspiration"
+          title="The wardrobe well look"
+        />
+        <Stagger className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-6">
+          {gallery.map((g) => (
+            <StaggerItem key={g}>
+              <div className="group relative aspect-square overflow-hidden rounded-sm">
+                <Image
+                  src={`/images/site/social-${g}.jpg`}
+                  alt=""
+                  aria-hidden
+                  sizes="(min-width: 1024px) 16vw, 50vw"
+                  fill
+                  className="ease-brand object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
             </StaggerItem>
           ))}
         </Stagger>
+      </section>
+
+      <section aria-labelledby="newsletter" className="container-page mt-24">
+        <Reveal className="bg-wine-100 rounded-md px-6 py-14 text-center sm:py-20">
+          <p className="eyebrow">Newsletter</p>
+          <h2
+            id="newsletter"
+            className="font-display text-wine mt-2 text-4xl sm:text-5xl"
+          >
+            Be the First to Discover What’s New
+          </h2>
+          <p className="text-ink-muted mx-auto mt-3 max-w-md text-sm">
+            New arrivals, festive edits and early access, once or twice a month.
+          </p>
+          <NewsletterForm tone="light" />
+        </Reveal>
       </section>
     </>
   );

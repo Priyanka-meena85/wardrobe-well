@@ -8,9 +8,23 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/supplier", "/account", "/api/", "/styleguide"],
+        // Private, transactional and duplicate-content pages stay out of search results.
+        disallow: [
+          "/admin",
+          "/supplier",
+          "/account",
+          "/api/",
+          "/styleguide",
+          "/checkout",
+          "/cart",
+          "/wishlist",
+          "/unsubscribe",
+          "/login",
+          "/register",
+        ],
       },
     ],
     sitemap: `${base}/sitemap.xml`,
+    host: base,
   };
 }

@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Never ship source maps to browsers: they expose original source.
+  productionBrowserSourceMaps: false,
   reactStrictMode: true,
   // Mongoose must stay a Node.js runtime dependency, never bundled for the edge.
   serverExternalPackages: ["mongoose"],
@@ -45,7 +47,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The API is same-origin only: no CORS headers are ever sent, and other sites may not embed its responses.
+      {
+        source: "/api/:path*",
+        headers: [
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+    ];
   },
   turbopack: {
     rules: {

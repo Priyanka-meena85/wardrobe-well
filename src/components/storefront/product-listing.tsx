@@ -1,11 +1,11 @@
 import { connection } from "next/server";
 import { FilterDrawer } from "@/components/shop/filter-drawer";
 import { ProductFilters } from "@/components/shop/product-filters";
-import { ProductGrid } from "@/components/product/product-grid";
 import { Pagination } from "@/components/ui/pagination";
 import { getFacets, listProducts } from "@/modules/catalogue/catalogue.service";
 import { listQuerySchema } from "@/modules/catalogue/schemas";
 import { CatalogueEmpty } from "./catalogue-empty";
+import { ProductListingResults } from "./product-listing-results";
 
 type SP = Record<string, string | string[] | undefined>;
 
@@ -47,6 +47,8 @@ export async function ProductListing({
     "color",
     "fabric",
     "occasion",
+    "madeToOrder",
+    "onSale",
     "minPrice",
     "maxPrice",
     "q",
@@ -71,7 +73,7 @@ export async function ProductListing({
         </div>
         {result.items.length > 0 ? (
           <>
-            <ProductGrid products={result.items} />
+            <ProductListingResults products={result.items} />
             <Pagination
               page={result.page}
               totalPages={result.totalPages}

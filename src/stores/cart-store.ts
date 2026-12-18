@@ -12,7 +12,12 @@ type State = {
   busy: boolean;
   setDrawer: (open: boolean) => void;
   refresh: () => Promise<void>;
-  add: (variantId: string, quantity?: number) => Promise<boolean>;
+  add: (
+    variantId: string,
+    quantity?: number,
+    customisation?: CartLine["customisation"],
+    openDrawer?: boolean,
+  ) => Promise<boolean>;
   setQuantity: (lineId: string, quantity: number) => Promise<void>;
   remove: (lineId: string) => Promise<void>;
   applyCoupon: (code: string) => Promise<boolean>;
@@ -53,14 +58,18 @@ export const useCartStore = create<State>((set) => {
       const r = await call("");
       if (r.ok && r.data) set({ cart: r.data });
     },
-    add: async (variantId, quantity = 1) => {
+    add: async (variantId, quantity = 1, customisation, openDrawer = true) => {
       set({ busy: true });
       const ok = apply(
         await call("/items", {
           method: "POST",
-          body: JSON.stringify({ variantId, quantity }),
+          body: JSON.stringify({
+            variantId,
+            quantity,
+            ...(customisation ? { customisation } : {}),
+          }),
         }),
-        true,
+        openDrawer,
       );
       set({ busy: false });
       return ok;

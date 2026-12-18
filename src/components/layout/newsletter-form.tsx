@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { apiFetch } from "@/lib/api/client";
 
-export function NewsletterForm() {
+export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="mt-6 max-w-sm"
+      className={tone === "light" ? "mx-auto mt-6 max-w-md text-left" : "mt-6 max-w-sm"}
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -30,12 +30,15 @@ export function NewsletterForm() {
         }
       }}
     >
-      <label htmlFor="nl-email" className="eyebrow !text-gold-light block">
+      <label
+        htmlFor={`nl-email-${tone}`}
+        className={`eyebrow block ${tone === "dark" ? "!text-gold-light" : ""}`}
+      >
         Be first to know
       </label>
       <div className="mt-2 flex gap-2">
         <input
-          id="nl-email"
+          id={`nl-email-${tone}`}
           type="email"
           required
           autoComplete="email"
@@ -46,12 +49,14 @@ export function NewsletterForm() {
         />
         <button
           disabled={busy}
-          className="bg-gold text-wine-deep hover:bg-gold-light h-11 rounded-md px-4 text-sm font-medium disabled:opacity-60"
+          className={`h-11 rounded-md px-4 text-sm font-medium disabled:opacity-60 ${tone === "light" ? "bg-wine text-ivory hover:bg-wine-deep" : "bg-gold text-wine-deep hover:bg-gold-light"}`}
         >
           Join
         </button>
       </div>
-      <p className="text-ivory/60 mt-2 text-xs">
+      <p
+        className={`mt-2 text-xs ${tone === "dark" ? "text-ivory/60" : "text-ink-muted"}`}
+      >
         New arrivals and offers by email. Unsubscribe any time.
       </p>
       {msg ? (

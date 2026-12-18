@@ -1,7 +1,9 @@
 import { HeaderCartLink } from "@/components/cart/header-cart-link";
-import { Heart, Search, User } from "lucide-react";
+import { Heart, User } from "lucide-react";
 import Link from "next/link";
 import { mainNav, siteConfig } from "@/config/site";
+import { AnnouncementBar } from "./announcement-bar";
+import { SearchOverlay } from "./search-overlay";
 import { MegaMenu } from "./mega-menu";
 import { MobileNav } from "./mobile-nav";
 
@@ -11,9 +13,7 @@ const iconLink =
 export function SiteHeader() {
   return (
     <header className="border-line bg-ivory/95 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="bg-wine-deep text-ivory px-4 py-2 text-center text-xs tracking-wider">
-        {siteConfig.announcement}
-      </div>
+      <AnnouncementBar messages={siteConfig.announcements} />
       <div className="container-page flex h-16 items-center gap-2">
         <MobileNav items={mainNav} />
         <Link
@@ -38,9 +38,7 @@ export function SiteHeader() {
           <MegaMenu />
         </nav>
         <div className="flex items-center">
-          <Link href="/shop" aria-label="Search" className={iconLink}>
-            <Search className="size-5" />
-          </Link>
+          <SearchOverlay className={iconLink} />
           <Link href="/account" aria-label="Account" className={iconLink}>
             <User className="size-5" />
           </Link>

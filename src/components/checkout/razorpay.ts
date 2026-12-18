@@ -59,7 +59,7 @@ export async function openRazorpay(
       name: "wardrobe well",
       description: "Your order",
       prefill,
-      theme: { color: "#2E5E88" },
+      theme: { color: "#315B82" },
       handler: (r: RazorpayResult) => resolve(r),
       modal: { ondismiss: () => resolve(null) },
     });

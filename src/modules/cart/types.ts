@@ -15,6 +15,14 @@ export type CartLineView = {
   /** Excluded from totals: removed from sale or out of stock. */
   unavailable: boolean;
   madeToOrderDays?: number;
+  customisation?: {
+    bust?: string;
+    waist?: string;
+    hips?: string;
+    length?: string;
+    shoulder?: string;
+    note?: string;
+  };
 };
 
 export type PricedLineView = {

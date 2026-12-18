@@ -2,6 +2,7 @@ import { BackToTop } from "@/components/animations/back-to-top";
 import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 
 export default function StoreLayout({ children }: LayoutProps<"/">) {
   return (
@@ -18,6 +19,7 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppButton />
       <BackToTop />
     </>
   );

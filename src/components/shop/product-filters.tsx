@@ -10,9 +10,11 @@ import type { Facets } from "@/modules/catalogue/types";
 const SORTS = [
   { value: "", label: "Featured" },
   { value: "newest", label: "Newest" },
+  { value: "bestselling", label: "Bestselling" },
+  { value: "rating", label: "Highest rated" },
+  { value: "popular", label: "Most reviewed" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
-  { value: "popular", label: "Most reviewed" },
 ];
 
 /**
@@ -60,6 +62,8 @@ export function ProductFilters({
     "color",
     "fabric",
     "occasion",
+    "madeToOrder",
+    "onSale",
     "minPrice",
     "maxPrice",
   ].filter((k) => sp.get(k)).length;
@@ -223,6 +227,31 @@ export function ProductFilters({
         </fieldset>
       ) : null}
 
+      <div>
+        <label htmlFor={`${idPrefix}-mto`} className={field}>
+          Availability
+        </label>
+        <select
+          id={`${idPrefix}-mto`}
+          className={select}
+          value={sp.get("madeToOrder") ?? ""}
+          onChange={(e) => setOrClear("madeToOrder", e.target.value)}
+        >
+          <option value="">All pieces</option>
+          <option value="false">Ready to ship</option>
+          <option value="true">Made to order</option>
+        </select>
+      </div>
+
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={sp.get("onSale") === "1" || sp.get("onSale") === "true"}
+          onChange={(e) => setOrClear("onSale", e.target.checked ? "1" : "")}
+        />
+        Offers &amp; sale only
+      </label>
+
       {activeCount > 0 ? (
         <Button
           type="button"
@@ -231,9 +260,16 @@ export function ProductFilters({
             setMin("");
             setMax("");
             push((p) =>
-              ["size", "color", "fabric", "occasion", "minPrice", "maxPrice"].forEach(
-                (k) => p.delete(k),
-              ),
+              [
+                "size",
+                "color",
+                "fabric",
+                "occasion",
+                "madeToOrder",
+                "onSale",
+                "minPrice",
+                "maxPrice",
+              ].forEach((k) => p.delete(k)),
             );
           }}
         >

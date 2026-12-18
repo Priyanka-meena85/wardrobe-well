@@ -22,6 +22,7 @@ const itemSchema = new Schema(
     taxIncluded: { type: Number, required: true, min: 0 },
     hsn: { type: String },
     returnedQuantity: { type: Number, default: 0, min: 0 },
+    customisation: { type: Schema.Types.Mixed },
   },
   { _id: true },
 );

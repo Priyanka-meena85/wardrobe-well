@@ -1,12 +1,11 @@
 /**
- * Seeds categories and collections from the brand content layer, plus a small set of
- * SAMPLE products (tag "sample") so the storefront has something to render.
- *   npm run db:seed      add / refresh
- *   npm run db:unseed    remove sample products only
- * Sample products get illustrations from scripts/sample-images (made by gen-sample-images.mjs),
- * uploaded to Cloudinary when CLOUDINARY_URL is set. Replace them with real photos in /admin/products.
+ * Seeds categories and collections from the brand content layer plus a DEMONSTRATION catalogue
+ * (scripts/catalog-data.ts: 42 products, every one tagged "sample").
+ *   npm run db:seed      add / refresh (safe to re-run: upserts by slug and SKU, uploads images once)
+ *   npm run db:unseed    remove every sample product, its variants, stock and images
+ * Product images are generated illustrations, uploaded to Cloudinary when CLOUDINARY_URL is set.
+ * Replace them with real photography in /admin/products. Ratings are demonstration values too.
  */
-import { existsSync } from "node:fs";
 import { v2 as cloudinary } from "cloudinary";
 import type { Types } from "mongoose";
 import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
@@ -16,262 +15,145 @@ import {
 } from "../src/modules/cms/content";
 import {
   CatalogueCollectionModel,
+  CategoryModel,
   CouponModel,
   InventoryBalanceModel,
-  WarehouseModel,
-  CategoryModel,
+  ProductMediaModel,
   ProductModel,
   ProductVariantModel,
-  ProductMediaModel,
+  WarehouseModel,
 } from "../src/models";
+import { CATALOG, careFor, type CatalogProduct } from "./catalog-data";
+import { renderProductImages } from "./illustrate";
 
 const unseed = process.argv.includes("--unseed");
-
-type Sample = {
-  slug: string;
-  name: string;
-  category: string;
-  collections: string[];
-  fabric: string;
-  workType?: string;
-  occasion: string[];
-  short: string;
-  mto?: boolean;
-  variants: {
-    color: string;
-    hex: string;
-    sizes: string[];
-    mrp: number;
-    selling: number;
-    policy?: string;
-  }[];
+const SAMPLE_FOLDER = "wardrobewell/products/catalog";
+const SIZES = {
+  std: ["XS", "S", "M", "L", "XL", "XXL"],
+  free: ["FREE"],
+  lehenga: ["XS", "S", "M", "L", "XL"],
+} as const;
+const COLLECTIONS: Record<string, (p: CatalogProduct) => boolean> = {
+  festive: (p) => p.occasion.includes("festive") || p.category === "festive-wear",
+  "heritage-weaves": (p) =>
+    /banarasi|kanjivaram|chanderi|handloom|phulkari|bandhani|brocade/i.test(
+      `${p.fabric} ${p.tags.join(" ")}`,
+    ),
+  "made-to-measure": (p) => !!p.mto || p.category === "wedding-collection",
 };
 
-const SAMPLES: Sample[] = [
-  {
-    slug: "sample-royal-zari-anarkali",
-    name: "Royal Zari Anarkali",
-    category: "anarkalis",
-    collections: ["festive"],
-    fabric: "Silk",
-    workType: "Zari",
-    occasion: ["festive", "wedding"],
-    short: "Sample product. A zari-embroidered Anarkali.",
-    variants: [
-      {
-        color: "Wine",
-        hex: "#762F3A",
-        sizes: ["S", "M", "L"],
-        mrp: 599900,
-        selling: 399900,
-      },
-      {
-        color: "Ivory",
-        hex: "#F3EBDD",
-        sizes: ["M"],
-        mrp: 649900,
-        selling: 449900,
-        policy: "MADE_TO_ORDER_ONLY",
-      },
-    ],
-  },
-  {
-    slug: "sample-banarasi-silk-saree",
-    name: "Banarasi Silk Saree",
-    category: "sarees",
-    collections: ["heritage-weaves", "festive"],
-    fabric: "Silk",
-    workType: "Handloom",
-    occasion: ["wedding", "festive"],
-    short: "Sample product. A handwoven silk saree.",
-    variants: [
-      { color: "Emerald", hex: "#1F6B4A", sizes: ["FREE"], mrp: 849900, selling: 849900 },
-    ],
-  },
-  {
-    slug: "sample-georgette-saree",
-    name: "Georgette Drape Saree",
-    category: "sarees",
-    collections: ["festive"],
-    fabric: "Georgette",
-    occasion: ["haldi", "mehendi"],
-    short: "Sample product. A lightweight georgette saree.",
-    variants: [
-      {
-        color: "Marigold",
-        hex: "#D9A21B",
-        sizes: ["FREE"],
-        mrp: 459900,
-        selling: 349900,
-      },
-    ],
-  },
-  {
-    slug: "sample-bridal-lehenga",
-    name: "Embroidered Bridal Lehenga",
-    category: "lehengas",
-    collections: ["festive", "made-to-measure"],
-    fabric: "Velvet",
-    workType: "Resham",
-    occasion: ["wedding"],
-    short: "Sample product. A bridal lehenga.",
-    mto: true,
-    variants: [
-      {
-        color: "Wine",
-        hex: "#762F3A",
-        sizes: ["S", "M", "L"],
-        mrp: 1899900,
-        selling: 1599900,
-        policy: "MADE_TO_ORDER_ONLY",
-      },
-    ],
-  },
-  {
-    slug: "sample-mehendi-lehenga",
-    name: "Mehendi Green Lehenga",
-    category: "lehengas",
-    collections: ["festive"],
-    fabric: "Organza",
-    occasion: ["mehendi", "festive"],
-    short: "Sample product. A lightweight organza lehenga.",
-    variants: [
-      {
-        color: "Sage",
-        hex: "#8A9A5B",
-        sizes: ["S", "M", "L", "XL"],
-        mrp: 1299900,
-        selling: 1099900,
-      },
-    ],
-  },
-  {
-    slug: "sample-chikankari-kurta-set",
-    name: "Chikankari Kurta Set",
-    category: "kurta-sets",
-    collections: ["heritage-weaves"],
-    fabric: "Cotton",
-    workType: "Chikankari",
-    occasion: ["festive"],
-    short: "Sample product. A hand-embroidered kurta set.",
-    variants: [
-      {
-        color: "Ivory",
-        hex: "#F3EBDD",
-        sizes: ["S", "M", "L", "XL"],
-        mrp: 349900,
-        selling: 299900,
-      },
-      {
-        color: "Powder blue",
-        hex: "#A9C3D9",
-        sizes: ["M", "L"],
-        mrp: 349900,
-        selling: 299900,
-      },
-    ],
-  },
-  {
-    slug: "sample-silk-blend-coord",
-    name: "Silk-blend Co-ord Set",
-    category: "kurta-sets",
-    collections: [],
-    fabric: "Silk blend",
-    occasion: ["festive"],
-    short: "Sample product. A modern co-ord set.",
-    variants: [
-      {
-        color: "Gold",
-        hex: "#B3935A",
-        sizes: ["S", "M", "L"],
-        mrp: 549900,
-        selling: 449900,
-      },
-    ],
-  },
-  {
-    slug: "sample-printed-anarkali",
-    name: "Printed Day Anarkali",
-    category: "anarkalis",
-    collections: ["heritage-weaves"],
-    fabric: "Cotton",
-    occasion: ["haldi"],
-    short: "Sample product. A printed daytime Anarkali.",
-    variants: [
-      {
-        color: "Saffron",
-        hex: "#E8871E",
-        sizes: ["S", "M", "L"],
-        mrp: 249900,
-        selling: 199900,
-      },
-    ],
-  },
-];
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+};
+const occasionText: Record<string, string> = {
+  "wedding-guest": "wedding-guest dressing",
+  festive: "festive celebrations",
+  everyday: "everyday elegance",
+  party: "evening occasions",
+  wedding: "the wedding itself",
+};
 
-const IMAGE_DIR = new URL("./sample-images/", import.meta.url);
-const SAMPLE_FOLDER = "wardrobewell/products/samples";
+function describe(p: CatalogProduct) {
+  const occ = p.occasion.map((o) => occasionText[o] ?? o).join(", ");
+  const colours = p.colors.map((c) => c[0].toLowerCase()).join(" and ");
+  return `${p.story}\n\nCrafted in ${p.fabric.toLowerCase()} with ${p.workType.toLowerCase()}, in a ${p.fit.toLowerCase()}. Available in ${colours}. Chosen for ${occ}.${p.mto ? "\n\nMade to your measurements: ready to dispatch about 21 days after you order." : ""}`;
+}
+const seoTitle = (p: CatalogProduct, cat: string) => `${p.name} | ${cat}`.slice(0, 70);
+const seoDesc = (p: CatalogProduct) =>
+  `${p.story.split(". ")[0]}. ${p.fabric}, ${p.workType.toLowerCase()}. Free shipping above ₹2,999.`
+    .replace(/\.\./g, ".")
+    .slice(0, 160);
 
-/** Uploads (once) the two illustrations for a sample and records them as product media. */
-async function attachImages(
-  slug: string,
-  name: string,
-  productId: Types.ObjectId,
-  work: string | undefined,
-) {
+async function upload(publicId: string, buf: Buffer) {
+  await new Promise<void>((resolve, reject) =>
+    cloudinary.uploader
+      .upload_stream(
+        { public_id: publicId, overwrite: true, resource_type: "image" },
+        (e) => (e ? reject(e) : resolve()),
+      )
+      .end(buf),
+  );
+}
+
+/** Uploads (once) three views and records them as product media, in order: front, back, detail. */
+async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
   if (!process.env.CLOUDINARY_URL) return 0;
+  const labels = ["front view", "back view", "fabric and work detail"];
+  let buffers: Buffer[] | null = null;
   let n = 0;
-  for (const i of [1, 2]) {
-    const file = new URL(`${slug}-${i}.jpg`, IMAGE_DIR);
-    if (!existsSync(file)) continue;
-    const publicId = `${SAMPLE_FOLDER}/${slug}-${i}`;
-    if (await ProductMediaModel.exists({ publicId })) {
-      n++;
-      continue;
+  for (let i = 0; i < 3; i++) {
+    const publicId = `${SAMPLE_FOLDER}/${p.slug}-${i + 1}`;
+    if (!(await ProductMediaModel.exists({ publicId }))) {
+      buffers ??= await renderProductImages(p);
+      await upload(publicId, buffers[i]!);
+      await ProductMediaModel.create({
+        productId,
+        type: "IMAGE",
+        publicId,
+        alt: `${p.name}, ${labels[i]}`,
+        sortOrder: i,
+        width: 1200,
+        height: 1500,
+      });
     }
-    // Public IDs are fixed, so a re-run after a half-finished one overwrites rather than duplicating.
-    await cloudinary.uploader.upload(file.pathname.replace(/^\/([A-Za-z]:)/, "$1"), {
-      public_id: publicId,
-      overwrite: true,
-      resource_type: "image",
-    });
-    await ProductMediaModel.create({
-      productId,
-      type: "IMAGE",
-      publicId,
-      alt: i === 1 ? `${name}, front view` : `${name}, ${work ?? "fabric"} detail`,
-      sortOrder: i - 1,
-      width: 1200,
-      height: 1600,
-    });
     n++;
   }
+  await ProductModel.updateOne(
+    { _id: productId },
+    {
+      $set: {
+        primaryImagePublicId: `${SAMPLE_FOLDER}/${p.slug}-1`,
+        secondaryImagePublicId: `${SAMPLE_FOLDER}/${p.slug}-2`,
+      },
+    },
+  );
   return n;
+}
+
+async function removeSamples() {
+  const sample = await ProductModel.find({ tags: "sample" }, { _id: 1 }).lean();
+  const ids = sample.map((p) => p._id);
+  const variantIds = (
+    await ProductVariantModel.find({ productId: { $in: ids } }, { _id: 1 }).lean()
+  ).map((v) => v._id);
+  const media = await ProductMediaModel.find(
+    { productId: { $in: ids } },
+    { publicId: 1 },
+  ).lean();
+  if (process.env.CLOUDINARY_URL && media.length) {
+    for (const m of media)
+      await cloudinary.uploader
+        .destroy(m.publicId, { invalidate: true })
+        .catch(() => undefined);
+  }
+  await ProductMediaModel.deleteMany({ productId: { $in: ids } });
+  await InventoryBalanceModel.deleteMany({ variantId: { $in: variantIds } });
+  await ProductVariantModel.deleteMany({ productId: { $in: ids } });
+  await CatalogueCollectionModel.updateMany({}, { $pull: { productIds: { $in: ids } } });
+  const res = await ProductModel.deleteMany({ _id: { $in: ids } });
+  return res.deletedCount;
 }
 
 async function main() {
   await connectToDatabase();
 
   if (unseed) {
-    const sample = await ProductModel.find({ tags: "sample" }, { _id: 1 }).lean();
-    const ids = sample.map((p) => p._id);
-    const variantIds = (
-      await ProductVariantModel.find({ productId: { $in: ids } }, { _id: 1 }).lean()
-    ).map((v) => v._id);
-    await ProductMediaModel.deleteMany({ productId: { $in: ids } });
-    await InventoryBalanceModel.deleteMany({ variantId: { $in: variantIds } });
-    await ProductVariantModel.deleteMany({ productId: { $in: ids } });
-    await CatalogueCollectionModel.updateMany(
-      {},
-      { $pull: { productIds: { $in: ids } } },
-    );
     await CouponModel.deleteMany({ description: "sample" });
-    const res = await ProductModel.deleteMany({ _id: { $in: ids } });
-    console.log(`removed ${res.deletedCount} sample products`);
+    console.log(`removed ${await removeSamples()} sample products`);
     return;
   }
 
-  const catIds = new Map<string, unknown>();
+  // Retire the original 8 placeholder products ("Sample product." copy) the first time this runs.
+  const legacy = await ProductModel.find({ slug: /^sample-/ }, { _id: 1 }).lean();
+  if (legacy.length) {
+    await ProductModel.updateMany({ slug: /^sample-/ }, { $set: { tags: ["sample"] } });
+    console.log(`removed ${await removeSamples()} legacy placeholder products`);
+    // removeSamples also clears current samples; they are recreated below.
+  }
+
+  const catIds = new Map<string, Types.ObjectId>();
   for (const [i, c] of cmsCategories.entries()) {
     const doc = await CategoryModel.findOneAndUpdate(
       { slug: c.slug },
@@ -288,14 +170,12 @@ async function main() {
     );
     catIds.set(c.slug, doc._id);
   }
-  const colDocs = new Map<string, { _id: unknown }>();
   for (const [i, c] of cmsCollections.entries()) {
-    const doc = await CatalogueCollectionModel.findOneAndUpdate(
+    await CatalogueCollectionModel.findOneAndUpdate(
       { slug: c.slug },
       { $set: { name: c.name, description: c.intro, sortOrder: i, status: "ACTIVE" } },
-      { upsert: true, returnDocument: "after" },
+      { upsert: true },
     );
-    colDocs.set(c.slug, doc);
   }
 
   const warehouse = await WarehouseModel.findOneAndUpdate(
@@ -310,7 +190,6 @@ async function main() {
     },
     { upsert: true, returnDocument: "after" },
   );
-
   await CouponModel.updateOne(
     { code: "WELCOME10" },
     {
@@ -326,74 +205,101 @@ async function main() {
     { upsert: true },
   );
 
-  let imagesAttached = 0;
-  for (const s of SAMPLES) {
+  let images = 0,
+    variants = 0;
+  const now = Date.now();
+  for (const [idx, p] of CATALOG.entries()) {
+    const catName = cmsCategories.find((c) => c.slug === p.category)!.name;
     const product = await ProductModel.findOneAndUpdate(
-      { slug: s.slug },
+      { slug: p.slug },
       {
         $set: {
-          name: s.name,
-          shortDescription: s.short,
-          description: `${s.short} Replace with real product copy before launch.`,
+          name: p.name,
+          shortDescription: p.story.split(". ")[0]!.replace(/\.$/, "") + ".",
+          description: describe(p),
           status: "PUBLISHED",
-          categoryIds: [catIds.get(s.category)],
-          tags: ["sample"],
-          fabric: s.fabric,
-          workType: s.workType,
-          occasion: s.occasion,
-          isMadeToOrderAvailable: !!s.mto,
-          publishedAt: new Date(),
+          categoryIds: [catIds.get(p.category)],
+          subcategory: p.sub,
+          tags: [...new Set(["sample", ...p.tags, p.category])],
+          fabric: p.fabric,
+          workType: p.workType,
+          pattern: p.pattern,
+          fit: p.fit,
+          occasion: p.occasion,
+          careInstructions: careFor(p.fabric),
+          isMadeToOrderAvailable: !!p.mto,
+          isFeatured: !!p.flags?.includes("featured"),
+          isBestseller: !!p.flags?.includes("best"),
+          isNewArrival: !!p.flags?.includes("new"),
+          ratingAverage: p.rating,
+          ratingCount: p.reviews,
+          seo: { title: seoTitle(p, catName), description: seoDesc(p) },
+          // Spread publish dates so "newest" ordering is stable and realistic.
+          publishedAt: new Date(now - idx * 36 * 3_600_000),
         },
       },
       { upsert: true, returnDocument: "after" },
     );
+
     let n = 0;
-    for (const v of s.variants) {
-      for (const size of v.sizes) {
+    for (const [color, hex] of p.colors) {
+      for (const size of SIZES[p.sizes]) {
         n++;
-        const sku =
-          `${s.slug.replace("sample-", "SMP-").toUpperCase().slice(0, 28)}-${v.color.slice(0, 2).toUpperCase()}${size}`.replace(
-            /[^A-Z0-9-]/g,
-            "",
-          );
+        const sku = `WW-${p.category
+          .replace(/[^a-z]/g, "")
+          .slice(0, 3)
+          .toUpperCase()}${String(idx + 1).padStart(3, "0")}-${color
+          .replace(/[^A-Za-z]/g, "")
+          .slice(0, 3)
+          .toUpperCase()}-${size}`;
+        const mto = !!p.mto;
         const variant = await ProductVariantModel.findOneAndUpdate(
-          { productId: product._id, color: v.color, size },
+          { productId: product._id, color, size },
           {
             $set: {
               sku,
-              colorHex: v.hex,
-              price: { mrp: v.mrp, selling: v.selling, taxRateBps: 500 },
+              colorHex: hex,
+              price: {
+                mrp: p.mrp * 100,
+                selling: p.price * 100,
+                taxRateBps: p.price * 100 > 100_000 ? 1200 : 500,
+              },
               status: "ACTIVE",
-              fulfillmentPolicy: v.policy ?? "OWN_ONLY",
-              productionLeadDays: v.policy === "MADE_TO_ORDER_ONLY" ? 21 : undefined,
+              fulfillmentPolicy: mto ? "MADE_TO_ORDER_ONLY" : "OWN_ONLY",
+              productionLeadDays: mto ? 21 : undefined,
               sortOrder: n,
             },
           },
           { upsert: true, returnDocument: "after" },
         );
-        if (v.policy !== "MADE_TO_ORDER_ONLY") {
+        variants++;
+        if (!mto) {
+          // Deterministic stock: mostly 6-20, a few low, a few sold out, so "low stock" and "sold out" UI is exercised.
+          const h = hash(sku) % 100;
+          const onHand = h < 6 ? 0 : h < 16 ? 2 : 6 + (h % 15);
           await InventoryBalanceModel.updateOne(
             {
               variantId: variant!._id,
               sourceType: "OWN",
               locationKey: String(warehouse._id),
             },
-            { $setOnInsert: { warehouseId: warehouse._id, onHand: 8, reserved: 0 } },
+            { $setOnInsert: { warehouseId: warehouse._id, onHand, reserved: 0 } },
             { upsert: true },
           );
         }
       }
     }
-    imagesAttached += await attachImages(s.slug, s.name, product._id, s.workType);
-    for (const c of s.collections) {
-      await CatalogueCollectionModel.updateOne(
-        { slug: c },
-        { $addToSet: { productIds: product._id } },
-      );
+    for (const [slug, match] of Object.entries(COLLECTIONS)) {
+      if (match(p))
+        await CatalogueCollectionModel.updateOne(
+          { slug },
+          { $addToSet: { productIds: product._id } },
+        );
     }
+    images += await attachImages(p, product._id);
   }
   console.log(
-    `seeded ${cmsCategories.length} categories, ${cmsCollections.length} collections, ${SAMPLES.length} sample products, ${imagesAttached} product images`,
+    `seeded ${cmsCategories.length} categories, ${cmsCollections.length} collections, ${CATALOG.length} products, ${variants} variants, ${images} product images`,
   );
 }
 

@@ -51,6 +51,8 @@ export const cancelSchema = z.object({
 });
 
 export const returnRequestSchema = z.object({
+  requestType: z.enum(["RETURN", "EXCHANGE"]).default("RETURN"),
+  exchangeSize: z.string().trim().max(30).optional(),
   items: z
     .array(
       z.object({

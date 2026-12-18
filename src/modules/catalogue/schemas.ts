@@ -21,7 +21,14 @@ const rupees = z.coerce
   .max(10_000_000)
   .transform((r) => Math.round(r * 100));
 
-export const SORT_OPTIONS = ["newest", "price-asc", "price-desc", "popular"] as const;
+export const SORT_OPTIONS = [
+  "newest",
+  "price-asc",
+  "price-desc",
+  "popular",
+  "rating",
+  "bestselling",
+] as const;
 export type SortOption = (typeof SORT_OPTIONS)[number];
 
 /** Public listing query. Prices arrive in rupees and are converted to paise. */
@@ -32,9 +39,14 @@ export const listQuerySchema = z.object({
   color: csv,
   fabric: z.string().trim().max(80).optional(),
   occasion: z.string().trim().max(60).optional(),
+  pattern: z.string().trim().max(60).optional(),
+  madeToOrder: z.enum(["true", "false"]).optional(),
+  onSale: z.enum(["true", "1"]).optional(),
   minPrice: rupees.optional(),
   maxPrice: rupees.optional(),
   q: z.string().trim().max(100).optional(),
+  /** Homepage rails: restrict to flagged products. */
+  flag: z.enum(["bestseller", "new", "featured"]).optional(),
   sort: z.enum(SORT_OPTIONS).optional(),
   page: z.coerce.number().int().min(1).max(500).default(1),
   limit: z.coerce.number().int().min(1).max(48).default(20),
@@ -55,6 +67,12 @@ export const productInputSchema = z.object({
   description: z.string().trim().max(10_000).optional(),
   categoryIds: z.array(objectId).max(10).default([]),
   tags: z.array(z.string().trim().toLowerCase().max(40)).max(30).default([]),
+  subcategory: z.string().trim().max(60).optional(),
+  pattern: z.string().trim().max(60).optional(),
+  fit: z.string().trim().max(60).optional(),
+  isFeatured: z.boolean().optional(),
+  isBestseller: z.boolean().optional(),
+  isNewArrival: z.boolean().optional(),
   fabric: z.string().trim().max(80).optional(),
   workType: z.string().trim().max(80).optional(),
   occasion: z.array(z.string().trim().toLowerCase().max(40)).max(10).default([]),

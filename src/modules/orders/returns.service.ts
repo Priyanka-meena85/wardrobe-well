@@ -23,6 +23,7 @@ export async function requestReturn(
   orderNumber: string,
   items: ReturnItemInput[],
   now = new Date(),
+  opts: { requestType?: "RETURN" | "EXCHANGE"; exchangeSize?: string } = {},
 ) {
   await connectToDatabase();
   const order = await OrderModel.findOne({
@@ -76,6 +77,8 @@ export async function requestReturn(
     orderId: order._id,
     userId: order.userId,
     items: lines,
+    requestType: opts.requestType ?? "RETURN",
+    exchangeSize: opts.exchangeSize,
   });
   return doc.toObject();
 }

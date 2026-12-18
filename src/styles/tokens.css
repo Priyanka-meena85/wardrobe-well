@@ -5,24 +5,28 @@
  */
 :root {
   /* Brand palette */
-  --ww-wine: #2e5e88; /* primary: Steel Blue #659CC8 deepened so white text on it passes contrast */
-  --ww-wine-deep: #1c3a56; /* secondary */
-  --ww-ivory: #f4f8fc; /* background */
-  --ww-gold: #659cc8; /* accent: Steel Blue */
+  --ww-wine: #315b82; /* primary: Steel Blue #659CC8 deepened so white text on it passes contrast */
+  --ww-wine-deep: #193a56; /* secondary */
+  --ww-ivory: #faf8f4; /* background */
+  --ww-gold: #c5a46d; /* accent: Steel Blue */
 
   /* Derived tints, kept within the Steel Blue family */
-  --ww-wine-50: #edf4fa;
-  --ww-wine-100: #d3e3f1;
-  --ww-wine-700: #244c6f;
-  --ww-ivory-dark: #e6eef6;
-  --ww-gold-light: #a9cbe4;
-  --ww-gold-dark: #3d6c96;
+  --ww-wine-50: #eef4f9;
+  --ww-wine-100: #dceaf5;
+  --ww-wine-700: #264a6c;
+  --ww-ivory-dark: #f0ece4;
+  --ww-gold-light: #dcc9a3;
+  --ww-gold-dark: #8c6f3c;
+
+  /* Steel Blue brand accent and powder tint */
+  --ww-steel: #659cc8;
+  --ww-powder: #dceaf5;
 
   /* Neutrals (cool) */
   --ww-ink: #17222d;
-  --ww-ink-muted: #526273;
-  --ww-line: #d3dfeb;
-  --ww-surface: #fdfeff;
+  --ww-ink-muted: #556372;
+  --ww-line: #e2ddd2;
+  --ww-surface: #ffffff;
 
   /* Status */
   --ww-success: #2f6b4a;

@@ -57,6 +57,15 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
                 Made to order · about {l.madeToOrderDays} days
               </p>
             ) : null}
+            {l.customisation ? (
+              <p className="text-wine text-xs">
+                Custom measurements:{" "}
+                {Object.entries(l.customisation)
+                  .filter(([, v]) => v)
+                  .map(([k, v]) => `${k}: ${v}`)
+                  .join(" · ")}
+              </p>
+            ) : null}
             <div className="mt-auto flex items-center justify-between pt-2">
               <div
                 className="border-line flex items-center rounded-md border"

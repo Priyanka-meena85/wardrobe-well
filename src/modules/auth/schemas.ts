@@ -22,6 +22,8 @@ export const loginSchema = z.object({
   email: emailSchema,
   // No strength rule on login: never reveal policy through the sign-in form.
   password: z.string().min(1, "Enter your password").max(72),
+  /** Authenticator or recovery code, only needed when the account has two-step verification. */
+  code: z.string().trim().max(20).optional(),
   next: z.string().optional(),
 });
 

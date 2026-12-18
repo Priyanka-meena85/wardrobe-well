@@ -29,6 +29,7 @@ const cartSchema = new Schema(
             },
             priceAtAdd: { type: Number, required: true, min: 0 },
             addedAt: { type: Date, default: Date.now },
+            customisation: { type: Schema.Types.Mixed },
           },
           { _id: false },
         ),

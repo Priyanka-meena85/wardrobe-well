@@ -10,7 +10,7 @@ import {
   ProductVariantModel,
 } from "@/models";
 import { STANDARD_SIZES } from "./constants";
-import type { ListQuery } from "./schemas";
+import { listQuerySchema, type ListQuery } from "./schemas";
 import type {
   Facets,
   MediaDTO,
@@ -84,6 +84,18 @@ export async function listProducts(
   if (query.fabric)
     match.fabric = { $regex: `^${escapeRegex(query.fabric)}$`, $options: "i" };
   if (query.occasion) match.occasion = query.occasion.toLowerCase();
+  if (query.pattern)
+    match.pattern = { $regex: `^${escapeRegex(query.pattern)}$`, $options: "i" };
+  if (query.madeToOrder === "true") match.isMadeToOrderAvailable = true;
+  if (query.madeToOrder === "false") match.isMadeToOrderAvailable = false;
+  if (query.flag)
+    match[
+      query.flag === "bestseller"
+        ? "isBestseller"
+        : query.flag === "new"
+          ? "isNewArrival"
+          : "isFeatured"
+    ] = true;
 
   // A product matches variant filters if at least one ACTIVE variant satisfies all of them together.
   const variantMatch: Record<string, unknown> = {
@@ -104,11 +116,15 @@ export async function listProducts(
       ? { minSelling: 1, _id: 1 }
       : query.sort === "price-desc"
         ? { minSelling: -1, _id: 1 }
-        : query.sort === "popular"
-          ? { ratingCount: -1, ratingAverage: -1, _id: 1 }
-          : query.sort === "newest" || !query.q
-            ? { publishedAt: -1, _id: 1 }
-            : { score: { $meta: "textScore" }, _id: 1 };
+        : query.sort === "rating"
+          ? { ratingAverage: -1, ratingCount: -1, _id: 1 }
+          : query.sort === "bestselling"
+            ? { isBestseller: -1, ratingCount: -1, _id: 1 }
+            : query.sort === "popular"
+              ? { ratingCount: -1, ratingAverage: -1, _id: 1 }
+              : query.sort === "newest" || !query.q
+                ? { publishedAt: -1, _id: 1 }
+                : { score: { $meta: "textScore" }, _id: 1 };
 
   const pipeline: PipelineStage[] = [
     { $match: match },
@@ -130,6 +146,9 @@ export async function listProducts(
         minMrp: { $min: "$vs.price.mrp" },
       },
     },
+    ...(query.onSale
+      ? ([{ $match: { $expr: { $lt: ["$minSelling", "$minMrp"] } } }] as PipelineStage[])
+      : []),
     {
       $lookup: {
         from: "categories",
@@ -149,6 +168,10 @@ export async function listProducts(
               slug: 1,
               name: 1,
               primaryImagePublicId: 1,
+              secondaryImagePublicId: 1,
+              isBestseller: 1,
+              isFeatured: 1,
+              isNewArrival: 1,
               minSelling: 1,
               minMrp: 1,
               ratingAverage: 1,
@@ -170,6 +193,10 @@ export async function listProducts(
       slug: string;
       name: string;
       primaryImagePublicId?: string;
+      secondaryImagePublicId?: string;
+      isBestseller?: boolean;
+      isFeatured?: boolean;
+      isNewArrival?: boolean;
       minSelling: number;
       minMrp: number;
       ratingAverage: number;
@@ -188,6 +215,8 @@ export async function listProducts(
     name: p.name,
     categoryLabel: p.categoryLabel,
     imagePublicId: p.primaryImagePublicId,
+    secondaryImagePublicId: p.secondaryImagePublicId,
+    badge: p.isBestseller ? "Bestseller" : p.isNewArrival ? "New" : undefined,
     mrp: p.minMrp,
     selling: p.minSelling,
     ratingAverage: p.ratingAverage ?? 0,
@@ -328,6 +357,12 @@ async function buildDetail(
     status: product.status as ProductDetail["status"],
     categories: cats.map((c) => ({ id: c._id.toString(), name: c.name, slug: c.slug })),
     tags: product.tags,
+    subcategory: product.subcategory ?? undefined,
+    pattern: product.pattern ?? undefined,
+    fit: product.fit ?? undefined,
+    isFeatured: !!product.isFeatured,
+    isBestseller: !!product.isBestseller,
+    isNewArrival: !!product.isNewArrival,
     fabric: product.fabric ?? undefined,
     workType: product.workType ?? undefined,
     occasion: product.occasion,
@@ -380,6 +415,33 @@ export async function listActiveCategories() {
     slug: c.slug,
     parentId: c.parentId?.toString() ?? null,
   }));
+}
+
+export async function listSimilarProducts(
+  excludeId: string,
+  categoryIds: string[],
+  limit = 4,
+): Promise<ProductListItem[]> {
+  await connectToDatabase();
+  const oid = toObjectId(excludeId);
+  const catOids = categoryIds.map(toObjectId);
+  const candidates = await ProductModel.find(
+    {
+      _id: { $ne: oid },
+      status: "PUBLISHED",
+      ...(catOids.length ? { categoryIds: { $in: catOids } } : {}),
+    },
+    { _id: 1 },
+  )
+    .sort({ isBestseller: -1, publishedAt: -1 })
+    .limit(limit * 2)
+    .lean();
+  if (candidates.length === 0) return [];
+  return (
+    await listProducts(listQuerySchema.parse({ page: 1, limit }), {
+      productIds: candidates.map((c) => c._id),
+    })
+  ).items;
 }
 
 export async function listActiveCollections() {

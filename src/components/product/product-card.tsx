@@ -3,6 +3,7 @@ import { TiltCard } from "@/components/animations/tilt-card";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 import { Badge } from "@/components/ui/badge";
 import { CloudImage } from "@/components/ui/cloud-image";
+import { discountPercent } from "@/lib/money";
 import { QuickView } from "./quick-view";
 import { PriceDisplay } from "./price-display";
 
@@ -12,6 +13,7 @@ export type ProductCardData = {
   name: string;
   categoryLabel?: string;
   imagePublicId?: string;
+  secondaryImagePublicId?: string;
   mrp: number;
   selling: number;
   badge?: string;
@@ -20,19 +22,32 @@ export type ProductCardData = {
 };
 
 export function ProductCard({ product }: { product: ProductCardData }) {
+  const discount = discountPercent(product.mrp, product.selling);
   return (
     <TiltCard className="group relative">
       <article>
         <Link href={`/products/${product.slug}`} className="block">
-          <div className="bg-ivory-dark relative aspect-[3/4] overflow-hidden rounded-lg">
+          <div className="bg-ivory-dark relative aspect-[4/5] overflow-hidden rounded-lg">
             {product.imagePublicId ? (
-              <CloudImage
-                src={product.imagePublicId}
-                alt={product.name}
-                fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                className="ease-brand object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+              <>
+                <CloudImage
+                  src={product.imagePublicId}
+                  alt={product.name}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                  className={`ease-brand object-cover transition-all duration-700 group-hover:scale-105 ${product.secondaryImagePublicId ? "group-hover:opacity-0" : ""}`}
+                />
+                {product.secondaryImagePublicId ? (
+                  <CloudImage
+                    src={product.secondaryImagePublicId}
+                    alt=""
+                    aria-hidden
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                    className="ease-brand object-cover opacity-0 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                ) : null}
+              </>
             ) : (
               <div
                 aria-hidden
@@ -45,6 +60,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               <Badge tone="gold" className="absolute top-3 left-3">
                 {product.badge}
               </Badge>
+            ) : null}
+            {discount > 0 ? (
+              <span className="bg-wine-deep text-ivory absolute bottom-3 left-3 rounded-sm px-2 py-1 text-[11px] font-medium tracking-wide">
+                {discount}% OFF
+              </span>
             ) : null}
           </div>
           <div className="mt-3 space-y-1">

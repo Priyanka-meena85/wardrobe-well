@@ -7,6 +7,7 @@ import {
   nextSequence,
   OrderModel,
   PaymentModel,
+  ProductionOrderModel,
   ProductVariantModel,
   type Order,
 } from "@/models";
@@ -131,6 +132,7 @@ export async function placeOrder(userId: string, input: PlaceOrderInput) {
       net: p.net,
       taxRateBps: p.taxRateBps,
       taxIncluded: p.taxIncluded,
+      ...(l.customisation ? { customisation: l.customisation } : {}),
     };
   });
 
@@ -309,6 +311,18 @@ export async function completeConfirmation(orderId: string) {
     return order;
   }
   await commitReservations(orderRef(order.orderNumber));
+  for (const item of order.items) {
+    if (item.customisation) {
+      await ProductionOrderModel.updateMany(
+        {
+          referenceType: "order",
+          referenceId: order.orderNumber,
+          variantId: item.variantId,
+        },
+        { $set: { customisation: item.customisation } },
+      );
+    }
+  }
   await createInvoiceForOrder(order);
   if (order.cartId) {
     // Empty the bag the customer just paid for.

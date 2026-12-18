@@ -113,5 +113,7 @@ export async function listPendingReviews(limit = 50) {
     rating: r.rating,
     title: r.title ?? undefined,
     body: r.body,
+    verifiedPurchase: !!r.verifiedPurchase,
+    createdAt: (r as unknown as { createdAt: Date }).createdAt.toISOString(),
   }));
 }

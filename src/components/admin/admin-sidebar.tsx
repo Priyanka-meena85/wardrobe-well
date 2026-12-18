@@ -1,69 +1,73 @@
 "use client";
 
 import {
-  LayoutDashboard,
-  Package,
+  BarChart3,
   Boxes,
-  ShoppingCart,
-  Users,
-  Settings,
-  Tag,
-  UserCog,
-  ShieldCheck,
-  ScrollText,
-  Megaphone,
+  ClipboardList,
+  Factory,
+  FolderTree,
+  LayoutDashboard,
   Mail,
+  Megaphone,
+  Package,
+  RotateCcw,
+  ScrollText,
+  Settings,
+  ShieldCheck,
+  ShoppingCart,
+  Star,
+  Tag,
+  Truck,
+  UserCog,
+  Users,
+  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-/** Links to sections built in later milestones are shown disabled rather than hidden or broken. */
 const items = [
-  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard, ready: true },
-  { label: "Products", href: "/admin/products", icon: Package, ready: true },
-  { label: "Inventory", href: "/admin/inventory", icon: Boxes, ready: true },
-  { label: "Coupons", href: "/admin/coupons", icon: Tag, ready: true },
-  { label: "Orders", href: "/admin/orders", icon: ShoppingCart, ready: true },
-  { label: "Customers", href: "/admin/customers", icon: Users, ready: true },
-  { label: "Team", href: "/admin/staff", icon: UserCog, ready: true },
-  { label: "Roles", href: "/admin/roles", icon: ShieldCheck, ready: true },
-  { label: "Campaigns", href: "/admin/campaigns", icon: Megaphone, ready: true },
-  { label: "Messages", href: "/admin/notifications", icon: Mail, ready: true },
-  { label: "Audit log", href: "/admin/audit", icon: ScrollText, ready: true },
-  { label: "Settings", href: "/admin/settings", icon: Settings, ready: false },
+  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { label: "Products", href: "/admin/products", icon: Package },
+  { label: "Categories", href: "/admin/categories", icon: FolderTree },
+  { label: "Inventory", href: "/admin/inventory", icon: Boxes },
+  { label: "Warehouses", href: "/admin/warehouses", icon: Warehouse },
+  { label: "Suppliers", href: "/admin/suppliers", icon: Truck },
+  { label: "Purchase Orders", href: "/admin/purchase-orders", icon: ClipboardList },
+  { label: "Production", href: "/admin/production", icon: Factory },
+  { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
+  { label: "Returns", href: "/admin/returns", icon: RotateCcw },
+  { label: "Reviews", href: "/admin/reviews", icon: Star },
+  { label: "Coupons", href: "/admin/coupons", icon: Tag },
+  { label: "Customers", href: "/admin/customers", icon: Users },
+  { label: "Team", href: "/admin/staff", icon: UserCog },
+  { label: "Roles", href: "/admin/roles", icon: ShieldCheck },
+  { label: "Campaigns", href: "/admin/campaigns", icon: Megaphone },
+  { label: "Messages", href: "/admin/notifications", icon: Mail },
+  { label: "Audit log", href: "/admin/audit", icon: ScrollText },
+  { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
   return (
     <nav aria-label="Admin" className="flex gap-1 overflow-x-auto p-3 md:flex-col md:p-4">
-      {items.map(({ label, href, icon: Icon, ready }) => {
+      {items.map(({ label, href, icon: Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
-        const base =
-          "flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors";
-        return ready ? (
+        return (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              base,
+              "flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
               active ? "bg-wine text-ivory" : "text-ink hover:bg-ivory-dark",
             )}
           >
             <Icon className="size-4" />
             {label}
           </Link>
-        ) : (
-          <span
-            key={href}
-            aria-disabled="true"
-            className={cn(base, "text-ink-muted/60 cursor-not-allowed")}
-          >
-            <Icon className="size-4" />
-            {label}
-          </span>
         );
       })}
     </nav>

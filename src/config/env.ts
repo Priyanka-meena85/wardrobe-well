@@ -18,7 +18,13 @@ const serverEnvSchema = z.object({
     }),
   MONGODB_DB_NAME: z.string().min(1).optional(),
 
-  AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
+  AUTH_SECRET: z
+    .string()
+    .min(32, "AUTH_SECRET must be at least 32 characters")
+    .refine(
+      (v) => new Set(v).size >= 10 && !/change.?me|example|secret.?key|password/i.test(v),
+      "AUTH_SECRET looks like a placeholder; generate a random one (openssl rand -base64 48)",
+    ),
   AUTH_SESSION_DAYS: z.coerce.number().int().min(1).max(90).default(30),
 
   /** cloudinary://<api_key>:<api_secret>@<cloud_name>. Optional so the app runs without uploads. */
@@ -43,6 +49,13 @@ const serverEnvSchema = z.object({
   PAYMENT_GATEWAY: z.enum(["razorpay", "mock"]).optional(),
   /** Local testing only: "console" prints COD OTPs to the server log instead of sending them. */
   NOTIFY_MODE: z.enum(["console"]).optional(),
+
+  /** "true": staff must turn on two-step verification before they can use the admin area. */
+  REQUIRE_STAFF_MFA: z.enum(["true", "false"]).default("false"),
+
+  /** Public site-verification tokens from Google Search Console and Bing Webmaster Tools. */
+  GOOGLE_SITE_VERIFICATION: z.string().min(1).optional(),
+  BING_SITE_VERIFICATION: z.string().min(1).optional(),
 
   /** Email (Resend). Without a key, emails are not sent and stay queued. */
   RESEND_API_KEY: z.string().min(1).optional(),

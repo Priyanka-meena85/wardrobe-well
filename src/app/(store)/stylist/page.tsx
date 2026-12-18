@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { StylistChat } from "@/components/storefront/stylist-chat";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "Personal styling",
@@ -17,7 +19,9 @@ export default function Page() {
         Describe the occasion and your taste. We will suggest pieces that are in stock
         right now.
       </p>
-      <StylistChat />
+      <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+        <StylistChat />
+      </Suspense>
     </div>
   );
 }

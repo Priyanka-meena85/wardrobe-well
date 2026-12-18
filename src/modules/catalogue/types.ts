@@ -5,8 +5,10 @@ export type ProductListItem = {
   name: string;
   categoryLabel?: string;
   imagePublicId?: string;
+  secondaryImagePublicId?: string;
   mrp: number;
   selling: number;
+  badge?: string;
   ratingAverage: number;
   ratingCount: number;
   madeToOrder: boolean;
@@ -54,6 +56,12 @@ export type ProductDetail = {
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   categories: { id: string; name: string; slug: string }[];
   tags: string[];
+  subcategory?: string;
+  pattern?: string;
+  fit?: string;
+  isFeatured: boolean;
+  isBestseller: boolean;
+  isNewArrival: boolean;
   fabric?: string;
   workType?: string;
   occasion: string[];

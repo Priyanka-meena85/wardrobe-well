@@ -13,6 +13,7 @@ type Sig = {
   apiKey: string;
   timestamp: number;
   folder: string;
+  allowedFormats: string;
   signature: string;
 };
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -42,6 +43,7 @@ export function MediaTab({
         form.set("api_key", sig.apiKey);
         form.set("timestamp", String(sig.timestamp));
         form.set("folder", sig.folder);
+        form.set("allowed_formats", sig.allowedFormats);
         form.set("signature", sig.signature);
         const res = await fetch(
           `https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`,

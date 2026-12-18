@@ -17,12 +17,34 @@ async function Portal() {
     listSupplierOrders(supplierId),
     listSupplierStock(supplierId),
   ]);
+  const totalUnits = stock.reduce((n, s) => n + s.quantity, 0);
+  const openPos = orders.filter((o) => o.status === "SENT").length;
+  const dispatchedPos = orders.filter((o) => !!o.dispatch).length;
   return (
     <div className="space-y-12">
       <div>
         <h1 className="font-display text-wine text-4xl">Supplier portal</h1>
         <p className="text-ink-muted mt-1">{supplierName}</p>
       </div>
+
+      <section aria-label="Supplier summary" className="grid gap-4 sm:grid-cols-4">
+        <div className="border-line bg-surface rounded-lg border p-4">
+          <p className="text-ink-muted text-xs">Assigned SKUs</p>
+          <p className="font-display text-wine mt-1 text-2xl">{stock.length}</p>
+        </div>
+        <div className="border-line bg-surface rounded-lg border p-4">
+          <p className="text-ink-muted text-xs">Total reported stock</p>
+          <p className="font-display text-wine mt-1 text-2xl">{totalUnits}</p>
+        </div>
+        <div className="border-line bg-surface rounded-lg border p-4">
+          <p className="text-ink-muted text-xs">Open purchase orders</p>
+          <p className="font-display text-wine mt-1 text-2xl">{openPos}</p>
+        </div>
+        <div className="border-line bg-surface rounded-lg border p-4">
+          <p className="text-ink-muted text-xs">Dispatched POs</p>
+          <p className="font-display text-wine mt-1 text-2xl">{dispatchedPos}</p>
+        </div>
+      </section>
 
       <section aria-labelledby="po">
         <h2 id="po" className="font-heading mb-4 text-xl">

@@ -6,6 +6,7 @@ import { connectToDatabase } from "@/lib/db/mongoose";
 import { CampaignModel, NewsletterSubscriberModel, NotificationModel } from "@/models";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
 import { emailSchema } from "@/modules/auth/schemas";
+import { isSafePublicUrl } from "@/lib/safe-url";
 import { enqueueEmail } from "./outbox.service";
 
 export const subscribeSchema = z.object({
@@ -22,10 +23,7 @@ export const campaignSchema = z.object({
     .string()
     .trim()
     .url()
-    .refine(
-      (u) => u.startsWith("https://") || u.startsWith("http://localhost"),
-      "Use an https link",
-    )
+    .refine(isSafePublicUrl, "Use a public https link")
     .optional(),
 });
 

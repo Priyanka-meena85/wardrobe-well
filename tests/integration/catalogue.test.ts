@@ -209,7 +209,7 @@ describe("listing, filters and search", () => {
     await publishable("Silk Anarkali", {
       cat: "anarkalis",
       fabric: "Silk",
-      occasion: ["wedding"],
+      occasion: ["haldi"],
       variants: [
         { size: "S", color: "Wine", selling: 400000, mrp: 500000 },
         { size: "M", color: "Ivory", selling: 450000, mrp: 500000 },
@@ -224,7 +224,7 @@ describe("listing, filters and search", () => {
     await publishable("Georgette Saree", {
       cat: "sarees",
       fabric: "Georgette",
-      occasion: ["haldi"],
+      occasion: ["wedding"],
       variants: [{ size: "FREE", color: "Marigold", selling: 250000, mrp: 300000 }],
     });
   });
