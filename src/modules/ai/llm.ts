@@ -45,12 +45,101 @@ class AnthropicLlm implements Llm {
   }
 }
 
+/** OpenAI Chat Completions; Ollama Cloud speaks the same protocol, only the base URL and key differ. */
+class OpenAiCompatibleLlm implements Llm {
+  constructor(
+    private readonly baseUrl: string,
+    private readonly key: string,
+    private readonly model: string,
+  ) {}
+  async complete({ system, user, maxTokens = 800 }: LlmRequest) {
+    const res = await fetch(`${this.baseUrl.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${this.key}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: this.model,
+        max_tokens: maxTokens,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+      }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const j = (await res.json().catch(() => ({}))) as {
+      choices?: { message?: { content?: string } }[];
+      error?: { message?: string };
+    };
+    if (!res.ok) throw new Error(`LLM error ${res.status}: ${j.error?.message ?? ""}`);
+    return j.choices?.[0]?.message?.content ?? "";
+  }
+}
+
+class GeminiLlm implements Llm {
+  constructor(
+    private readonly key: string,
+    private readonly model: string,
+  ) {}
+  async complete({ system, user, maxTokens = 800 }: LlmRequest) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`,
+      {
+        method: "POST",
+        // Key in a header, not the URL, so it never lands in logs.
+        headers: { "x-goog-api-key": this.key, "content-type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: { maxOutputTokens: maxTokens },
+        }),
+        signal: AbortSignal.timeout(30_000),
+      },
+    );
+    const j = (await res.json().catch(() => ({}))) as {
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+      error?: { message?: string };
+    };
+    if (!res.ok) throw new Error(`LLM error ${res.status}: ${j.error?.message ?? ""}`);
+    return (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+  }
+}
+
 export function getLlm(): Llm | null {
   if (override !== undefined) return override;
   const env = getServerEnv();
-  return env.ANTHROPIC_API_KEY
-    ? new AnthropicLlm(env.ANTHROPIC_API_KEY, env.AI_MODEL)
-    : null;
+  const makers: Record<string, () => Llm | null> = {
+    anthropic: () =>
+      env.ANTHROPIC_API_KEY
+        ? new AnthropicLlm(env.ANTHROPIC_API_KEY, env.AI_MODEL)
+        : null,
+    openai: () =>
+      env.OPENAI_API_KEY
+        ? new OpenAiCompatibleLlm(
+            "https://api.openai.com/v1",
+            env.OPENAI_API_KEY,
+            env.OPENAI_MODEL,
+          )
+        : null,
+    gemini: () =>
+      env.GEMINI_API_KEY ? new GeminiLlm(env.GEMINI_API_KEY, env.GEMINI_MODEL) : null,
+    ollama: () =>
+      env.OLLAMA_API_KEY
+        ? new OpenAiCompatibleLlm(
+            env.OLLAMA_BASE_URL,
+            env.OLLAMA_API_KEY,
+            env.OLLAMA_MODEL,
+          )
+        : null,
+  };
+  if (env.AI_PROVIDER) return makers[env.AI_PROVIDER]!();
+  for (const k of ["anthropic", "openai", "gemini", "ollama"]) {
+    const l = makers[k]!();
+    if (l) return l;
+  }
+  return null;
 }
 
 /** Pull the first JSON object out of a model reply (models sometimes wrap it in prose or fences). */

@@ -3,8 +3,12 @@
  * SAMPLE products (tag "sample") so the storefront has something to render.
  *   npm run db:seed      add / refresh
  *   npm run db:unseed    remove sample products only
- * Sample products have no photos; upload real images in /admin/products.
+ * Sample products get illustrations from scripts/sample-images (made by gen-sample-images.mjs),
+ * uploaded to Cloudinary when CLOUDINARY_URL is set. Replace them with real photos in /admin/products.
  */
+import { existsSync } from "node:fs";
+import { v2 as cloudinary } from "cloudinary";
+import type { Types } from "mongoose";
 import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
 import {
   categories as cmsCategories,
@@ -18,6 +22,7 @@ import {
   CategoryModel,
   ProductModel,
   ProductVariantModel,
+  ProductMediaModel,
 } from "../src/models";
 
 const unseed = process.argv.includes("--unseed");
@@ -204,6 +209,46 @@ const SAMPLES: Sample[] = [
   },
 ];
 
+const IMAGE_DIR = new URL("./sample-images/", import.meta.url);
+const SAMPLE_FOLDER = "wardrobewell/products/samples";
+
+/** Uploads (once) the two illustrations for a sample and records them as product media. */
+async function attachImages(
+  slug: string,
+  name: string,
+  productId: Types.ObjectId,
+  work: string | undefined,
+) {
+  if (!process.env.CLOUDINARY_URL) return 0;
+  let n = 0;
+  for (const i of [1, 2]) {
+    const file = new URL(`${slug}-${i}.jpg`, IMAGE_DIR);
+    if (!existsSync(file)) continue;
+    const publicId = `${SAMPLE_FOLDER}/${slug}-${i}`;
+    if (await ProductMediaModel.exists({ publicId })) {
+      n++;
+      continue;
+    }
+    // Public IDs are fixed, so a re-run after a half-finished one overwrites rather than duplicating.
+    await cloudinary.uploader.upload(file.pathname.replace(/^\/([A-Za-z]:)/, "$1"), {
+      public_id: publicId,
+      overwrite: true,
+      resource_type: "image",
+    });
+    await ProductMediaModel.create({
+      productId,
+      type: "IMAGE",
+      publicId,
+      alt: i === 1 ? `${name}, front view` : `${name}, ${work ?? "fabric"} detail`,
+      sortOrder: i - 1,
+      width: 1200,
+      height: 1600,
+    });
+    n++;
+  }
+  return n;
+}
+
 async function main() {
   await connectToDatabase();
 
@@ -213,6 +258,7 @@ async function main() {
     const variantIds = (
       await ProductVariantModel.find({ productId: { $in: ids } }, { _id: 1 }).lean()
     ).map((v) => v._id);
+    await ProductMediaModel.deleteMany({ productId: { $in: ids } });
     await InventoryBalanceModel.deleteMany({ variantId: { $in: variantIds } });
     await ProductVariantModel.deleteMany({ productId: { $in: ids } });
     await CatalogueCollectionModel.updateMany(
@@ -280,6 +326,7 @@ async function main() {
     { upsert: true },
   );
 
+  let imagesAttached = 0;
   for (const s of SAMPLES) {
     const product = await ProductModel.findOneAndUpdate(
       { slug: s.slug },
@@ -337,6 +384,7 @@ async function main() {
         }
       }
     }
+    imagesAttached += await attachImages(s.slug, s.name, product._id, s.workType);
     for (const c of s.collections) {
       await CatalogueCollectionModel.updateOne(
         { slug: c },
@@ -345,7 +393,7 @@ async function main() {
     }
   }
   console.log(
-    `seeded ${cmsCategories.length} categories, ${cmsCollections.length} collections, ${SAMPLES.length} sample products`,
+    `seeded ${cmsCategories.length} categories, ${cmsCollections.length} collections, ${SAMPLES.length} sample products, ${imagesAttached} product images`,
   );
 }
 

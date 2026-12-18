@@ -58,6 +58,15 @@ const serverEnvSchema = z.object({
 
   /** AI stylist and copy drafting. Without a key the stylist falls back to simple matching. */
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  OPENAI_API_KEY: z.string().min(1).optional(),
+  OPENAI_MODEL: z.string().min(1).default("gpt-4o-mini"),
+  GEMINI_API_KEY: z.string().min(1).optional(),
+  GEMINI_MODEL: z.string().min(1).default("gemini-2.5-flash-lite"),
+  OLLAMA_API_KEY: z.string().min(1).optional(),
+  OLLAMA_BASE_URL: z.url().default("https://ollama.com/v1"),
+  OLLAMA_MODEL: z.string().min(1).default("gpt-oss:120b"),
+  /** Force one provider; otherwise the first configured of anthropic, openai, gemini, ollama is used. */
+  AI_PROVIDER: z.enum(["anthropic", "openai", "gemini", "ollama"]).optional(),
   AI_MODEL: z.string().min(1).default("claude-sonnet-5-5"),
 
   /** Printed on tax invoices. Placeholders until the business details are confirmed. */
