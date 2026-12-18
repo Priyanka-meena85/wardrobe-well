@@ -1,0 +1,41 @@
+/*
+ * wardrobe well brand tokens.
+ * Single source of truth for colour, type and motion. Tailwind utilities are
+ * generated from the @theme block in globals.css, which references these.
+ */
+:root {
+  /* Brand palette */
+  --ww-wine: #762f3a; /* primary */
+  --ww-wine-deep: #4b202a; /* secondary */
+  --ww-ivory: #f8f3ea; /* background */
+  --ww-gold: #b3935a; /* accent */
+
+  /* Derived tints, kept within the palette's warmth */
+  --ww-wine-50: #f7eced;
+  --ww-wine-100: #ecd3d6;
+  --ww-wine-700: #5f2530;
+  --ww-ivory-dark: #efe6d6;
+  --ww-gold-light: #d8c39b;
+  --ww-gold-dark: #8a6f3f;
+
+  /* Neutrals (warm) */
+  --ww-ink: #2a1a1d;
+  --ww-ink-muted: #6b5a5d;
+  --ww-line: #e3d8c6;
+  --ww-surface: #fffdf9;
+
+  /* Status */
+  --ww-success: #2f6b4a;
+  --ww-warning: #9a6a12;
+  --ww-danger: #a3282f;
+
+  /* Radii & shadows */
+  --ww-radius-sm: 0.25rem;
+  --ww-radius: 0.5rem;
+  --ww-radius-lg: 1rem;
+  --ww-shadow-soft: 0 1px 2px rgb(75 32 42 / 0.06), 0 8px 24px rgb(75 32 42 / 0.06);
+
+  /* Motion */
+  --ww-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ww-duration: 240ms;
+}

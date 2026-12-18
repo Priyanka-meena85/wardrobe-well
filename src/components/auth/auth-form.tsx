@@ -1,0 +1,109 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/field";
+import { toast } from "@/stores/toast-store";
+import { loginSchema, registerSchema } from "@/modules/auth/schemas";
+import { safeRedirectPath } from "@/lib/utils";
+
+type Mode = "login" | "register";
+
+type FormValues = { name?: string; email: string; password: string };
+
+export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const isRegister = mode === "register";
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(isRegister ? registerSchema : loginSchema) as never,
+    defaultValues: { name: "", email: "", password: "" },
+  });
+
+  async function onSubmit(values: FormValues) {
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/auth/${mode}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, next }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        toast.error(body?.error?.message ?? "Something went wrong. Please try again.");
+        return;
+      }
+      router.replace(safeRedirectPath(body.data?.redirectTo, "/account"));
+      router.refresh();
+    } catch {
+      toast.error("Network error. Check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      {isRegister ? (
+        <Field id="name" label="Full name" error={errors.name?.message}>
+          <Input
+            id="name"
+            autoComplete="name"
+            aria-invalid={!!errors.name}
+            {...register("name")}
+          />
+        </Field>
+      ) : null}
+      <Field id="email" label="Email" error={errors.email?.message}>
+        <Input
+          id="email"
+          type="email"
+          autoComplete="email"
+          aria-invalid={!!errors.email}
+          {...register("email")}
+        />
+      </Field>
+      <Field id="password" label="Password" error={errors.password?.message}>
+        <Input
+          id="password"
+          type="password"
+          autoComplete={isRegister ? "new-password" : "current-password"}
+          aria-invalid={!!errors.password}
+          {...register("password")}
+        />
+      </Field>
+      <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+        {submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
+      </Button>
+      <p className="text-ink-muted text-center text-sm">
+        {isRegister ? (
+          <>
+            Already have an account?{" "}
+            <Link href="/login" className="text-wine underline-offset-4 hover:underline">
+              Sign in
+            </Link>
+          </>
+        ) : (
+          <>
+            New to wardrobe well?{" "}
+            <Link
+              href="/register"
+              className="text-wine underline-offset-4 hover:underline"
+            >
+              Create an account
+            </Link>
+          </>
+        )}
+      </p>
+    </form>
+  );
+}

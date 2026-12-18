@@ -1,0 +1,50 @@
+/* Shared keyframes. All are neutralised by the reduced-motion rule in globals.css. */
+@keyframes ww-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ww-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ww-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: ww-fade-up 600ms var(--ww-ease-out) both;
+}
+
+.animate-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--ww-ivory-dark) 0%,
+    var(--ww-surface) 50%,
+    var(--ww-ivory-dark) 100%
+  );
+  background-size: 200% 100%;
+  animation: ww-shimmer 1.6s linear infinite;
+}
+
+.animate-toast-in {
+  animation: ww-toast-in 220ms var(--ww-ease-out) both;
+}

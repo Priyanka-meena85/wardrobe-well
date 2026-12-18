@@ -1,0 +1,51 @@
+/**
+ * Creates collections, builds every declared index, and upserts system roles.
+ * Safe to run repeatedly. Run once per environment: npm run db:setup
+ */
+import { connectToDatabase, disconnectFromDatabase } from "../src/lib/db/mongoose";
+import { SYSTEM_ROLES } from "../src/modules/auth/permissions";
+import {
+  CategoryModel,
+  ProductModel,
+  ProductVariantModel,
+  RoleModel,
+  SessionModel,
+  UserModel,
+} from "../src/models";
+
+async function main() {
+  await connectToDatabase();
+
+  const models = [
+    UserModel,
+    RoleModel,
+    SessionModel,
+    CategoryModel,
+    ProductModel,
+    ProductVariantModel,
+  ];
+  for (const model of models) {
+    await model.createCollection().catch((e: { codeName?: string }) => {
+      if (e.codeName !== "NamespaceExists") throw e;
+    });
+    await model.syncIndexes();
+    console.log(`indexes ready: ${model.collection.name}`);
+  }
+
+  for (const role of SYSTEM_ROLES) {
+    await RoleModel.updateOne(
+      { key: role.key },
+      { $set: { label: role.label, permissions: role.permissions, isSystem: true } },
+      { upsert: true },
+    );
+    console.log(`role ready: ${role.key}`);
+  }
+}
+
+main()
+  .then(() => disconnectFromDatabase())
+  .catch(async (error) => {
+    console.error(error);
+    await disconnectFromDatabase();
+    process.exit(1);
+  });
