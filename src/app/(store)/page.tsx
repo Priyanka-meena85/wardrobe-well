@@ -254,7 +254,7 @@ export default function HomePage() {
             <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-md">
               <Image
                 src="/images/site/story.jpg"
-                alt="Model in a steel-blue saree with a woven border (illustration)"
+                alt="Editorial portrait of a woman draped in a traditional woven saree"
                 fill
                 sizes="(min-width: 1024px) 28rem, 90vw"
                 className="object-cover"

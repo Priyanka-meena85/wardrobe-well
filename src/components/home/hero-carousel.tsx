@@ -10,17 +10,17 @@ const SLIDES = [
   {
     src: "/images/site/hero-1.jpg",
     eyebrow: "The Festive Edit",
-    alt: "Three models in a lehenga, a Banarasi saree and an embroidered Anarkali (illustration)",
+    alt: "Model wearing an embroidered bridal lehenga in a heritage palace courtyard",
   },
   {
     src: "/images/site/hero-2.jpg",
     eyebrow: "Everyday Elegance",
-    alt: "Chikankari kurta set, co-ord set and salwar suit in soft tones (illustration)",
+    alt: "Woman smiling in a pink embroidered kurti framed by bougainvillea",
   },
   {
     src: "/images/site/hero-3.jpg",
     eyebrow: "After Dark",
-    alt: "A resham lehenga and a zari jacket gown (illustration)",
+    alt: "Traditional Indian bride in rich crimson and gold zari in a historic setting",
   },
 ];
 const ease = [0.22, 1, 0.36, 1] as const;
