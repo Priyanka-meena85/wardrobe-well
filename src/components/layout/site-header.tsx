@@ -30,7 +30,7 @@ export function SiteHeader() {
             className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
             priority
           />
-          <span className="font-display text-wine text-xl font-semibold tracking-wider whitespace-nowrap sm:text-2xl">
+          <span className="font-display text-wine hidden text-xl font-semibold tracking-wider whitespace-nowrap sm:inline sm:text-2xl">
             HOUSE OF D&apos;SEEHRA
           </span>
         </Link>
@@ -54,13 +54,11 @@ export function SiteHeader() {
           <Link href="/account" aria-label="Account" className={iconLink}>
             <User className="size-5" />
           </Link>
-          <Link
-            href="/wishlist"
-            aria-label="Wishlist"
-            className={`${iconLink} hidden sm:inline-flex`}
-          >
-            <Heart className="size-5" />
-          </Link>
+          <span className="hidden sm:inline-flex">
+            <Link href="/wishlist" aria-label="Wishlist" className={iconLink}>
+              <Heart className="size-5" />
+            </Link>
+          </span>
           <HeaderCartLink className={iconLink} />
         </div>
       </div>

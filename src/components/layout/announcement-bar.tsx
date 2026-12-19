@@ -14,7 +14,7 @@ export function AnnouncementBar({ messages }: { messages: readonly string[] }) {
   }, [paused, messages.length]);
   return (
     <div
-      className="bg-wine-deep text-ivory relative h-9 overflow-hidden px-4 text-center text-xs tracking-wider"
+      className="bg-wine-deep text-ivory relative h-9 overflow-hidden px-4 text-center text-[11px] tracking-normal sm:text-xs sm:tracking-wider"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -30,7 +30,7 @@ export function AnnouncementBar({ messages }: { messages: readonly string[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.35 }}
-          className="absolute inset-x-4 top-1/2 -translate-y-1/2 truncate"
+          className="absolute inset-x-2 top-1/2 -translate-y-1/2 truncate sm:inset-x-4"
         >
           {messages[i]}
         </motion.p>
