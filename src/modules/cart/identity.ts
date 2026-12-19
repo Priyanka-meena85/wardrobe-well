@@ -28,9 +28,15 @@ export async function resolveCartOwner(create: boolean): Promise<CartOwner | nul
 
   if (user) {
     if (raw) {
-      await connectToDatabase();
-      await mergeGuestIntoUser(hashSessionToken(raw), user.id);
-      jar.delete(GUEST_CART_COOKIE);
+      try {
+        await connectToDatabase();
+        await mergeGuestIntoUser(hashSessionToken(raw), user.id);
+        jar.delete(GUEST_CART_COOKIE);
+      } catch (error) {
+        // Best-effort: a merge failure must never block the user from seeing their own cart.
+        // The guest cookie is left in place so the merge can be retried on the next request.
+        console.error("[cart] guest-cart merge failed", error);
+      }
     }
     return { userId: user.id };
   }
