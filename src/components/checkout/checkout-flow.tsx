@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock, RotateCcw, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -372,6 +373,18 @@ export function CheckoutFlow() {
           </Link>
           .
         </p>
+        <ul className="border-line mt-4 flex flex-col gap-2 border-t pt-4 text-xs">
+          <li className="text-ink-muted flex items-center gap-2">
+            <Lock className="size-3.5 shrink-0" aria-hidden /> 256-bit encrypted checkout
+          </li>
+          <li className="text-ink-muted flex items-center gap-2">
+            <ShieldCheck className="size-3.5 shrink-0" aria-hidden /> Payments secured by Razorpay
+          </li>
+          <li className="text-ink-muted flex items-center gap-2">
+            <RotateCcw className="size-3.5 shrink-0" aria-hidden /> 7-day returns on ready-to-ship
+            pieces
+          </li>
+        </ul>
       </aside>
     </div>
   );
