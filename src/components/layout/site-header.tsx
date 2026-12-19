@@ -1,5 +1,6 @@
 import { HeaderCartLink } from "@/components/cart/header-cart-link";
 import { Heart, User } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { mainNav, siteConfig } from "@/config/site";
 import { AnnouncementBar } from "./announcement-bar";
@@ -18,9 +19,17 @@ export function SiteHeader() {
         <MobileNav items={mainNav} />
         <Link
           href="/"
-          className="mr-auto shrink-0 lg:mr-6"
+          className="mr-auto flex shrink-0 items-center gap-2 lg:mr-6"
           aria-label={`${siteConfig.name}, home`}
         >
+          <Image
+            src="/images/brand/mark-navy.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+            priority
+          />
           <span className="font-display text-wine text-xl font-semibold tracking-wider whitespace-nowrap sm:text-2xl">
             HOUSE OF D&apos;SEEHRA
           </span>

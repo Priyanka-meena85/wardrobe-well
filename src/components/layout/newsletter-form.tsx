@@ -45,7 +45,11 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email"
-          className="bg-ivory/10 placeholder:text-ivory/50 focus:ring-gold h-11 w-full rounded-md px-3 text-sm outline-none focus:ring-2"
+          className={`focus:ring-gold h-11 w-full rounded-md border px-3 text-sm outline-none focus:ring-2 ${
+            tone === "light"
+              ? "border-line bg-ivory text-ink placeholder:text-ink-muted"
+              : "border-ivory/20 bg-ivory/10 text-ivory placeholder:text-ivory/50"
+          }`}
         />
         <button
           disabled={busy}

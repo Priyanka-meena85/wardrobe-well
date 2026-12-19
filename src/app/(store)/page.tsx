@@ -12,6 +12,7 @@ import {
   TrendingSkeleton,
 } from "@/components/home/rails";
 import { Testimonials } from "@/components/home/testimonials";
+import { FaqSection } from "@/components/home/faq-section";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { RecentlyViewed } from "@/components/storefront/recently-viewed";
 import { ButtonLink } from "@/components/ui/button";
@@ -366,6 +367,8 @@ export default function HomePage() {
           ))}
         </Stagger>
       </section>
+
+      <FaqSection />
 
       <section aria-labelledby="newsletter" className="container-page mt-24">
         <Reveal className="bg-wine-100 rounded-md px-6 py-14 text-center sm:py-20">

@@ -1,7 +1,15 @@
+import { CreditCard, ShieldCheck, Truck } from "lucide-react";
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
 import { footerNav, siteConfig, socialLinks } from "@/config/site";
 import { NewsletterForm } from "./newsletter-form";
+
+const trustPoints = [
+  { icon: Truck, text: "Free delivery across India above ₹2,999" },
+  { icon: ShieldCheck, text: "Secure payments via Razorpay" },
+  { icon: CreditCard, text: "UPI, cards, netbanking and cash on delivery" },
+];
 
 async function CopyrightYear() {
   "use cache";
@@ -12,9 +20,26 @@ async function CopyrightYear() {
 export function SiteFooter() {
   return (
     <footer className="bg-wine-deep text-ivory mt-24">
+      <div className="border-ivory/15 border-b">
+        <div className="container-page grid gap-4 py-6 text-sm sm:grid-cols-3">
+          {trustPoints.map(({ icon: Icon, text }) => (
+            <div key={text} className="flex items-center gap-3">
+              <Icon className="text-gold-light size-5 shrink-0" aria-hidden />
+              <span className="text-ivory/85">{text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <p className="font-display text-3xl tracking-wide">HOUSE OF D&apos;SEEHRA</p>
+          <Image
+            src="/images/brand/mark-gold.png"
+            alt=""
+            width={48}
+            height={48}
+            className="h-11 w-11"
+          />
+          <p className="font-display mt-3 text-3xl tracking-wide">HOUSE OF D&apos;SEEHRA</p>
           <p className="font-display text-gold-light mt-1 text-lg italic">
             {siteConfig.tagline}
           </p>
