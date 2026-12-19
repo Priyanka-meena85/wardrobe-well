@@ -20,7 +20,7 @@ import {
   getPublishedProductBySlug,
   listSimilarProducts,
 } from "@/modules/catalogue/catalogue.service";
-import { listApprovedReviews } from "@/modules/catalogue/review.service";
+import { getFitSummary, listApprovedReviews } from "@/modules/catalogue/review.service";
 
 export async function generateMetadata({
   params,
@@ -55,13 +55,14 @@ async function ProductContent({
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug);
   if (!product) notFound();
-  const [reviews, similar] = await Promise.all([
+  const [reviews, similar, fitSummary] = await Promise.all([
     listApprovedReviews(product.id),
     listSimilarProducts(
       product.id,
       product.categories.map((c) => c.id),
       4,
     ),
+    getFitSummary(product.id),
   ]);
 
   const prices = product.variants.map((v) => v.selling);
@@ -174,6 +175,7 @@ async function ProductContent({
               name={product.name}
               variants={product.variants}
               madeToOrder={product.isMadeToOrderAvailable}
+              fitSummary={fitSummary}
             />
             <Accordion items={details} />
             <p className="text-ink-muted text-sm">

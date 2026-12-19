@@ -91,4 +91,13 @@ export type ReviewDTO = {
   body: string;
   verifiedPurchase: boolean;
   createdAt: string;
+  fit?: "SMALL" | "TRUE" | "LARGE";
+};
+
+/** Share of APPROVED reviews that reported each fit, when enough said so. */
+export type FitSummary = {
+  total: number;
+  small: number;
+  trueToSize: number;
+  large: number;
 };

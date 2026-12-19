@@ -7,13 +7,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { BackInStock } from "@/components/product/back-in-stock";
+import { FitConfidence } from "@/components/product/fit-confidence";
 import { PriceDisplay } from "@/components/product/price-display";
 import { WishlistButton } from "@/components/shop/wishlist-button";
 import { rupees, track } from "@/lib/analytics/analytics";
 import { cn } from "@/lib/utils";
 import type { VariantAvailability } from "@/modules/inventory/types";
 import { useCartStore } from "@/stores/cart-store";
-import type { VariantDTO } from "@/modules/catalogue/types";
+import type { FitSummary, VariantDTO } from "@/modules/catalogue/types";
 
 type CustomMeasurements = {
   bust: string;
@@ -39,12 +40,14 @@ export function ProductPurchase({
   name,
   variants,
   madeToOrder,
+  fitSummary,
 }: {
   productId: string;
   slug: string;
   name: string;
   variants: VariantDTO[];
   madeToOrder: boolean;
+  fitSummary?: FitSummary;
 }) {
   const router = useRouter();
   const colors = useMemo(() => {
@@ -272,6 +275,8 @@ export function ProductPurchase({
           </p>
         ) : null}
       </fieldset>
+
+      {fitSummary ? <FitConfidence summary={fitSummary} /> : null}
 
       {selected && stock[selected.id]?.status === "OUT_OF_STOCK" ? (
         <p role="status" className="text-danger text-sm">

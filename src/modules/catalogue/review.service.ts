@@ -5,7 +5,7 @@ import { ProductModel, ProductReviewModel } from "@/models";
 import type { CurrentUser } from "@/modules/auth/dal";
 import { toObjectId } from "./catalogue.service";
 import type { ReviewInput } from "./schemas";
-import type { ReviewDTO } from "./types";
+import type { FitSummary, ReviewDTO } from "./types";
 
 /** Recompute the denormalised rating from APPROVED reviews only. */
 export async function recomputeRating(productId: string) {
@@ -45,8 +45,24 @@ export async function listApprovedReviews(productId: string, page = 1, limit = 1
     body: r.body,
     verifiedPurchase: !!r.verifiedPurchase,
     createdAt: (r as unknown as { createdAt: Date }).createdAt.toISOString(),
+    fit: r.fit as ReviewDTO["fit"],
   }));
   return { items, total, page, pageSize: limit };
+}
+
+/** Fit distribution across every APPROVED review that reported one, for a sizing-confidence signal. */
+export async function getFitSummary(productId: string): Promise<FitSummary> {
+  await connectToDatabase();
+  const pid = toObjectId(productId);
+  const rows = await ProductReviewModel.aggregate<{ _id: string; n: number }>([
+    { $match: { productId: pid, status: "APPROVED", fit: { $exists: true } } },
+    { $group: { _id: "$fit", n: { $sum: 1 } } },
+  ]);
+  const counts = Object.fromEntries(rows.map((r) => [r._id, r.n]));
+  const small = counts.SMALL ?? 0;
+  const trueToSize = counts.TRUE ?? 0;
+  const large = counts.LARGE ?? 0;
+  return { total: small + trueToSize + large, small, trueToSize, large };
 }
 
 /**
@@ -73,6 +89,7 @@ export async function submitReview(
       rating: input.rating,
       title: input.title,
       body: input.body,
+      fit: input.fit,
       status: "PENDING",
       verifiedPurchase: false,
     });

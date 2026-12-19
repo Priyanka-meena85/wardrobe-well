@@ -20,10 +20,17 @@ export function Stars({ value, className }: { value: number; className?: string 
   );
 }
 
+const FIT_OPTIONS = [
+  { value: "SMALL", label: "Ran small" },
+  { value: "TRUE", label: "True to size" },
+  { value: "LARGE", label: "Ran large" },
+] as const;
+
 export function ReviewForm({ slug }: { slug: string }) {
   const [rating, setRating] = useState(0);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [fit, setFit] = useState<(typeof FIT_OPTIONS)[number]["value"] | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [needsLogin, setNeedsLogin] = useState(false);
@@ -36,7 +43,12 @@ export function ReviewForm({ slug }: { slug: string }) {
       const res = await fetch(`/api/v1/products/${encodeURIComponent(slug)}/reviews`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rating, title: title || undefined, body }),
+        body: JSON.stringify({
+          rating,
+          title: title || undefined,
+          body,
+          fit: fit ?? undefined,
+        }),
       });
       const json = await res.json();
       if (res.status === 401) return setNeedsLogin(true);
@@ -100,6 +112,27 @@ export function ReviewForm({ slug }: { slug: string }) {
           maxLength={120}
         />
       </Field>
+      <fieldset>
+        <legend className="mb-1.5 text-sm font-medium">How did it fit? (optional)</legend>
+        <div className="flex flex-wrap gap-2">
+          {FIT_OPTIONS.map((o) => (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={fit === o.value}
+              onClick={() => setFit((f) => (f === o.value ? null : o.value))}
+              className={cn(
+                "border-line h-9 rounded-md border px-3 text-sm",
+                fit === o.value
+                  ? "border-wine bg-wine-50 text-wine"
+                  : "hover:border-wine/50",
+              )}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
       <Field id="review-body" label="Your review">
         <textarea
           id="review-body"

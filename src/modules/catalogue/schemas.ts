@@ -129,6 +129,7 @@ export const reviewInputSchema = z.object({
   rating: z.number().int().min(1).max(5),
   title: z.string().trim().max(120).optional(),
   body: z.string().trim().min(10, "Write at least 10 characters").max(2000),
+  fit: z.enum(["SMALL", "TRUE", "LARGE"]).optional(),
 });
 export type ReviewInput = z.infer<typeof reviewInputSchema>;
 

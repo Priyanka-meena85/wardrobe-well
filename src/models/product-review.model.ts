@@ -2,6 +2,7 @@ import { Schema, type InferSchemaType, type Types } from "mongoose";
 import { defineModel } from "./helpers";
 
 export const REVIEW_STATUSES = ["PENDING", "APPROVED", "REJECTED"] as const;
+export const FIT_VALUES = ["SMALL", "TRUE", "LARGE"] as const;
 
 const productReviewSchema = new Schema(
   {
@@ -12,6 +13,8 @@ const productReviewSchema = new Schema(
     rating: { type: Number, required: true, min: 1, max: 5, validate: Number.isInteger },
     title: { type: String, trim: true, maxlength: 120 },
     body: { type: String, required: true, trim: true, minlength: 10, maxlength: 2000 },
+    /** Optional: how the garment fit, so shoppers get a sizing-confidence signal. */
+    fit: { type: String, enum: FIT_VALUES },
     status: { type: String, enum: REVIEW_STATUSES, default: "PENDING" },
     /** Set true by the orders module (Milestone 6) when the author bought this product. */
     verifiedPurchase: { type: Boolean, default: false },
