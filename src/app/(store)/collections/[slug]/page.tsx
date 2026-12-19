@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ProductGridSkeleton } from "@/components/product/product-grid";
 import { ProductListing } from "@/components/storefront/product-listing";
 import { PageHero } from "@/components/storefront/page-hero";
+import { Skeleton } from "@/components/ui/skeleton";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { CatalogueCollectionModel } from "@/models";
 import { collections, getCollection } from "@/modules/cms/content";
@@ -45,8 +46,14 @@ export async function generateMetadata({
   return c ? { title: c.seo.title, description: c.seo.description } : {};
 }
 
-export default async function CollectionPage(props: PageProps<"/collections/[slug]">) {
-  const collection = await resolveCollection((await props.params).slug);
+async function CollectionContent({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/collections/[slug]">["params"];
+  searchParams: PageProps<"/collections/[slug]">["searchParams"];
+}) {
+  const collection = await resolveCollection((await params).slug);
   if (!collection) notFound();
 
   return (
@@ -72,7 +79,7 @@ export default async function CollectionPage(props: PageProps<"/collections/[slu
         <div className="mt-12">
           <Suspense fallback={<ProductGridSkeleton />}>
             <ProductListing
-              searchParams={props.searchParams}
+              searchParams={searchParams}
               fixed={{ collection: collection.slug }}
               basePath={`/collections/${collection.slug}`}
               emptyLabel="pieces"
@@ -81,5 +88,13 @@ export default async function CollectionPage(props: PageProps<"/collections/[slu
         </div>
       </div>
     </>
+  );
+}
+
+export default function CollectionPage(props: PageProps<"/collections/[slug]">) {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <CollectionContent params={props.params} searchParams={props.searchParams} />
+    </Suspense>
   );
 }

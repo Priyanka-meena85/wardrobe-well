@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PageHero } from "@/components/storefront/page-hero";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getJournalPost, journalPosts } from "@/modules/cms/content";
 
 export function generateStaticParams() {
@@ -14,7 +16,11 @@ export async function generateMetadata({
   return post ? { title: post.seo.title, description: post.seo.description } : {};
 }
 
-export default async function JournalPostPage({ params }: PageProps<"/journal/[slug]">) {
+async function PostContent({
+  params,
+}: {
+  params: PageProps<"/journal/[slug]">["params"];
+}) {
   const post = getJournalPost((await params).slug);
   if (!post) notFound();
 
@@ -38,5 +44,13 @@ export default async function JournalPostPage({ params }: PageProps<"/journal/[s
         </article>
       </div>
     </>
+  );
+}
+
+export default function JournalPostPage({ params }: PageProps<"/journal/[slug]">) {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <PostContent params={params} />
+    </Suspense>
   );
 }

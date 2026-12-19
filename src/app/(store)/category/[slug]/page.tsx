@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ProductGridSkeleton } from "@/components/product/product-grid";
 import { ProductListing } from "@/components/storefront/product-listing";
 import { PageHero } from "@/components/storefront/page-hero";
+import { Skeleton } from "@/components/ui/skeleton";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { CategoryModel } from "@/models";
 import { categories, getCategory } from "@/modules/cms/content";
@@ -49,8 +50,14 @@ export async function generateMetadata({
   return { title: category.seo.title, description: category.seo.description };
 }
 
-export default async function CategoryPage(props: PageProps<"/category/[slug]">) {
-  const category = await resolveCategory((await props.params).slug);
+async function CategoryContent({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/category/[slug]">["params"];
+  searchParams: PageProps<"/category/[slug]">["searchParams"];
+}) {
+  const category = await resolveCategory((await params).slug);
   if (!category) notFound();
 
   return (
@@ -85,7 +92,7 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
         <div className="mt-10">
           <Suspense fallback={<ProductGridSkeleton />}>
             <ProductListing
-              searchParams={props.searchParams}
+              searchParams={searchParams}
               fixed={{ category: category.slug }}
               basePath={`/category/${category.slug}`}
               emptyLabel={category.name.toLowerCase()}
@@ -94,5 +101,13 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
         </div>
       </div>
     </>
+  );
+}
+
+export default function CategoryPage(props: PageProps<"/category/[slug]">) {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <CategoryContent params={props.params} searchParams={props.searchParams} />
+    </Suspense>
   );
 }

@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { getServerEnv } from "@/config/env";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { RoleModel } from "@/models/role.model";
@@ -26,6 +27,7 @@ export type CurrentUser = {
  * `cache` dedupes the lookup within one request.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  await connection();
   const token = await readSessionCookie();
   if (!token) return null;
 
