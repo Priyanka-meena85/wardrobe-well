@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/animations/reveal";
+import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { PageHero } from "@/components/storefront/page-hero";
 import { siteConfig } from "@/config/site";
 import { getInfoPage, infoPages } from "@/modules/cms/content";
+import { getFaqQaItems } from "@/modules/cms/faq";
 
 export function generateStaticParams() {
   return infoPages.map((p) => ({ slug: p.slug }));
@@ -22,6 +24,7 @@ export default async function InfoPageRoute({ params }: PageProps<"/pages/[slug]
 
   return (
     <>
+      {page.slug === "faq" ? <FaqJsonLd items={getFaqQaItems()} /> : null}
       <PageHero
         eyebrow={page.eyebrow}
         title={page.title}

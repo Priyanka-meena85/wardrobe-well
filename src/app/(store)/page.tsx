@@ -38,13 +38,29 @@ const occasionImages: Record<string, { src: string; note: string }> = {
 
 const gallery = ["a", "b", "c", "d", "e", "f"];
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.name,
+  url: appUrl,
+  logo: `${appUrl}/images/brand/icon-512.png`,
   slogan: siteConfig.tagline,
   description: siteConfig.description,
   email: siteConfig.supportEmail,
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: appUrl,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${appUrl}/shop?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
 };
 
 function SectionHead({
@@ -87,6 +103,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <HeroCarousel />
