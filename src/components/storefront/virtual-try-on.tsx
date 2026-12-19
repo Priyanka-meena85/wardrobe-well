@@ -202,7 +202,9 @@ export function VirtualTryOn() {
                       />
                     ) : null}
                   </div>
-                  <p className="truncate font-medium">{p.name}</p>
+                  <p className="truncate font-medium" title={p.name}>
+                    {p.name}
+                  </p>
                 </button>
               ))}
             </div>
@@ -234,7 +236,16 @@ export function VirtualTryOn() {
                   alt="Original uploaded photo"
                   className="size-full object-cover"
                 />
-                {generated && (generated.garmentUrl || chosen?.imagePublicId) ? (
+                {busy ? (
+                  <div
+                    aria-live="polite"
+                    className="bg-wine-deep/40 text-ivory absolute inset-0 flex flex-col items-center justify-center gap-2 backdrop-blur-sm"
+                  >
+                    <Sparkles className="size-6 animate-pulse" aria-hidden />
+                    <p className="text-sm">Preparing your preview…</p>
+                  </div>
+                ) : null}
+                {!busy && generated && (generated.garmentUrl || chosen?.imagePublicId) ? (
                   <div
                     className="absolute inset-0 overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - comparePct}% 0 0)` }}

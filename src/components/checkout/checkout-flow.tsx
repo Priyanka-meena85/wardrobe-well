@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CartLines } from "@/components/cart/cart-lines";
@@ -361,7 +362,15 @@ export function CheckoutFlow() {
               : `Pay ${quote ? formatINR(quote.total) : ""}`}
         </Button>
         <p className="text-ink-muted mt-3 text-center text-xs">
-          By placing your order you agree to our terms and return policy.
+          By placing your order you agree to our{" "}
+          <Link href="/pages/terms" className="text-wine underline">
+            terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/pages/returns" className="text-wine underline">
+            return policy
+          </Link>
+          .
         </p>
       </aside>
     </div>

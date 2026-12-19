@@ -14,30 +14,33 @@ export function SiteHeader() {
   return (
     <header className="border-line bg-ivory/95 sticky top-0 z-40 border-b backdrop-blur">
       <AnnouncementBar messages={siteConfig.announcements} />
-      <div className="container-page flex h-16 items-center gap-2">
+      <div className="container-header flex h-16 items-center gap-3">
         <MobileNav items={mainNav} />
         <Link
           href="/"
-          className="mr-auto lg:mr-8"
+          className="mr-auto shrink-0 lg:mr-6"
           aria-label={`${siteConfig.name}, home`}
         >
-          <span className="font-display text-wine text-xl font-semibold tracking-wider sm:text-2xl">
+          <span className="font-display text-wine text-xl font-semibold tracking-wider whitespace-nowrap sm:text-2xl">
             HOUSE OF D&apos;SEEHRA
           </span>
         </Link>
-        <nav aria-label="Primary" className="mr-auto hidden items-center gap-7 lg:flex">
+        <nav
+          aria-label="Primary"
+          className="mr-auto hidden shrink-0 items-center gap-5 xl:gap-6 lg:flex"
+        >
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-ink hover:text-wine text-sm tracking-wide"
+              className="text-ink hover:text-wine text-sm tracking-wide whitespace-nowrap"
             >
               {item.label}
             </Link>
           ))}
           <MegaMenu />
         </nav>
-        <div className="flex items-center">
+        <div className="flex shrink-0 items-center">
           <SearchOverlay className={iconLink} />
           <Link href="/account" aria-label="Account" className={iconLink}>
             <User className="size-5" />

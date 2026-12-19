@@ -100,7 +100,7 @@ export function HeroCarousel() {
                 href="/shop?flag=new&sort=newest"
                 variant="outline"
                 size="lg"
-                className="border-ivory text-ivory hover:bg-ivory hover:text-wine"
+                className="border-ivory text-ivory bg-wine-deep/20 backdrop-blur-[2px] hover:bg-ivory hover:text-wine"
               >
                 Shop New Arrivals
               </ButtonLink>

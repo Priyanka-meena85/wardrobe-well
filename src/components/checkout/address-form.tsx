@@ -138,7 +138,7 @@ export function AddressForm({
             value={f.state}
             onChange={(e) => set("state", e.target.value)}
             required
-            className="border-line bg-surface h-11 w-full rounded-md border px-3 text-sm"
+            className="border-line bg-surface focus-visible:border-wine h-11 w-full rounded-md border px-3 text-sm disabled:opacity-50"
           >
             <option value="">Select a state</option>
             {STATE_NAMES.map((s) => (

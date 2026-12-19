@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import type { Facets } from "@/modules/catalogue/types";
 
+const COLOR_PREVIEW_COUNT = 12;
+
 const SORTS = [
   { value: "", label: "Featured" },
   { value: "newest", label: "Newest" },
@@ -34,6 +36,7 @@ export function ProductFilters({
   const [pending, startTransition] = useTransition();
   const [min, setMin] = useState(sp.get("minPrice") ?? "");
   const [max, setMax] = useState(sp.get("maxPrice") ?? "");
+  const [showAllColors, setShowAllColors] = useState(false);
 
   function push(mutate: (p: URLSearchParams) => void) {
     const next = new URLSearchParams(sp.toString());
@@ -132,7 +135,12 @@ export function ProductFilters({
         <fieldset>
           <legend className={field}>Colour</legend>
           <div className="flex flex-wrap gap-2">
-            {facets.colors.map((c) => (
+            {(showAllColors || facets.colors.length <= COLOR_PREVIEW_COUNT
+              ? facets.colors
+              : facets.colors.filter(
+                  (c, i) => i < COLOR_PREVIEW_COUNT || colors.includes(c.name),
+                )
+            ).map((c) => (
               <button
                 key={c.name}
                 type="button"
@@ -156,6 +164,19 @@ export function ProductFilters({
               </button>
             ))}
           </div>
+          {facets.colors.length > COLOR_PREVIEW_COUNT ? (
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              className="mt-2 px-0"
+              onClick={() => setShowAllColors((v) => !v)}
+            >
+              {showAllColors
+                ? "Show fewer colours"
+                : `Show all ${facets.colors.length} colours`}
+            </Button>
+          ) : null}
         </fieldset>
       ) : null}
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Parallax } from "@/components/animations/parallax";
-import { MaskReveal, Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { HeroCarousel } from "@/components/home/hero-carousel";
 import {
   BestsellersRail,
@@ -99,30 +99,28 @@ export default function HomePage() {
         <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {homeCategories.map((c) => (
             <StaggerItem key={c.slug}>
-              <MaskReveal>
-                <Link
-                  href={`/category/${c.slug}`}
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-md"
-                >
-                  <Image
-                    src={`/images/site/cat-${c.slug}.jpg`}
-                    alt={`${c.name} collection`}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, 50vw"
-                    className="ease-brand object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span
-                    aria-hidden
-                    className="from-wine-deep/75 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
-                  />
-                  <span className="text-ivory absolute inset-x-4 bottom-4">
-                    <span className="eyebrow !text-gold-light block">{c.note}</span>
-                    <span className="font-display mt-1 block text-2xl sm:text-3xl">
-                      {c.name}
-                    </span>
+              <Link
+                href={`/category/${c.slug}`}
+                className="group bg-ivory-dark relative block aspect-[4/5] overflow-hidden rounded-md"
+              >
+                <Image
+                  src={`/images/products/cat-${c.slug}.jpg`}
+                  alt={`${c.name} collection`}
+                  fill
+                  sizes="(min-width: 1024px) 420px, 50vw"
+                  className="ease-brand object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span
+                  aria-hidden
+                  className="from-wine-deep/75 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
+                />
+                <span className="text-ivory absolute inset-x-4 bottom-4">
+                  <span className="eyebrow !text-gold-light block">{c.note}</span>
+                  <span className="font-display mt-1 block text-2xl sm:text-3xl">
+                    {c.name}
                   </span>
-                </Link>
-              </MaskReveal>
+                </span>
+              </Link>
             </StaggerItem>
           ))}
         </Stagger>
@@ -208,13 +206,13 @@ export default function HomePage() {
               <StaggerItem key={o.slug}>
                 <Link
                   href={`/shop?occasion=${o.slug}`}
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-md"
+                  className="group bg-ivory-dark relative block aspect-[4/5] overflow-hidden rounded-md"
                 >
                   <Image
-                    src={`/images/site/${img.src}.jpg`}
+                    src={`/images/products/${img.src}.jpg`}
                     alt={`${o.label}`}
                     fill
-                    sizes="(min-width: 1024px) 20vw, 50vw"
+                    sizes="(min-width: 1024px) 240px, (min-width: 768px) 33vw, 50vw"
                     className="ease-brand object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <span

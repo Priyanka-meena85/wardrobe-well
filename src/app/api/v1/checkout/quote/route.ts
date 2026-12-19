@@ -6,5 +6,9 @@ import { checkoutSchema } from "@/modules/cart/schemas";
 
 export const POST = route(async (request) => {
   const { paymentMethod } = checkoutSchema.parse(await readJson(request));
-  return ok(await quoteCheckout(await resolveCartOwner(false), paymentMethod));
+  const { view, canCheckout } = await quoteCheckout(
+    await resolveCartOwner(false),
+    paymentMethod,
+  );
+  return ok({ ...view, canCheckout });
 });

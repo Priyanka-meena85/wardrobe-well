@@ -30,11 +30,13 @@ export default async function JournalPostPage({ params }: PageProps<"/journal/[s
           { label: post.title },
         ]}
       />
-      <article className="container-page text-ink max-w-2xl space-y-5 py-12 text-lg leading-relaxed">
-        {post.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </article>
+      <div className="container-page py-12">
+        <article className="text-ink max-w-2xl space-y-5 text-lg leading-relaxed">
+          {post.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </article>
+      </div>
     </>
   );
 }

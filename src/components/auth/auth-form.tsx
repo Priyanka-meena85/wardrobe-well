@@ -57,7 +57,12 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      method="post"
+      noValidate
+      className="space-y-5"
+    >
       {isRegister ? (
         <Field id="name" label="Full name" error={errors.name?.message}>
           <Input

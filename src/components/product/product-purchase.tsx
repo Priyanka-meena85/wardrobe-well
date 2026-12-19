@@ -82,7 +82,9 @@ export function ProductPurchase({
   }, [variants]);
 
   const forColor = variants.filter((v) => v.color === color);
-  const selected = forColor.find((v) => v.size === size);
+  // A product with only one size (e.g. "FREE") should not force an extra click.
+  const effectiveSize = size ?? (forColor.length === 1 ? forColor[0]!.size : null);
+  const selected = forColor.find((v) => v.size === effectiveSize);
   const shown =
     selected ??
     forColor.reduce<VariantDTO | undefined>(
@@ -178,7 +180,13 @@ export function ProductPurchase({
     }
   }
 
-  const shareText = `Look at ${name} from HOUSE OF D'SEEHRA: ${typeof window !== "undefined" ? window.location.origin : ""}/products/${slug}`;
+  const [origin, setOrigin] = useState("");
+  useEffect(() => {
+    // Read from window once on mount; it differs between server and client render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOrigin(window.location.origin);
+  }, []);
+  const shareText = `Look at ${name} from HOUSE OF D'SEEHRA: ${origin}/products/${slug}`;
 
   return (
     <div className="space-y-6">
@@ -233,7 +241,7 @@ export function ProductPurchase({
         <legend className="mb-2 text-sm font-medium">Size</legend>
         <div className="flex flex-wrap gap-2">
           {forColor.map((v) => {
-            const active = v.size === size;
+            const active = v.size === effectiveSize;
             return (
               <button
                 key={v.id}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -72,12 +71,7 @@ export default function SupportPage() {
   return (
     <div className="max-w-3xl space-y-8">
       <div>
-        <Link href="/account" className="text-wine text-sm underline">
-          ← My account
-        </Link>
-        <h1 className="font-display text-wine mt-2 text-4xl">
-          Client Care &amp; Support
-        </h1>
+        <h1 className="font-display text-wine text-4xl">Client Care &amp; Support</h1>
         <p className="text-ink-muted mt-1 text-sm">
           Ask about sizing, custom stitching, shipping or an existing order.
         </p>

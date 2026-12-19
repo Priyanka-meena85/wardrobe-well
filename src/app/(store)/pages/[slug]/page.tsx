@@ -28,44 +28,46 @@ export default async function InfoPageRoute({ params }: PageProps<"/pages/[slug]
         intro={page.intro}
         crumbs={[{ label: "Home", href: "/" }, { label: page.title }]}
       />
-      <div className="container-page max-w-3xl space-y-10 py-12">
-        {page.status === "draft" ? (
-          <p
-            role="note"
-            className="border-gold/50 bg-gold-light/30 text-ink rounded-md border px-4 py-3 text-sm"
-          >
-            Draft: this policy is being finalised and will be confirmed before launch.
-          </p>
-        ) : null}
-        {page.sections.map((s, i) => (
-          <Reveal key={s.heading ?? i}>
-            <section>
-              {s.heading ? (
-                <h2 className="font-heading text-wine text-2xl">{s.heading}</h2>
-              ) : null}
-              <div className="text-ink mt-3 space-y-4 leading-relaxed">
-                {s.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                {s.bullets ? (
-                  <ul className="text-ink-muted list-disc space-y-1.5 pl-5">
-                    {s.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
+      <div className="container-page py-12">
+        <div className="max-w-3xl space-y-10">
+          {page.status === "draft" ? (
+            <p
+              role="note"
+              className="border-gold/50 bg-gold-light/30 text-ink rounded-md border px-4 py-3 text-sm"
+            >
+              Draft: this policy is being finalised and will be confirmed before launch.
+            </p>
+          ) : null}
+          {page.sections.map((s, i) => (
+            <Reveal key={s.heading ?? i}>
+              <section>
+                {s.heading ? (
+                  <h2 className="font-heading text-wine text-2xl">{s.heading}</h2>
                 ) : null}
-              </div>
-            </section>
-          </Reveal>
-        ))}
-        {page.slug === "contact" ? (
-          <a
-            className="text-wine inline-block underline underline-offset-4"
-            href={`mailto:${siteConfig.supportEmail}`}
-          >
-            {siteConfig.supportEmail}
-          </a>
-        ) : null}
+                <div className="text-ink mt-3 space-y-4 leading-relaxed">
+                  {s.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  {s.bullets ? (
+                    <ul className="text-ink-muted list-disc space-y-1.5 pl-5">
+                      {s.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </section>
+            </Reveal>
+          ))}
+          {page.slug === "contact" ? (
+            <a
+              className="text-wine inline-block underline underline-offset-4"
+              href={`mailto:${siteConfig.supportEmail}`}
+            >
+              {siteConfig.supportEmail}
+            </a>
+          ) : null}
+        </div>
       </div>
     </>
   );

@@ -10,7 +10,7 @@ export function MegaMenu() {
     <div className="group relative">
       <button
         type="button"
-        className="text-ink hover:text-wine group-focus-within:text-wine text-sm tracking-wide"
+        className="text-ink hover:text-wine group-focus-within:text-wine text-sm tracking-wide whitespace-nowrap"
         aria-haspopup="true"
       >
         Occasions &amp; Edits

@@ -276,9 +276,14 @@ export async function getFacets(): Promise<Facets> {
     const i = (STANDARD_SIZES as readonly string[]).indexOf(s);
     return i === -1 ? 999 : i;
   };
+  const colorsByName = new Map<string, { name: string; hex?: string }>();
+  for (const c of v?.colors ?? []) {
+    const existing = colorsByName.get(c.name);
+    if (!existing || (!existing.hex && c.hex)) colorsByName.set(c.name, c);
+  }
   return {
     sizes: (v?.sizes ?? []).sort((a, b) => order(a) - order(b) || a.localeCompare(b)),
-    colors: (v?.colors ?? []).sort((a, b) => a.name.localeCompare(b.name)),
+    colors: [...colorsByName.values()].sort((a, b) => a.name.localeCompare(b.name)),
     fabrics: (p?.fabrics ?? []).filter(Boolean).sort(),
     occasions: [...new Set((p?.occasions ?? []).flat())].filter(Boolean).sort(),
     price: v ? { min: v.min, max: v.max } : null,

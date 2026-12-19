@@ -1,5 +1,6 @@
 import "server-only";
 import { Types } from "mongoose";
+import { connection } from "next/server";
 import { getServerEnv } from "@/config/env";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { SessionModel } from "@/models/session.model";
@@ -31,6 +32,7 @@ export async function createSession(
 
 /** Returns the live session for a raw token, or null if unknown, revoked or expired. */
 export async function findActiveSession(token: string) {
+  await connection();
   await connectToDatabase();
   const session = await SessionModel.findOne({
     tokenHash: hashSessionToken(token),

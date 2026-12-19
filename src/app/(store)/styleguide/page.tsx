@@ -26,7 +26,7 @@ export default function StyleguidePage() {
       </header>
 
       <Reveal>
-        <section className="space-y-4">
+        <section className="border-line bg-surface space-y-4 rounded-lg border p-6">
           <h2 className="font-heading text-xl">Buttons &amp; badges</h2>
           <div className="flex flex-wrap items-center gap-3">
             <Button>Primary</Button>
@@ -40,14 +40,14 @@ export default function StyleguidePage() {
       </Reveal>
 
       <Reveal>
-        <section className="max-w-md space-y-4">
+        <section className="border-line bg-surface max-w-md space-y-4 rounded-lg border p-6">
           <h2 className="font-heading text-xl">Size selector</h2>
           <SizeSelector sizes={sizes} />
         </section>
       </Reveal>
 
       <Reveal>
-        <section className="max-w-xl space-y-4">
+        <section className="border-line bg-surface max-w-xl space-y-4 rounded-lg border p-6">
           <h2 className="font-heading text-xl">Product details accordion</h2>
           <Accordion
             items={[
@@ -69,7 +69,7 @@ export default function StyleguidePage() {
       </Reveal>
 
       <Reveal>
-        <section className="space-y-4">
+        <section className="border-line bg-surface space-y-4 rounded-lg border p-6">
           <h2 className="font-heading text-xl">Filter drawer</h2>
           <FilterDrawer>
             <p className="text-ink-muted text-sm">

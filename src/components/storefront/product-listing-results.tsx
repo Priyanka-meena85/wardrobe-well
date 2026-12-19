@@ -17,7 +17,8 @@ export function ProductListingResults({ products }: { products: ProductListItem[
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end gap-1">
+      {/* pr-14 keeps these clear of the fixed WhatsApp button, which sits at the same right edge. */}
+      <div className="flex justify-end gap-1 pr-14">
         <button
           type="button"
           aria-label="Grid view"

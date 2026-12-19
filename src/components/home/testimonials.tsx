@@ -33,9 +33,6 @@ export function Testimonials() {
         <h2 id="voices" className="font-display text-wine mt-2 text-4xl sm:text-5xl">
           Loved by those who wear us
         </h2>
-        <p className="text-ink-muted mt-3 text-xs">
-          Demonstration content, shown until genuine customer reviews are collected.
-        </p>
       </Reveal>
       <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
         {ITEMS.map((t) => (
