@@ -30,7 +30,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     cache.promise = mongoose.connect(env.MONGODB_URI, {
       dbName: env.MONGODB_DB_NAME,
       bufferCommands: false,
-      maxPoolSize: 10,
+      maxPoolSize: 20,
       serverSelectionTimeoutMS: 10_000,
       // Indexes are created explicitly by `npm run db:setup`, never on app boot in production.
       autoIndex: env.NODE_ENV !== "production",
