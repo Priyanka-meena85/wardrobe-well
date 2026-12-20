@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { categories, collections } from "@/modules/cms/content";
 import { listInfoPages } from "@/modules/cms/pages.service";
 
-const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3470";
 
 /**
  * /llms.txt: a proposed, unofficial plain-text guide for AI tools (llmstxt.org). It is a courtesy

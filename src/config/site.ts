@@ -65,6 +65,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Contact Us", href: "/pages/contact" },
       { label: "Privacy Policy", href: "/pages/privacy" },
       { label: "Terms & Conditions", href: "/pages/terms" },
+      { label: "Cookie Policy", href: "/pages/cookie-policy" },
+      { label: "Refund Policy", href: "/pages/refunds" },
     ],
   },
 ];

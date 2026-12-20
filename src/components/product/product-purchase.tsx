@@ -84,6 +84,20 @@ export function ProductPurchase({
     return () => controller.abort();
   }, [variants]);
 
+  useEffect(() => {
+    const minPrice = variants.reduce(
+      (min, v) => Math.min(min, v.selling),
+      variants[0]?.selling ?? 0,
+    );
+    track("view_item", {
+      currency: "INR",
+      value: rupees(minPrice),
+      items: [{ item_id: slug, item_name: name, price: rupees(minPrice) }],
+    });
+    // Fire once per product page, independent of later size/colour selection.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productId]);
+
   const forColor = variants.filter((v) => v.color === color);
   // A product with only one size (e.g. "FREE") should not force an extra click.
   const effectiveSize = size ?? (forColor.length === 1 ? forColor[0]!.size : null);

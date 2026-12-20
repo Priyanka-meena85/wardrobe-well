@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,7 +34,10 @@ export function ConsentBanner() {
     >
       <p className="text-sm">
         We use analytics cookies to see which pages help and which do not. They are off
-        unless you accept.
+        unless you accept.{" "}
+        <Link href="/pages/cookie-policy" className="underline underline-offset-2">
+          Cookie Policy
+        </Link>
       </p>
       <div className="mt-3 flex gap-3">
         <Button size="sm" onClick={() => choose("granted")}>

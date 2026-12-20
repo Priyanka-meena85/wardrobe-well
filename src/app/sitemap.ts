@@ -5,7 +5,7 @@ import { ProductModel } from "@/models";
 import { categories, collections } from "@/modules/cms/content";
 import { listInfoPages, listJournalPosts } from "@/modules/cms/pages.service";
 
-const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3470";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

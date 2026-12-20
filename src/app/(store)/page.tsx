@@ -38,7 +38,7 @@ const occasionImages: Record<string, { src: string; note: string }> = {
 
 const gallery = ["a", "b", "c", "d", "e", "f"];
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3470";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",

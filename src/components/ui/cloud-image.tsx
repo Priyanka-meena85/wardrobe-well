@@ -7,8 +7,10 @@ import { cloudinaryLoader } from "@/lib/media/cloudinary-url";
 export function CloudImage(props: Omit<ImageProps, "loader">) {
   const srcStr = typeof props.src === "string" ? props.src : "";
   if (srcStr.startsWith("/")) {
+    // Next's built-in optimizer handles local /public paths natively: resized,
+    // auto-negotiated WebP/AVIF, no loader override needed.
     // eslint-disable-next-line jsx-a11y/alt-text
-    return <Image {...props} unoptimized />;
+    return <Image {...props} />;
   }
   // eslint-disable-next-line jsx-a11y/alt-text
   return <Image {...props} loader={cloudinaryLoader} />;

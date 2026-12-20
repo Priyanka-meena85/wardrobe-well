@@ -6,6 +6,7 @@ import { getFacets, listProducts } from "@/modules/catalogue/catalogue.service";
 import { listQuerySchema } from "@/modules/catalogue/schemas";
 import { CatalogueEmpty } from "./catalogue-empty";
 import { ProductListingResults } from "./product-listing-results";
+import { SearchTracker } from "./search-tracker";
 
 type SP = Record<string, string | string[] | undefined>;
 
@@ -56,6 +57,7 @@ export async function ProductListing({
 
   return (
     <div className="lg:grid lg:grid-cols-[16rem_1fr] lg:gap-10">
+      {query.q ? <SearchTracker term={query.q} /> : null}
       <aside className="hidden lg:block" aria-label="Filters">
         <ProductFilters facets={facets} idPrefix="side" />
       </aside>

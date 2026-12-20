@@ -4,7 +4,7 @@ Indian women's ethnic fashion ecommerce. _Tradition, Reimagined._
 
 A modular monolith on Next.js (App Router, Cache Components), TypeScript strict, Tailwind CSS v4, MongoDB (Mongoose) and Zod. One store, three fulfilment models (own stock, supplier, made-to-order). It is **not** a marketplace.
 
-**Status: Milestones 01 (Foundation) and 02 (Brand storefront) complete.** Payments, inventory deduction, catalogue APIs and the rest are deliberately not built yet.
+**Status: Milestones 01–10 complete** (foundation, brand storefront, catalogue, inventory, cart/checkout, orders/payments/shipping, admin and supplier portals, communications, AI stylist, analytics/hardening). See "Not yet built" below for real gaps.
 
 ## What is in Milestone 01
 
@@ -21,12 +21,12 @@ Component preview: `/styleguide`.
 
 ## What is in Milestone 02
 
-- Real routes for every navigation link: `/category/[slug]`, `/collections/[slug]`, `/pages/[slug]`, `/journal`, `/shop`, plus placeholder `/cart`, `/wishlist`, `/stylist`
-- Brand content layer in `src/modules/cms` (typed, prerendered). Milestone 7 moves it into the admin CMS without changing the pages
+- Real routes for every navigation link: `/category/[slug]`, `/collections/[slug]`, `/pages/[slug]`, `/journal`, `/shop`, plus `/cart`, `/wishlist`, `/stylist`
+- Brand content layer in `src/modules/cms`: info pages, journal posts and the homepage hero carousel are admin-editable (`/admin/content/*`, DB-backed via `InfoPageModel`/`JournalPostModel`/`HeroSlideModel`). Categories, collections and occasions stay static in `src/modules/cms/content.ts` for now
 - Homepage: hero, category tiles, scrolling collection rail, occasion finder, parallax craft story, services
 - SEO: per-page metadata, `sitemap.xml`, `robots.txt`, Organization JSON-LD
-- Shipping, returns and customisation pages are marked **draft**: the policy wording is a business decision to confirm before launch
-- Product grids show an "arriving soon" state until the catalogue (Milestone 3) exists
+- Terms, Privacy, Cookie Policy and Refund Policy pages exist (`/pages/terms|privacy|cookie-policy|refunds`) but are marked **draft**: the policy wording needs a lawyer's review before launch (see "Before production")
+- Product grids show a real "arriving soon" empty state only when a category/collection genuinely has no published products
 - Unknown slugs: browsers see the not-found page; crawlers receive a real 404 (Cache Components behaviour; `dynamicParams` is not supported with it)
 
 ## Setup
@@ -52,7 +52,7 @@ $env:ADMIN_PASSWORD = "choose-a-long-password"; npm run admin:create -- you@exam
 npm run dev
 ```
 
-Open http://localhost:3000. Admin lives at `/admin` (staff accounts only).
+Open http://localhost:3470. Admin lives at `/admin` (staff accounts only).
 
 ## Scripts
 
@@ -77,17 +77,24 @@ Integration tests start an in-memory MongoDB replica set (`mongodb-memory-server
 - **Mongoose typing:** `defineModel` in `src/models/helpers.ts` casts deliberately; passing a bare `Schema` to `mongoose.model<T>()` exhausts the TypeScript heap with Mongoose 9.
 - Staff roles are RBAC (`src/modules/auth/permissions.ts`); customers and suppliers never receive staff permissions.
 
-## Not yet built (by milestone)
+## Not yet built
 
-2 storefront CMS · 3 catalogue, filters, media (Cloudinary), reviews · 4 inventory, suppliers, production · 5 cart, wishlist API, checkout · 6 Razorpay, orders, shipping, returns, COD OTP, tracking · 7 admin and supplier portals · 8 WhatsApp, email, back-in-stock, abandoned cart · 9 AI stylist, try-on · 10 analytics, monitoring, E2E. GSAP is not installed yet; add it with the first scroll-driven storytelling section that needs it.
+- Mobile OTP login and Google/social sign-in (password + staff TOTP 2FA only today; see `src/models/user.model.ts`)
+- Shiprocket API integration: staff enter courier and AWB by hand
+- Virtual try-on (`/try-on` is a placeholder)
+- Real-money redemption of loyalty points at checkout (points accrue on delivery and admins can view/adjust them; spending them against an order is not wired up)
+- Sentry or other error monitoring (no DSN or package wired in)
+- GSAP is not installed; add it with the first scroll-driven storytelling section that needs it
 
 ## Before production
 
 Set up GST and invoicing with an accountant, add rate limiting at the edge (login lockout is per-account only), run `db:setup` against production, and keep dev, staging and production in separate databases.
 
-- Have a lawyer review the Privacy policy and Terms & conditions pages (`/pages/privacy`, `/pages/terms`). They are drafts in `src/modules/cms/content.ts` (status `draft`) and must not go live unreviewed.
-
-# wardrobe-well
+- **Have a lawyer review the Terms & Conditions, Privacy, Cookie and Refund Policy pages** (`/pages/terms`, `/pages/privacy`, `/pages/cookie-policy`, `/pages/refunds`, editable at `/admin/content/pages`). They are drafts (`status: "draft"`, shown with an on-page notice) and must not go live unreviewed.
+- Set `NEXT_PUBLIC_GA_ID` so analytics tracks from day one (it silently stays off until this is set).
+- Force HTTPS at your host (most platforms auto-redirect at the edge); the app already sends HSTS and `upgrade-insecure-requests` in production.
+- Run PageSpeed Insights / Lighthouse against the deployed URL once it is live; it cannot be meaningfully scored against localhost.
+- If you add a public contact or lead form, rate-limit it like the existing auth/newsletter routes and consider a CAPTCHA (needs a provider key, e.g. hCaptcha/reCAPTCHA).
 
 ## Inventory (Milestone 4)
 
@@ -137,7 +144,7 @@ The Razorpay REST calls and checkout.js integration follow Razorpay's public doc
 
 ## Admin and supplier portals (Milestone 7)
 
-Dashboard (net revenue after refunds, orders to process, open returns, failed refunds, low stock), customers (search, block), staff, roles, audit log, and a supplier portal (own purchase orders, mark dispatched, stock upload). Safeguards: staff can only grant permissions they hold, cannot change their own roles, the last active super admin is protected, built-in roles are immutable, blocking or changing a role or password revokes sessions, and the audit log is append-only. Suppliers see only their own orders; others get "not found".
+Dashboard (net revenue after refunds, orders to process, open returns, failed refunds, low stock), customers (search, block, segment tags, loyalty points), staff, roles, audit log, and a supplier portal (own purchase orders, mark dispatched, stock upload). Customers earn 1 loyalty point per ₹100 spent, credited when an order is delivered; the balance shows on their account page, and admins can view/adjust it and tag customers into segments from `/admin/customers/[id]`. Safeguards: staff can only grant permissions they hold, cannot change their own roles, the last active super admin is protected, built-in roles are immutable, blocking or changing a role or password revokes sessions, and the audit log is append-only. Suppliers see only their own orders; others get "not found".
 
 ## Communication and marketing (Milestone 8)
 
@@ -153,7 +160,7 @@ Environment: `RESEND_API_KEY`, `EMAIL_FROM`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_N
 
 ## Analytics and hardening (Milestone 10)
 
-GA4 loads only if `NEXT_PUBLIC_GA_ID` is set and the visitor accepts the cookie banner; events: add_to_cart, purchase (no personal data). Security headers include a Content-Security-Policy, HSTS, frame denial and a COOP header. Public and auth endpoints are rate limited per client address (Mongo-backed, atomic). Sentry is not wired: no DSN or package was provided.
+GA4 loads only if `NEXT_PUBLIC_GA_ID` is set and the visitor accepts the cookie banner; events: view_item, add_to_cart, begin_checkout, purchase, search, sign_up (no personal data). Security headers include a Content-Security-Policy, HSTS, frame denial and a COOP header. Public and auth endpoints are rate limited per client address (Mongo-backed, atomic). Sentry is not wired: no DSN or package was provided.
 
 ## Security checklist and SEO
 

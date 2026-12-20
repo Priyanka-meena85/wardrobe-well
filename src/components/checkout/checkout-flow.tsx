@@ -63,6 +63,10 @@ export function CheckoutFlow() {
     let live = true;
     (async () => {
       await refresh();
+      track("begin_checkout", {
+        currency: "INR",
+        value: rupees(useCartStore.getState().cart?.total ?? 0),
+      });
       const [addrs, opts] = await Promise.all([
         apiFetch<AddressView[]>("/api/v1/addresses"),
         apiFetch<Options>("/api/v1/checkout/options"),

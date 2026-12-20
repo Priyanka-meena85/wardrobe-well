@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { track } from "@/lib/analytics/analytics";
 import { toast } from "@/stores/toast-store";
 import { loginSchema, registerSchema } from "@/modules/auth/schemas";
 import { safeRedirectPath } from "@/lib/utils";
@@ -47,6 +48,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         toast.error(body?.error?.message ?? "Something went wrong. Please try again.");
         return;
       }
+      if (isRegister) track("sign_up", { method: "email" });
       router.replace(safeRedirectPath(body.data?.redirectTo, "/account"));
       router.refresh();
     } catch {
