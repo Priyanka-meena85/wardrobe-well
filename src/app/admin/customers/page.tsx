@@ -15,11 +15,12 @@ async function List({
   await requireStaff("customers.read", "/admin/customers");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : undefined;
+  const tag = typeof sp.tag === "string" ? sp.tag : undefined;
   const page = Math.max(1, Number(typeof sp.page === "string" ? sp.page : 1) || 1);
-  const { items, total, pageSize } = await listCustomers({ q, page });
+  const { items, total, pageSize } = await listCustomers({ q, page, tag });
   return (
     <div className="space-y-6">
-      <form role="search" className="flex gap-3">
+      <form role="search" className="flex flex-wrap gap-3">
         <input
           name="q"
           defaultValue={q}
@@ -31,6 +32,14 @@ async function List({
           Search
         </button>
         <span className="text-ink-muted self-center text-sm">{total} customer(s)</span>
+        {tag ? (
+          <Link
+            href={`/admin/customers${q ? `?q=${encodeURIComponent(q)}` : ""}`}
+            className="border-wine text-wine self-center rounded-full border px-3 py-1 text-xs"
+          >
+            Tag: {tag} ×
+          </Link>
+        ) : null}
       </form>
       <ul className="divide-line border-line bg-surface divide-y rounded-lg border">
         {items.map((c) => (
@@ -44,6 +53,18 @@ async function List({
                 <p className="text-ink-muted text-sm">
                   {c.email} · joined {fmtDate(c.createdAt)}
                 </p>
+                {c.tags.length > 0 ? (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {c.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="border-line text-ink-muted rounded-full border px-2 py-0.5 text-[11px]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
               {c.status !== "ACTIVE" ? (
                 <Badge tone="danger">{c.status.toLowerCase()}</Badge>
@@ -58,7 +79,7 @@ async function List({
       {total > page * pageSize ? (
         <Link
           className="text-wine underline"
-          href={`/admin/customers?${new URLSearchParams({ ...(q ? { q } : {}), page: String(page + 1) })}`}
+          href={`/admin/customers?${new URLSearchParams({ ...(q ? { q } : {}), ...(tag ? { tag } : {}), page: String(page + 1) })}`}
         >
           Next page
         </Link>

@@ -1,8 +1,9 @@
 import "server-only";
 import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
-import { OrderModel, PaymentModel, ShipmentModel } from "@/models";
+import { OrderModel, PaymentModel, ShipmentModel, UserModel } from "@/models";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
+import { pointsForOrderTotal } from "@/modules/loyalty/loyalty";
 import { notifyOrder } from "@/modules/notifications/events";
 import type { ShipmentStatus } from "./constants";
 
@@ -105,6 +106,15 @@ export async function addTrackingEvent(
       { returnDocument: "after" },
     ).lean();
     if (order) void notifyOrder(String(order._id), "DELIVERED");
+    if (order) {
+      const points = pointsForOrderTotal(order.pricing?.total ?? 0);
+      if (points > 0) {
+        await UserModel.updateOne(
+          { _id: order.userId },
+          { $inc: { loyaltyPoints: points } },
+        );
+      }
+    }
     if (order?.paymentMethod === "COD") {
       await OrderModel.updateOne(
         { _id: order._id },

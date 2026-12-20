@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BlockCustomer } from "@/components/admin/block-customer";
+import { CustomerCrmPanel } from "@/components/admin/customer-crm-panel";
 import { OrderStatusBadge, fmtDate } from "@/components/orders/status";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -50,6 +51,20 @@ async function Detail({ params }: Pick<PageProps<"/admin/customers/[id]">, "para
           reason={c.blockedReason ?? undefined}
         />
       ) : null}
+      {canWrite ? (
+        <CustomerCrmPanel id={c.id} tags={c.tags} loyaltyPoints={c.loyaltyPoints} />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="border-line bg-surface rounded-lg border p-5">
+            <p className="text-ink-muted text-sm">Segment tags</p>
+            <p className="mt-1 text-sm">{c.tags.join(", ") || "None"}</p>
+          </div>
+          <div className="border-line bg-surface rounded-lg border p-5">
+            <p className="text-ink-muted text-sm">Reward points</p>
+            <p className="font-display text-wine text-3xl">{c.loyaltyPoints}</p>
+          </div>
+        </div>
+      )}
       <section>
         <h2 className="font-heading mb-3 text-xl">Recent orders</h2>
         <ul className="divide-line border-line bg-surface divide-y rounded-lg border">

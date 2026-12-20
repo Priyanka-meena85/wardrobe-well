@@ -61,6 +61,11 @@ const userSchema = new Schema(
       note: { type: String, trim: true, maxlength: 300 },
     },
     deletionRequestedAt: { type: Date },
+
+    /** Reward points balance. Earned on delivered orders, 1 point per ₹100 spent. */
+    loyaltyPoints: { type: Number, default: 0, min: 0 },
+    /** Admin-assigned segment labels (e.g. "VIP", "Wholesale"), for admin filtering only. */
+    tags: { type: [String], default: undefined },
   },
   { timestamps: true, collection: "users" },
 );
@@ -71,6 +76,7 @@ userSchema.index(
   { unique: true, partialFilterExpression: { phone: { $type: "string" } } },
 );
 userSchema.index({ accountType: 1, status: 1, createdAt: -1 });
+userSchema.index({ tags: 1 });
 
 export type User = InferSchemaType<typeof userSchema> & { _id: Types.ObjectId };
 export const UserModel = defineModel<User>("User", userSchema);

@@ -18,6 +18,7 @@ async function Profile() {
     phone: 1,
     measurements: 1,
     deletionRequestedAt: 1,
+    loyaltyPoints: 1,
   }).lean();
 
   return (
@@ -27,6 +28,18 @@ async function Profile() {
         <h1 className="font-display text-wine mt-1 text-4xl">Welcome, {user.name}</h1>
         <p className="text-ink-muted mt-2">{user.email}</p>
         <SignOutButton className="mt-6" />
+      </div>
+
+      <div className="border-line bg-wine-50/40 flex items-center justify-between rounded-lg border p-6">
+        <div>
+          <p className="eyebrow">Reward points</p>
+          <p className="font-display text-wine mt-1 text-4xl">
+            {doc?.loyaltyPoints ?? 0}
+          </p>
+        </div>
+        <p className="text-ink-muted max-w-xs text-right text-sm">
+          Earn 1 point for every ₹100 spent, credited once an order is delivered.
+        </p>
       </div>
 
       <ProfileForm

@@ -268,11 +268,12 @@ export async function resetStaffPassword(actor: Actor, id: string, password: str
 }
 
 /* ---------- customers ---------- */
-export async function listCustomers(q: { q?: string; page?: number }) {
+export async function listCustomers(q: { q?: string; page?: number; tag?: string }) {
   await connectToDatabase();
   const page = q.page ?? 1;
   const PAGE = 25;
   const filter: Record<string, unknown> = { accountType: "CUSTOMER" };
+  if (q.tag) filter.tags = q.tag;
   if (q.q) {
     const term = q.q
       .trim()
@@ -302,6 +303,7 @@ export async function listCustomers(q: { q?: string; page?: number }) {
       email: u.email,
       status: u.status,
       createdAt: u.createdAt,
+      tags: u.tags ?? [],
     })),
   };
 }
@@ -342,6 +344,8 @@ export async function getCustomer(id: string) {
     lastLoginAt: u.lastLoginAt,
     orderCount: agg[0]?.n ?? 0,
     totalSpent: agg[0]?.spent ?? 0,
+    loyaltyPoints: u.loyaltyPoints ?? 0,
+    tags: u.tags ?? [],
     recentOrders: orders.map((o) => ({
       orderNumber: o.orderNumber,
       status: o.status,
@@ -365,4 +369,29 @@ export async function setCustomerBlocked(id: string, blocked: boolean, reason?: 
       : { $set: { status: "ACTIVE" }, $unset: { blockedAt: 1, blockedReason: 1 } },
   );
   if (blocked) await revokeAllSessionsForUser(u._id);
+}
+
+export async function setCustomerTags(id: string, tags: string[]) {
+  await connectToDatabase();
+  const u = await UserModel.findOne({
+    _id: toObjectId(id),
+    accountType: "CUSTOMER",
+  }).lean();
+  if (!u) throw new AppError("NOT_FOUND", "Customer not found");
+  await UserModel.updateOne({ _id: u._id }, { $set: { tags } });
+}
+
+export async function adjustCustomerPoints(id: string, delta: number) {
+  await connectToDatabase();
+  const filter: Record<string, unknown> = { _id: toObjectId(id), accountType: "CUSTOMER" };
+  if (delta < 0) filter.loyaltyPoints = { $gte: -delta };
+  const u = await UserModel.findOneAndUpdate(
+    filter,
+    { $inc: { loyaltyPoints: delta } },
+    { returnDocument: "after" },
+  ).lean();
+  if (u) return u.loyaltyPoints;
+  const exists = await UserModel.exists({ _id: toObjectId(id), accountType: "CUSTOMER" });
+  if (!exists) throw new AppError("NOT_FOUND", "Customer not found");
+  throw new AppError("VALIDATION_ERROR", "Points balance cannot go below zero");
 }
