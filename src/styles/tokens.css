@@ -5,15 +5,15 @@
  */
 :root {
   /* Brand palette */
-  --ww-wine: #315b82; /* primary: Steel Blue #659CC8 deepened so white text on it passes contrast */
-  --ww-wine-deep: #193a56; /* secondary */
+  --ww-wine: #063f54; /* primary: deep teal, exact ink colour of the brand mark */
+  --ww-wine-deep: #031921; /* secondary: darker, for surfaces where ivory text sits on it */
   --ww-ivory: #faf8f4; /* background */
   --ww-gold: #c5a46d; /* accent: Steel Blue */
 
-  /* Derived tints, kept within the Steel Blue family */
-  --ww-wine-50: #eef4f9;
-  --ww-wine-100: #dceaf5;
-  --ww-wine-700: #264a6c;
+  /* Derived tints, kept within the deep teal family */
+  --ww-wine-50: #d3e7ee;
+  --ww-wine-100: #9ccfe2;
+  --ww-wine-700: #032b3a;
   --ww-ivory-dark: #f0ece4;
   --ww-gold-light: #dcc9a3;
   --ww-gold-dark: #8c6f3c;

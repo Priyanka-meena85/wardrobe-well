@@ -59,7 +59,7 @@ export async function openRazorpay(
       name: "HOUSE OF D'SEEHRA",
       description: "Your order",
       prefill,
-      theme: { color: "#315B82" },
+      theme: { color: "#031921" },
       handler: (r: RazorpayResult) => resolve(r),
       modal: { ondismiss: () => resolve(null) },
     });
