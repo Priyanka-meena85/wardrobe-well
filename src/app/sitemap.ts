@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { ProductModel } from "@/models";
-import { categories, collections, infoPages, journalPosts } from "@/modules/cms/content";
+import { categories, collections } from "@/modules/cms/content";
+import { listInfoPages, listJournalPosts } from "@/modules/cms/pages.service";
 
 const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
+  const [infoPages, journalPosts] = await Promise.all([listInfoPages(), listJournalPosts()]);
   const paths = [
     "/",
     "/shop",

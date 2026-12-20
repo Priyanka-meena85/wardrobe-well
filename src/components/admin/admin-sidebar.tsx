@@ -2,10 +2,13 @@
 
 import {
   BarChart3,
+  BookOpen,
   Boxes,
   ClipboardList,
   Factory,
+  FileText,
   FolderTree,
+  Images,
   LayoutDashboard,
   Mail,
   Megaphone,
@@ -44,6 +47,9 @@ const items = [
   { label: "Team", href: "/admin/staff", icon: UserCog },
   { label: "Roles", href: "/admin/roles", icon: ShieldCheck },
   { label: "Campaigns", href: "/admin/campaigns", icon: Megaphone },
+  { label: "Hero banners", href: "/admin/content/hero-slides", icon: Images },
+  { label: "Pages", href: "/admin/content/pages", icon: FileText },
+  { label: "Journal", href: "/admin/content/journal", icon: BookOpen },
   { label: "Messages", href: "/admin/notifications", icon: Mail },
   { label: "Audit log", href: "/admin/audit", icon: ScrollText },
   { label: "Settings", href: "/admin/settings", icon: Settings },

@@ -5,6 +5,8 @@ import { getServerEnv } from "@/config/env";
 
 /** Everything product-related lives under this folder; admin uploads are signed into it. */
 export const PRODUCT_MEDIA_FOLDER = "wardrobewell/products";
+/** Hero banners, page imagery and other CMS uploads live here. */
+export const CONTENT_MEDIA_FOLDER = "wardrobewell/content";
 export const ALLOWED_FORMATS = ["jpg", "jpeg", "png", "webp", "avif"];
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
@@ -43,6 +45,26 @@ export function signProductUpload() {
 /** A public ID is only accepted for a product if it sits in the product folder. */
 export function isProductMediaId(publicId: string) {
   return publicId.startsWith(`${PRODUCT_MEDIA_FOLDER}/`);
+}
+
+/** Signed upload for CMS imagery (hero banners, page media), pinned to its own folder. */
+export function signContentUpload() {
+  const { apiKey, apiSecret, cloudName } = parse();
+  const timestamp = Math.round(Date.now() / 1000);
+  const params = {
+    timestamp,
+    folder: CONTENT_MEDIA_FOLDER,
+    allowed_formats: ALLOWED_FORMATS.join(","),
+  };
+  const signature = cloudinary.utils.api_sign_request(params, apiSecret);
+  return {
+    cloudName,
+    apiKey,
+    timestamp,
+    folder: CONTENT_MEDIA_FOLDER,
+    allowedFormats: params.allowed_formats,
+    signature,
+  };
 }
 
 export async function deleteMedia(publicId: string) {

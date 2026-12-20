@@ -13,6 +13,18 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
   );
 }
 
+export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
+  return (
+    <textarea
+      className={cn(
+        "border-line bg-surface text-ink placeholder:text-ink-muted/70 focus-visible:border-wine aria-[invalid=true]:border-danger w-full rounded-md border px-3 py-2 text-sm disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 export function Label({ className, ...props }: ComponentProps<"label">) {
   return (
     <label

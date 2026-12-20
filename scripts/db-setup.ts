@@ -42,6 +42,9 @@ import {
   SessionModel,
   SupportTicketModel,
   UserModel,
+  InfoPageModel,
+  JournalPostModel,
+  HeroSlideModel,
 } from "../src/models";
 
 async function main() {
@@ -85,6 +88,9 @@ async function main() {
     WishlistModel,
     CouponModel,
     CouponRedemptionModel,
+    InfoPageModel,
+    JournalPostModel,
+    HeroSlideModel,
   ];
   for (const model of models) {
     await model.createCollection().catch((e: { codeName?: string }) => {

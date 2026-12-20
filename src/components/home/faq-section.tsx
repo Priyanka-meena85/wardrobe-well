@@ -4,8 +4,8 @@ import { Accordion, type AccordionItem } from "@/components/shop/accordion";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { getFaqQaItems } from "@/modules/cms/faq";
 
-export function FaqSection() {
-  const qa = getFaqQaItems();
+export async function FaqSection() {
+  const qa = await getFaqQaItems();
   if (qa.length === 0) return null;
 
   const items: AccordionItem[] = qa.map((q) => ({ title: q.question, content: q.answer }));

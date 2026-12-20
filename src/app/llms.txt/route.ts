@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
-import { categories, collections, infoPages } from "@/modules/cms/content";
+import { categories, collections } from "@/modules/cms/content";
+import { listInfoPages } from "@/modules/cms/pages.service";
 
 const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -7,7 +8,8 @@ const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
  * /llms.txt: a proposed, unofficial plain-text guide for AI tools (llmstxt.org). It is a courtesy
  * map of the site, not a ranking signal, and no search engine promises to read it.
  */
-export function GET() {
+export async function GET() {
+  const infoPages = await listInfoPages();
   const lines = [
     `# ${siteConfig.name}`,
     "",

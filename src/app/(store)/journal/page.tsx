@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Stagger, StaggerItem } from "@/components/animations/reveal";
 import { PageHero } from "@/components/storefront/page-hero";
-import { journalPosts } from "@/modules/cms/content";
+import { listJournalPosts } from "@/modules/cms/pages.service";
 
 export const metadata: Metadata = {
   title: "Journal",
   description: "Style guides and stories from HOUSE OF D'SEEHRA.",
 };
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const journalPosts = await listJournalPosts();
   return (
     <>
       <PageHero

@@ -46,3 +46,6 @@ export { CampaignModel, type Campaign } from "./campaign.model";
 export { BackInStockModel, type BackInStockRequest } from "./back-in-stock.model";
 export { RateLimitModel } from "./rate-limit.model";
 export { SupportTicketModel, type SupportTicket } from "./support-ticket.model";
+export { InfoPageModel, type InfoPageDoc } from "./info-page.model";
+export { JournalPostModel, type JournalPostDoc } from "./journal-post.model";
+export { HeroSlideModel, type HeroSlideDoc } from "./hero-slide.model";

@@ -1,4 +1,4 @@
-import { getInfoPage } from "./content";
+import { getInfoPage } from "./pages.service";
 
 /** Rephrases the FAQ page's section headings as questions; answers stay verbatim. */
 const QUESTIONS: Record<string, string> = {
@@ -11,8 +11,8 @@ const QUESTIONS: Record<string, string> = {
 export type FaqQaItem = { question: string; answer: string };
 
 /** Q&A pairs for the FAQ page's content, shared by its on-page accordion and its structured data. */
-export function getFaqQaItems(): FaqQaItem[] {
-  const faq = getInfoPage("faq");
+export async function getFaqQaItems(): Promise<FaqQaItem[]> {
+  const faq = await getInfoPage("faq");
   if (!faq) return [];
   return faq.sections.map((s) => ({
     question: s.heading ? (QUESTIONS[s.heading] ?? `${s.heading}?`) : faq.title,

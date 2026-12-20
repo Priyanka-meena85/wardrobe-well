@@ -6,27 +6,28 @@ import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { PageHero } from "@/components/storefront/page-hero";
 import { Skeleton } from "@/components/ui/skeleton";
 import { siteConfig } from "@/config/site";
-import { getInfoPage, infoPages } from "@/modules/cms/content";
+import { getInfoPage, listInfoPages } from "@/modules/cms/pages.service";
 import { getFaqQaItems } from "@/modules/cms/faq";
 
-export function generateStaticParams() {
-  return infoPages.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const pages = await listInfoPages();
+  return pages.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/pages/[slug]">): Promise<Metadata> {
-  const page = getInfoPage((await params).slug);
+  const page = await getInfoPage((await params).slug);
   return page ? { title: page.seo.title, description: page.seo.description } : {};
 }
 
 async function InfoContent({ params }: { params: PageProps<"/pages/[slug]">["params"] }) {
-  const page = getInfoPage((await params).slug);
+  const page = await getInfoPage((await params).slug);
   if (!page) notFound();
 
   return (
     <>
-      {page.slug === "faq" ? <FaqJsonLd items={getFaqQaItems()} /> : null}
+      {page.slug === "faq" ? <FaqJsonLd items={await getFaqQaItems()} /> : null}
       <PageHero
         eyebrow={page.eyebrow}
         title={page.title}

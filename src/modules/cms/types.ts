@@ -41,3 +41,16 @@ export type JournalPost = {
   paragraphs: string[];
   seo: Seo;
 };
+
+export type HeroCta = { label: string; href: string };
+
+export type HeroSlide = {
+  id: string;
+  imagePublicId: string;
+  alt: string;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  primaryCta?: HeroCta;
+  secondaryCta?: HeroCta;
+};
