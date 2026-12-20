@@ -35,6 +35,12 @@ const SIZES = {
 } as const;
 const COLLECTIONS: Record<string, (p: CatalogProduct) => boolean> = {
   festive: (p) => p.occasion.includes("festive") || p.category === "festive-occasion-wear",
+  summer: (p) => /cotton|mulmul|muslin|linen/i.test(p.fabric) || p.tags.includes("summer"),
+  "office-wear": (p) =>
+    p.occasion.includes("everyday") &&
+    ["kurtis-tunics", "2-piece-suit-sets", "ethnic-coord-sets"].includes(p.category),
+  premium: (p) =>
+    p.price >= 5000 || /muslin|chanderi|silk|organza|velvet|brocade/i.test(p.fabric),
 };
 
 const hash = (s: string) => {

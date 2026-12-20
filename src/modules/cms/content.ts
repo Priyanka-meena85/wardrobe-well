@@ -12,7 +12,13 @@ export const categories: CategoryContent[] = [
     tagline: "Kurta, pant and dupatta",
     intro:
       "Straight, Anarkali and A-line suit sets in prints and embroidery, complete with a matching dupatta.",
-    subcategories: ["Straight suits", "Anarkali suits", "A-line suits", "Printed & embroidered"],
+    subcategories: [
+      "Kurta + Pant + Dupatta",
+      "Straight suit sets",
+      "Anarkali suit sets",
+      "A-line suit sets",
+      "Printed and embroidered suits",
+    ],
     seo: {
       title: "3-Piece Suit Sets",
       description:
@@ -25,7 +31,7 @@ export const categories: CategoryContent[] = [
     tagline: "Everyday, elevated",
     intro:
       "Kurta-and-pant, kurta-and-palazzo and kurta-and-skirt sets built for daily wear without the extra layer.",
-    subcategories: ["Kurta & Pant", "Kurta & Palazzo", "Kurta & Skirt", "Daily wear"],
+    subcategories: ["Kurta + Pant", "Kurta + Palazzo", "Kurta + Skirt", "Daily wear sets"],
     seo: {
       title: "2-Piece Suit Sets",
       description:
@@ -38,7 +44,13 @@ export const categories: CategoryContent[] = [
     tagline: "Matched, modern, effortless",
     intro:
       "Tailored top-and-trouser sets in breathable weaves, made to be worn together or mixed apart.",
-    subcategories: ["Printed", "Cotton", "Office wear", "Festive", "Embroidered"],
+    subcategories: [
+      "Printed co-ord sets",
+      "Cotton co-ord sets",
+      "Office wear co-ords",
+      "Festive co-ord sets",
+      "Embroidered co-ords",
+    ],
     seo: {
       title: "Ethnic Co-ord Sets",
       description:
@@ -89,7 +101,13 @@ export const categories: CategoryContent[] = [
     tagline: "The finishing touch",
     intro:
       "Cotton, chiffon, Chanderi and organza dupattas that lift a plain suit into an occasion outfit.",
-    subcategories: ["Cotton", "Chiffon", "Chanderi", "Organza", "Printed"],
+    subcategories: [
+      "Cotton dupattas",
+      "Chiffon dupattas",
+      "Chanderi dupattas",
+      "Organza dupattas",
+      "Printed dupattas",
+    ],
     seo: {
       title: "Dupattas",
       description:
@@ -102,7 +120,12 @@ export const categories: CategoryContent[] = [
     tagline: "Heritage, cut differently",
     intro:
       "Kurta-with-jacket sets, cape-style outfits and indo-western dresses that carry Indian weaves into contemporary silhouettes.",
-    subcategories: ["Kurta with jacket", "Dhoti pant sets", "Indo-western sets", "Cape-style outfits"],
+    subcategories: [
+      "Kurta with jacket sets",
+      "Dhoti pant sets",
+      "Indo-western sets",
+      "Cape-style outfits",
+    ],
     seo: {
       title: "Fusion Ethnic Wear",
       description:
@@ -124,6 +147,45 @@ export const collections: CollectionContent[] = [
     seo: {
       title: "The Festive Edit",
       description: "Festive suit sets, Anarkalis and sharara sets in rich colour and embroidery.",
+    },
+  },
+  {
+    slug: "summer",
+    name: "Summer Collection",
+    eyebrow: "Collection",
+    intro: "Breathable cotton, mulmul and muslin crafted for warm days.",
+    story: [
+      "Light weaves in cotton, mulmul and muslin, cut for effortless comfort through long summer days.",
+    ],
+    seo: {
+      title: "Summer Collection",
+      description: "Lightweight cotton, mulmul and muslin ethnic wear for summer.",
+    },
+  },
+  {
+    slug: "office-wear",
+    name: "Office Wear Collection",
+    eyebrow: "Collection",
+    intro: "Tailored kurtis, co-ord sets and 2-piece suits made for workdays.",
+    story: [
+      "Clean silhouettes in breathable cotton, rayon and Chanderi, built to carry you comfortably from morning meetings to evening plans.",
+    ],
+    seo: {
+      title: "Office Wear Collection",
+      description: "Tailored ethnic kurtis, co-ord sets and 2-piece suits for workwear.",
+    },
+  },
+  {
+    slug: "premium",
+    name: "Premium Collection",
+    eyebrow: "Collection",
+    intro: "Heirloom weaves, Chanderi silk, muslin and fine hand embroidery.",
+    story: [
+      "Signature silhouettes in Chanderi, muslin, silk organza and artisanal embroidery, finished by hand in small batches.",
+    ],
+    seo: {
+      title: "Premium Collection",
+      description: "Heirloom weaves, Chanderi, muslin and handcrafted ethnicwear.",
     },
   },
 ];

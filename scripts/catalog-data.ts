@@ -67,7 +67,7 @@ export const CATALOG: CatalogProduct[] = [
       ["Powder blue", "#B5CFE4"],
       ["Blush", "#EBC6C6"],
     ],
-    fabric: "Cotton mulmul",
+    fabric: "Mulmul",
     motif: "floral",
     pattern: "Floral print",
     workType: "Hand block print",
@@ -270,7 +270,7 @@ export const CATALOG: CatalogProduct[] = [
       ["Peach", "#F0B99A"],
       ["Lilac", "#C6B4D8"],
     ],
-    fabric: "Mulmul cotton",
+    fabric: "Mulmul",
     motif: "sequin",
     pattern: "Gota patti",
     workType: "Gota patti",
@@ -313,16 +313,16 @@ export const CATALOG: CatalogProduct[] = [
     tags: ["co-ord", "chanderi", "work wear"],
   },
   {
-    slug: "tara-linen-blend-co-ord",
-    name: "Tara Linen Blend Co-ord",
+    slug: "tara-muslin-co-ord",
+    name: "Tara Muslin Summer Co-ord",
     category: "ethnic-coord-sets",
-    sub: "Linen blend",
+    sub: "Cotton co-ord sets",
     silhouette: "coord",
     colors: [
       ["Sand", "#D8C7A8"],
       ["Sky", "#A7C7DE"],
     ],
-    fabric: "Linen blend",
+    fabric: "Muslin",
     motif: "plain",
     pattern: "Solid",
     workType: "Plain weave",
@@ -333,8 +333,8 @@ export const CATALOG: CatalogProduct[] = [
     mrp: 5290,
     rating: 4.4,
     reviews: 76,
-    story: "Easy, breathable linen blend: a matched set that needs nothing added.",
-    tags: ["linen", "summer", "co-ord"],
+    story: "Lightweight, breathable muslin: a matched set that needs nothing added.",
+    tags: ["muslin", "summer", "co-ord"],
   },
   {
     slug: "navya-printed-kurta-palazzo-co-ord",
@@ -953,7 +953,7 @@ export const CATALOG: CatalogProduct[] = [
       ["Powder blue", "#B5CFE4"],
       ["Blush", "#EBC6C6"],
     ],
-    fabric: "Silk organza",
+    fabric: "Organza",
     motif: "border",
     pattern: "Scalloped border",
     workType: "Cutwork border",
@@ -1004,6 +1004,6 @@ export const careFor = (fabric: string) => {
   const f = fabric.toLowerCase();
   if (/silk|velvet|net|organza|georgette|crepe|brocade|satin|chiffon/.test(f))
     return CARE.silk;
-  if (/cotton|linen|mulmul|rayon/.test(f)) return CARE.cotton;
+  if (/cotton|linen|mulmul|muslin|rayon/.test(f)) return CARE.cotton;
   return CARE.default;
 };

@@ -93,13 +93,16 @@ export const megaMenu: { title: string; items: NavItem[] }[] = [
       { label: "Festive Celebrations", href: "/shop?occasion=festive" },
       { label: "Everyday Elegance", href: "/shop?occasion=everyday" },
       { label: "Party Wear", href: "/shop?occasion=party" },
-      { label: "Wedding Guest", href: "/shop?occasion=wedding" },
+      { label: "Wedding Collection", href: "/shop?occasion=wedding" },
     ],
   },
   {
     title: "Collections",
     items: [
       { label: "The Festive Edit", href: "/collections/festive" },
+      { label: "Summer Collection", href: "/collections/summer" },
+      { label: "Office Wear Collection", href: "/collections/office-wear" },
+      { label: "Premium Collection", href: "/collections/premium" },
       { label: "Best Sellers", href: "/shop?flag=bestseller" },
       { label: "Under ₹999", href: "/shop?maxPrice=999" },
     ],
