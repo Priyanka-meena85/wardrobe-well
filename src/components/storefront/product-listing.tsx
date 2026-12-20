@@ -21,7 +21,7 @@ export async function ProductListing({
   emptyLabel,
 }: {
   searchParams: Promise<SP>;
-  /** Scope that the URL cannot change, e.g. { category: "sarees" }. */
+  /** Scope that the URL cannot change, e.g. { category: "kurtis-tunics" }. */
   fixed?: { category?: string; collection?: string };
   basePath: string;
   emptyLabel?: string;

@@ -10,7 +10,7 @@ describe("cms content", () => {
     }
   });
   it("looks content up by slug and returns undefined for unknown slugs", () => {
-    expect(getCategory("sarees")?.name).toBe("Sarees");
+    expect(getCategory("3-piece-suit-sets")?.name).toBe("3-Piece Suit Sets");
     expect(getCollection("festive")).toBeDefined();
     expect(getCategory("../etc/passwd")).toBeUndefined();
   });

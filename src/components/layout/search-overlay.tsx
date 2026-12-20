@@ -171,7 +171,7 @@ export function SearchOverlay({ className }: { className?: string }) {
                   }}
                   maxLength={100}
                   autoComplete="off"
-                  placeholder="Sarees, lehengas, Chanderi, or ask a style question…"
+                  placeholder="Kurtis, co-ord sets, sharara, or ask a style question…"
                   className="font-display border-line text-ink placeholder:text-ink-muted/50 focus:border-wine mt-3 w-full border-b-2 bg-transparent py-3 text-2xl outline-none sm:text-4xl"
                 />
               </form>

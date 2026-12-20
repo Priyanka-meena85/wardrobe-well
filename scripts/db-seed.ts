@@ -34,19 +34,7 @@ const SIZES = {
   lehenga: ["XS", "S", "M", "L", "XL"],
 } as const;
 const COLLECTIONS: Record<string, (p: CatalogProduct) => boolean> = {
-  festive: (p) => p.occasion.includes("festive") || p.category === "festive-wear",
-  "heritage-weaves": (p) =>
-    /banarasi|kanjivaram|chanderi|handloom|phulkari|bandhani|brocade/i.test(
-      `${p.fabric} ${p.tags.join(" ")}`,
-    ),
-  "made-to-measure": (p) => !!p.mto || p.category === "wedding-collection",
-  wedding: (p) =>
-    p.occasion.includes("wedding") ||
-    p.category === "wedding-collection" ||
-    p.category === "lehengas",
-  "limited-edition": (p) =>
-    !!p.flags?.includes("featured") ||
-    /handloom|zardozi|kanjivaram|banarasi/i.test(`${p.fabric} ${p.workType}`),
+  festive: (p) => p.occasion.includes("festive") || p.category === "festive-occasion-wear",
 };
 
 const hash = (s: string) => {
@@ -90,46 +78,41 @@ async function upload(publicId: string, buf: Buffer) {
 }
 
 const CATEGORY_PHOTOS: Record<string, string[]> = {
-  sarees: ["cat-sarees.jpg", "saree-2.jpg", "saree-3.jpg", "saree-4.jpg", "saree-5.jpg"],
-  "kurta-sets": [
-    "cat-kurta-sets.jpg",
+  "3-piece-suit-sets": [
+    "cat-3-piece-suit-sets.jpg",
     "kurta-2.jpg",
+    "occasion-wedding-guest.jpg",
+    "social-d.jpg",
+  ],
+  "2-piece-suit-sets": [
+    "cat-2-piece-suit-sets.jpg",
     "occasion-everyday.jpg",
     "social-d.jpg",
   ],
-  anarkalis: [
-    "cat-anarkalis.jpg",
+  "ethnic-coord-sets": [
+    "cat-ethnic-coord-sets.jpg",
+    "social-b.jpg",
+    "occasion-everyday.jpg",
+  ],
+  "kurtis-tunics": [
+    "cat-kurtis-tunics.jpg",
+    "kurta-2.jpg",
+    "occasion-everyday.jpg",
+  ],
+  "bottom-wear": ["cat-bottom-wear.jpg", "social-a.jpg", "occasion-everyday.jpg"],
+  "festive-occasion-wear": [
+    "cat-festive-occasion-wear.jpg",
     "occasion-wedding-guest.jpg",
     "occasion-party.jpg",
-    "social-f.jpg",
-  ],
-  lehengas: ["cat-lehengas.jpg", "lehenga-2.jpg", "lehenga-3.jpg", "social-c.jpg"],
-  "co-ord-sets": ["cat-co-ord-sets.jpg", "social-b.jpg", "occasion-everyday.jpg"],
-  "salwar-suits": [
-    "cat-festive-wear.jpg",
-    "kurta-2.jpg",
-    "cat-kurta-sets.jpg",
-    "social-d.jpg",
-  ],
-  "indo-western": [
-    "occasion-party.jpg",
-    "cat-anarkalis.jpg",
-    "social-e.jpg",
-    "cat-co-ord-sets.jpg",
-  ],
-  "festive-wear": [
-    "cat-festive-wear.jpg",
     "occasion-festive.jpg",
-    "saree-4.jpg",
     "social-f.jpg",
   ],
-  "wedding-collection": [
-    "lehenga-3.jpg",
-    "occasion-wedding.jpg",
-    "saree-2.jpg",
-    "lehenga-2.jpg",
+  "fusion-ethnic-wear": [
+    "cat-fusion-ethnic-wear.jpg",
+    "occasion-party.jpg",
+    "social-e.jpg",
   ],
-  dupattas: ["social-e.jpg", "saree-3.jpg", "occasion-festive.jpg", "cat-sarees.jpg"],
+  dupattas: ["cat-dupattas.jpg", "social-e.jpg", "occasion-festive.jpg"],
 };
 
 const photoBufCache = new Map<string, Buffer>();
@@ -146,9 +129,9 @@ function loadRealPhoto(file: string): Buffer {
 /** Attaches three real photography views per product, uploading real photos to Cloudinary when configured. */
 async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
   const pool = CATEGORY_PHOTOS[p.category] ?? [
-    "cat-sarees.jpg",
-    "saree-2.jpg",
-    "saree-3.jpg",
+    "cat-ethnic-coord-sets.jpg",
+    "social-a.jpg",
+    "social-b.jpg",
   ];
   const offset = hash(p.slug) % pool.length;
   const files = [

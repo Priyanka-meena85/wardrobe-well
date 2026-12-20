@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { siteConfig } from "@/config/site";
 import { categories, collections } from "@/modules/cms/content";
 import { listInfoPages } from "@/modules/cms/pages.service";
@@ -9,7 +10,13 @@ const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3470";
  * map of the site, not a ranking signal, and no search engine promises to read it.
  */
 export async function GET() {
-  const infoPages = await listInfoPages();
+  await connection();
+  let infoPages: Awaited<ReturnType<typeof listInfoPages>> = [];
+  try {
+    infoPages = await listInfoPages();
+  } catch (e) {
+    console.error("[llms.txt] info pages unavailable", e instanceof Error ? e.message : e);
+  }
   const lines = [
     `# ${siteConfig.name}`,
     "",

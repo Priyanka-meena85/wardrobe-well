@@ -9,12 +9,14 @@ const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 export const PUBLIC_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_\-/]{0,200}$/;
 
 const LOCAL_FALLBACKS = [
-  "/images/products/cat-sarees.jpg",
-  "/images/products/cat-lehengas.jpg",
-  "/images/products/cat-anarkalis.jpg",
-  "/images/products/cat-kurta-sets.jpg",
-  "/images/products/cat-co-ord-sets.jpg",
-  "/images/products/cat-festive-wear.jpg",
+  "/images/products/cat-3-piece-suit-sets.jpg",
+  "/images/products/cat-2-piece-suit-sets.jpg",
+  "/images/products/cat-ethnic-coord-sets.jpg",
+  "/images/products/cat-kurtis-tunics.jpg",
+  "/images/products/cat-bottom-wear.jpg",
+  "/images/products/cat-festive-occasion-wear.jpg",
+  "/images/products/cat-fusion-ethnic-wear.jpg",
+  "/images/products/cat-dupattas.jpg",
   "/images/products/occasion-wedding-guest.jpg",
   "/images/products/occasion-festive.jpg",
   "/images/products/occasion-everyday.jpg",
@@ -30,22 +32,22 @@ const LOCAL_FALLBACKS = [
 
 export function localProductFallback(key: string): string {
   const lower = key.toLowerCase();
-  if (
-    lower.includes("saree") ||
-    lower.includes("banarasi") ||
-    lower.includes("kanjivaram")
-  )
-    return "/images/products/cat-sarees.jpg";
-  if (lower.includes("lehenga") || lower.includes("bridal"))
-    return "/images/products/cat-lehengas.jpg";
-  if (lower.includes("anarkali") || lower.includes("gown"))
-    return "/images/products/cat-anarkalis.jpg";
-  if (lower.includes("kurta") || lower.includes("kurti") || lower.includes("chikankari"))
-    return "/images/products/cat-kurta-sets.jpg";
+  if (lower.includes("dupatta"))
+    return "/images/products/cat-dupattas.jpg";
+  if (lower.includes("bottom") || lower.includes("palazzo") || lower.includes("pant"))
+    return "/images/products/cat-bottom-wear.jpg";
+  if (lower.includes("kurti") || lower.includes("tunic"))
+    return "/images/products/cat-kurtis-tunics.jpg";
   if (lower.includes("coord") || lower.includes("co-ord"))
-    return "/images/products/cat-co-ord-sets.jpg";
-  if (lower.includes("festive") || lower.includes("sharara") || lower.includes("salwar"))
-    return "/images/products/cat-festive-wear.jpg";
+    return "/images/products/cat-ethnic-coord-sets.jpg";
+  if (lower.includes("fusion") || lower.includes("indo-western") || lower.includes("jacket"))
+    return "/images/products/cat-fusion-ethnic-wear.jpg";
+  if (lower.includes("anarkali") || lower.includes("festive") || lower.includes("sharara"))
+    return "/images/products/cat-festive-occasion-wear.jpg";
+  if (lower.includes("3-piece") || lower.includes("salwar"))
+    return "/images/products/cat-3-piece-suit-sets.jpg";
+  if (lower.includes("kurta"))
+    return "/images/products/cat-2-piece-suit-sets.jpg";
 
   let hash = 0;
   for (let i = 0; i < key.length; i++) {

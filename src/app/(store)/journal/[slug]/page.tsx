@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageHero } from "@/components/storefront/page-hero";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getJournalPost, listJournalPosts } from "@/modules/cms/pages.service";
-
-export async function generateStaticParams() {
-  const posts = await listJournalPosts();
-  return posts.map((p) => ({ slug: p.slug }));
-}
+import { getJournalPost } from "@/modules/cms/pages.service";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/journal/[slug]">): Promise<Metadata> {
+  await connection();
   const post = await getJournalPost((await params).slug);
   return post ? { title: post.seo.title, description: post.seo.description } : {};
 }
@@ -22,6 +19,7 @@ async function PostContent({
 }: {
   params: PageProps<"/journal/[slug]">["params"];
 }) {
+  await connection();
   const post = await getJournalPost((await params).slug);
   if (!post) notFound();
 

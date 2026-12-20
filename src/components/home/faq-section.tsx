@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Reveal } from "@/components/animations/reveal";
 import { Accordion, type AccordionItem } from "@/components/shop/accordion";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { getFaqQaItems } from "@/modules/cms/faq";
 
 export async function FaqSection() {
-  const qa = await getFaqQaItems();
+  await connection();
+  let qa;
+  try {
+    qa = await getFaqQaItems();
+  } catch (e) {
+    console.error("[home] faq failed", e instanceof Error ? e.message : e);
+    return null;
+  }
   if (qa.length === 0) return null;
 
   const items: AccordionItem[] = qa.map((q) => ({ title: q.question, content: q.answer }));

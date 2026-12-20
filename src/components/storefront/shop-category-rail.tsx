@@ -3,12 +3,14 @@ import { Stagger, StaggerItem } from "@/components/animations/reveal";
 import { CloudImage } from "@/components/ui/cloud-image";
 
 const CATEGORIES = [
-  { label: "Sarees", slug: "sarees", image: "/images/site/cat-sarees.jpg" },
-  { label: "Lehengas", slug: "lehengas", image: "/images/site/cat-lehengas.jpg" },
-  { label: "Anarkalis", slug: "anarkalis", image: "/images/site/cat-anarkalis.jpg" },
-  { label: "Kurta Sets", slug: "kurta-sets", image: "/images/site/cat-kurta-sets.jpg" },
-  { label: "Co-ord Sets", slug: "co-ord-sets", image: "/images/site/cat-co-ord-sets.jpg" },
-  { label: "Festive Wear", slug: "festive-wear", image: "/images/site/cat-festive-wear.jpg" },
+  { label: "3-Piece Sets", slug: "3-piece-suit-sets", image: "/images/site/cat-3-piece-suit-sets.jpg" },
+  { label: "2-Piece Sets", slug: "2-piece-suit-sets", image: "/images/site/cat-2-piece-suit-sets.jpg" },
+  { label: "Co-ord Sets", slug: "ethnic-coord-sets", image: "/images/site/cat-ethnic-coord-sets.jpg" },
+  { label: "Kurtis", slug: "kurtis-tunics", image: "/images/site/cat-kurtis-tunics.jpg" },
+  { label: "Bottom Wear", slug: "bottom-wear", image: "/images/site/cat-bottom-wear.jpg" },
+  { label: "Festive Wear", slug: "festive-occasion-wear", image: "/images/site/cat-festive-occasion-wear.jpg" },
+  { label: "Fusion Wear", slug: "fusion-ethnic-wear", image: "/images/site/cat-fusion-ethnic-wear.jpg" },
+  { label: "Dupattas", slug: "dupattas", image: "/images/site/cat-dupattas.jpg" },
 ] as const;
 
 /** Quick visual jump into the catalogue's main categories, shown above the shop toolbar. */

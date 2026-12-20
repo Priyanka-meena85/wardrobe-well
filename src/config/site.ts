@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "HOUSE OF D'SEEHRA",
   tagline: "Tradition, Reimagined.",
   description:
-    "HOUSE OF D'SEEHRA is an Indian women's ethnic fashion house: sarees, lehengas, Anarkalis and made-to-measure occasionwear, crafted with heritage techniques.",
+    "HOUSE OF D'SEEHRA is an Indian women's ethnic wear label: suit sets, co-ord sets, kurtis, festive and fusion wear, crafted with heritage techniques.",
   locale: "en_IN",
   currency: "INR",
   supportEmail: "care@houseofdseehra.in",
@@ -25,11 +25,15 @@ export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "New Arrivals", href: "/shop?flag=new&sort=newest" },
-  { label: "Sarees", href: "/category/sarees" },
-  { label: "Suits & Sets", href: "/category/kurta-sets" },
-  { label: "Lehengas", href: "/category/lehengas" },
-  { label: "Indo-Western", href: "/category/indo-western" },
-  { label: "Festive Collection", href: "/category/festive-wear" },
+  { label: "3-Piece Sets", href: "/category/3-piece-suit-sets" },
+  { label: "Co-ord Sets", href: "/category/ethnic-coord-sets" },
+  { label: "2-Piece Sets", href: "/category/2-piece-suit-sets" },
+  { label: "Kurtis", href: "/category/kurtis-tunics" },
+  { label: "Festive Wear", href: "/category/festive-occasion-wear" },
+  { label: "Fusion Wear", href: "/category/fusion-ethnic-wear" },
+  { label: "Bottom Wear", href: "/category/bottom-wear" },
+  { label: "Dupattas", href: "/category/dupattas" },
+  { label: "Sale", href: "/shop?onSale=1" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -37,13 +41,15 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     title: "Shop",
     items: [
       { label: "New Arrivals", href: "/shop?flag=new&sort=newest" },
-      { label: "Sarees", href: "/category/sarees" },
-      { label: "Kurta Sets", href: "/category/kurta-sets" },
-      { label: "Anarkali Suits", href: "/category/anarkalis" },
-      { label: "Lehengas", href: "/category/lehengas" },
-      { label: "Co-ord Sets", href: "/category/co-ord-sets" },
-      { label: "Salwar Suits", href: "/category/salwar-suits" },
+      { label: "3-Piece Suit Sets", href: "/category/3-piece-suit-sets" },
+      { label: "2-Piece Suit Sets", href: "/category/2-piece-suit-sets" },
+      { label: "Ethnic Co-ord Sets", href: "/category/ethnic-coord-sets" },
+      { label: "Kurtis & Tunics", href: "/category/kurtis-tunics" },
+      { label: "Bottom Wear", href: "/category/bottom-wear" },
+      { label: "Festive & Occasion Wear", href: "/category/festive-occasion-wear" },
+      { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
       { label: "Dupattas", href: "/category/dupattas" },
+      { label: "Sale", href: "/shop?onSale=1" },
     ],
   },
   {
@@ -87,15 +93,15 @@ export const megaMenu: { title: string; items: NavItem[] }[] = [
       { label: "Festive Celebrations", href: "/shop?occasion=festive" },
       { label: "Everyday Elegance", href: "/shop?occasion=everyday" },
       { label: "Party Wear", href: "/shop?occasion=party" },
-      { label: "Wedding Collection", href: "/shop?occasion=wedding" },
+      { label: "Wedding Guest", href: "/shop?occasion=wedding" },
     ],
   },
   {
     title: "Collections",
     items: [
       { label: "The Festive Edit", href: "/collections/festive" },
-      { label: "Heritage Weaves", href: "/collections/heritage-weaves" },
-      { label: "Made to Measure", href: "/collections/made-to-measure" },
+      { label: "Best Sellers", href: "/shop?flag=bestseller" },
+      { label: "Under ₹999", href: "/shop?maxPrice=999" },
     ],
   },
   {

@@ -20,12 +20,12 @@ import { siteConfig } from "@/config/site";
 import { categories, occasions } from "@/modules/cms/content";
 
 const homeCategories = [
-  { slug: "sarees", name: "Sarees", note: "Six yards of heritage" },
-  { slug: "kurta-sets", name: "Kurta Sets", note: "Everyday, elevated" },
-  { slug: "lehengas", name: "Lehengas", note: "For the days that matter" },
-  { slug: "anarkalis", name: "Anarkalis", note: "Flow, in full circle" },
-  { slug: "co-ord-sets", name: "Co-ord Sets", note: "Matched, modern" },
-  { slug: "festive-wear", name: "Festive Wear", note: "Made for celebrations" },
+  { slug: "3-piece-suit-sets", name: "3-Piece Sets", note: "Kurta, pant and dupatta" },
+  { slug: "2-piece-suit-sets", name: "2-Piece Sets", note: "Everyday, elevated" },
+  { slug: "ethnic-coord-sets", name: "Co-ord Sets", note: "Matched, modern" },
+  { slug: "kurtis-tunics", name: "Kurtis", note: "Effortless everyday craft" },
+  { slug: "festive-occasion-wear", name: "Festive Wear", note: "Made for celebrations" },
+  { slug: "fusion-ethnic-wear", name: "Fusion Wear", note: "Heritage, cut differently" },
 ];
 
 const occasionImages: Record<string, { src: string; note: string }> = {
@@ -111,7 +111,11 @@ export default function HomePage() {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <HeroCarousel />
+      <Suspense
+        fallback={<div className="bg-wine-deep h-[34rem] sm:h-[38rem] lg:h-[44rem]" aria-hidden />}
+      >
+        <HeroCarousel />
+      </Suspense>
 
       <section aria-labelledby="shop-by-category" className="container-page mt-20">
         <SectionHead
@@ -390,7 +394,9 @@ export default function HomePage() {
         </Stagger>
       </section>
 
-      <FaqSection />
+      <Suspense fallback={null}>
+        <FaqSection />
+      </Suspense>
 
       <section aria-labelledby="newsletter" className="container-page mt-24">
         <Reveal className="bg-wine-100 rounded-md px-6 py-14 text-center sm:py-20">

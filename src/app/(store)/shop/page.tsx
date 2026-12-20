@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/field";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Shop sarees, lehengas, Anarkalis and kurta sets from HOUSE OF D'SEEHRA.",
+  description:
+    "Shop suit sets, co-ord sets, kurtis, festive and fusion wear from HOUSE OF D'SEEHRA.",
 };
 
 export default function ShopPage(props: PageProps<"/shop">) {
@@ -18,9 +19,9 @@ export default function ShopPage(props: PageProps<"/shop">) {
       <PageHero
         eyebrow="All collections"
         title="Shop"
-        intro="Sarees, lehengas, Anarkalis and kurta sets."
+        intro="Suit sets, co-ord sets, kurtis, festive and fusion wear."
         crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
-        image="/images/site/cat-sarees.jpg"
+        image="/images/site/cat-ethnic-coord-sets.jpg"
       />
       <div className="container-page space-y-10 py-10">
         <ShopCategoryRail />
@@ -37,7 +38,7 @@ export default function ShopPage(props: PageProps<"/shop">) {
             id="shop-q"
             name="q"
             type="search"
-            placeholder="Search silk, anarkali, zari…"
+            placeholder="Search kurti, co-ord, sharara…"
             maxLength={100}
             className="h-9 border-none bg-transparent px-0 shadow-none focus-visible:border-none focus-visible:ring-0"
           />

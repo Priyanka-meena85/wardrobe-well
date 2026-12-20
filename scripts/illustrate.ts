@@ -196,6 +196,19 @@ export function figure(o: FigureOpts, prefix = "a") {
         band(cx - 128, 790, 256, 12) +
         `<path d="M${cx - 150} 452 L${cx - 250} 1120 L${cx - 130} 1180 L${cx - 90} 560Z M${cx + 150} 452 L${cx + 250} 1120 L${cx + 130} 1180 L${cx + 90} 560Z" fill="${dark(c, 0.28)}"/><path d="M${cx - 150} 452 L${cx - 250} 1120 L${cx - 130} 1180 L${cx - 90} 560Z M${cx + 150} 452 L${cx + 250} 1120 L${cx + 130} 1180 L${cx + 90} 560Z" fill="${m}" opacity=".8"/>`;
       break;
+    case "bottom": {
+      const topC = light(skin, 0.55);
+      body =
+        head +
+        arms(470, 260) +
+        `<path d="M${cx - 110} 452 Q${cx} 430 ${cx + 110} 452 L${cx + 100} 700 L${cx - 100} 700Z" fill="${topC}"/>` +
+        neck +
+        wrap(
+          `M${cx - 100} 700 L${cx + 100} 700 L${cx + 310} 1490 Q${cx} 1522 ${cx - 310} 1490Z`,
+        ) +
+        band(cx - 100, 690, 200, 10);
+      break;
+    }
     case "dupatta":
       body =
         `<path d="M${cx - 200} 280 H${cx + 200} L${cx + 230} 1480 H${cx - 230}Z" fill="${f}"/><path d="M${cx - 200} 280 H${cx + 200} L${cx + 230} 1480 H${cx - 230}Z" fill="${m}"/>` +

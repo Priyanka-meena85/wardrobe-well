@@ -9,7 +9,13 @@ const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3470";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const [infoPages, journalPosts] = await Promise.all([listInfoPages(), listJournalPosts()]);
+  let infoPages: Awaited<ReturnType<typeof listInfoPages>> = [];
+  let journalPosts: Awaited<ReturnType<typeof listJournalPosts>> = [];
+  try {
+    [infoPages, journalPosts] = await Promise.all([listInfoPages(), listJournalPosts()]);
+  } catch (e) {
+    console.error("[sitemap] cms pages unavailable", e instanceof Error ? e.message : e);
+  }
   const paths = [
     "/",
     "/shop",

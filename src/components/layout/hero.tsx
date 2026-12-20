@@ -37,8 +37,8 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.25, ease }}
             className="text-ivory/80 mt-6 max-w-lg text-base leading-relaxed sm:text-lg"
           >
-            Sarees, lehengas and Anarkalis shaped by heritage craft, with the option to
-            have your outfit made to your measurements.
+            Suit sets, co-ord sets and festive wear shaped by heritage craft, with the
+            option to have your outfit made to your measurements.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}

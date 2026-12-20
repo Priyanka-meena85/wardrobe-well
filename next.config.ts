@@ -59,6 +59,22 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // Most hosts (Vercel included) already redirect at the edge before this ever runs;
+    // this is a host-agnostic fallback for platforms that forward plain HTTP instead.
+    if (isDev) return [];
+    return [
+      {
+        source: "/:path*",
+        has: [
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+          { type: "header", key: "host", value: "(?<host>.*)" },
+        ],
+        destination: "https://:host/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

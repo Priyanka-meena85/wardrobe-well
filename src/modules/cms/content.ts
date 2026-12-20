@@ -7,120 +7,80 @@ import type { CategoryContent, CollectionContent } from "./types";
 
 export const categories: CategoryContent[] = [
   {
-    slug: "sarees",
-    name: "Sarees",
-    tagline: "Six yards of heritage",
+    slug: "3-piece-suit-sets",
+    name: "3-Piece Suit Sets",
+    tagline: "Kurta, pant and dupatta",
     intro:
-      "Silks, georgettes and handwoven drapes, chosen for the way they move. From festive zari to quiet everyday weaves.",
-    subcategories: ["Silk", "Georgette", "Organza", "Cotton", "Ready-to-wear"],
+      "Straight, Anarkali and A-line suit sets in prints and embroidery, complete with a matching dupatta.",
+    subcategories: ["Straight suits", "Anarkali suits", "A-line suits", "Printed & embroidered"],
     seo: {
-      title: "Sarees",
+      title: "3-Piece Suit Sets",
       description:
-        "Shop silk, georgette and handcrafted sarees for weddings, festivals and every day at HOUSE OF D'SEEHRA.",
+        "Shop 3-piece kurta, pant and dupatta suit sets in straight, Anarkali and A-line cuts at HOUSE OF D'SEEHRA.",
     },
   },
   {
-    slug: "lehengas",
-    name: "Lehengas",
-    tagline: "For the days that matter",
-    intro:
-      "Bridal and occasion lehengas with considered embroidery, balanced silhouettes and the option to be made to your measurements.",
-    subcategories: ["Bridal", "Sangeet", "Mehendi", "Festive", "Made to measure"],
-    seo: {
-      title: "Lehengas",
-      description:
-        "Bridal and occasion lehengas with fine embroidery, available ready-to-ship or made to measure.",
-    },
-  },
-  {
-    slug: "anarkalis",
-    name: "Anarkali Suits",
-    tagline: "Flow, in full circle",
-    intro:
-      "Floor-grazing Anarkalis in rich fabrics, from embroidered festive sets to lighter daytime pieces.",
-    subcategories: ["Embroidered", "Zari", "Printed", "Festive", "Ready-to-ship"],
-    seo: {
-      title: "Anarkalis",
-      description:
-        "Embroidered and zari Anarkali suits for festive occasions, crafted with heritage techniques.",
-    },
-  },
-  {
-    slug: "kurta-sets",
-    name: "Kurta Sets",
+    slug: "2-piece-suit-sets",
+    name: "2-Piece Suit Sets",
     tagline: "Everyday, elevated",
     intro:
-      "Considered kurta sets that move easily from the office to an evening celebration.",
-    subcategories: ["Chikankari", "Cotton", "Silk blend", "Co-ords", "Festive"],
+      "Kurta-and-pant, kurta-and-palazzo and kurta-and-skirt sets built for daily wear without the extra layer.",
+    subcategories: ["Kurta & Pant", "Kurta & Palazzo", "Kurta & Skirt", "Daily wear"],
     seo: {
-      title: "Kurta Sets",
+      title: "2-Piece Suit Sets",
       description:
-        "Chikankari, cotton and silk-blend kurta sets that move from daytime to celebration.",
+        "Shop 2-piece kurta sets in cotton and silk blends, paired with pants, palazzos or skirts.",
     },
   },
   {
-    slug: "co-ord-sets",
-    name: "Co-ord Sets",
+    slug: "ethnic-coord-sets",
+    name: "Ethnic Co-ord Sets",
     tagline: "Matched, modern, effortless",
     intro:
-      "Tailored top-and-trouser and kurta-and-sharara sets in breathable weaves, made to be worn together or mixed apart.",
-    subcategories: ["Chanderi", "Linen blend", "Cotton silk", "Printed"],
+      "Tailored top-and-trouser sets in breathable weaves, made to be worn together or mixed apart.",
+    subcategories: ["Printed", "Cotton", "Office wear", "Festive", "Embroidered"],
     seo: {
-      title: "Co-ord Sets",
+      title: "Ethnic Co-ord Sets",
       description:
-        "Ethnic co-ord sets in Chanderi, linen blend and cotton silk: polished, comfortable and easy to style.",
+        "Ethnic co-ord sets in cotton, Chanderi and printed weaves: polished, comfortable and easy to style.",
     },
   },
   {
-    slug: "salwar-suits",
-    name: "Salwar Suits",
-    tagline: "Classic cuts, fresh colour",
+    slug: "kurtis-tunics",
+    name: "Kurtis & Tunics",
+    tagline: "Effortless everyday craft",
     intro:
-      "Straight-cut and Patiala salwar suits with mirror work, phulkari and block prints, finished with matching dupattas.",
-    subcategories: ["Straight suit", "Patiala", "Mirror work", "Phulkari"],
+      "Short, long and office-wear kurtis in breathable cotton, built for workdays, errands and casual gatherings.",
+    subcategories: ["Short kurtis", "Long kurtis", "Office wear kurtis", "Cotton kurtis", "Festive kurtis"],
     seo: {
-      title: "Salwar Suits",
+      title: "Kurtis & Tunics",
       description:
-        "Salwar suit sets with mirror work, phulkari and block prints, complete with a matching dupatta.",
+        "Shop cotton and festive kurtis and tunics for work and everyday wear at HOUSE OF D'SEEHRA.",
     },
   },
   {
-    slug: "indo-western",
-    name: "Indo-Western Dresses",
-    tagline: "Heritage, cut differently",
-    intro:
-      "Gowns, jacket sets and fusion dresses that carry Indian weaves and embroidery into contemporary silhouettes.",
-    subcategories: ["Gowns", "Jacket sets", "Fusion dresses", "Capes"],
+    slug: "bottom-wear",
+    name: "Bottom Wear",
+    tagline: "Paired with precision",
+    intro: "Palazzos, straight and cigarette pants, shararas and skirts to pair with any top.",
+    subcategories: ["Palazzo", "Straight pants", "Cigarette pants", "Sharara", "Skirts"],
     seo: {
-      title: "Indo-Western Dresses",
+      title: "Bottom Wear",
       description:
-        "Indo-western gowns, jacket sets and fusion dresses with Indian weaves in contemporary silhouettes.",
+        "Palazzos, straight pants, cigarette pants and shararas to pair with your kurtis and tunics.",
     },
   },
   {
-    slug: "festive-wear",
-    name: "Festive Wear",
+    slug: "festive-occasion-wear",
+    name: "Festive & Occasion Wear",
     tagline: "Made for the celebrations",
     intro:
-      "Sharara sets, embroidered kurtas and silk ensembles for Diwali, Eid, Karwa Chauth and every family gathering.",
-    subcategories: ["Sharara sets", "Silk kurtas", "Gharara", "Embroidered sets"],
+      "Sharara sets, gharara sets, Anarkali sets and party wear for Diwali, Eid, weddings and every family gathering.",
+    subcategories: ["Sharara sets", "Gharara sets", "Anarkali sets", "Party wear suits", "Wedding guest outfits"],
     seo: {
-      title: "Festive Wear",
+      title: "Festive & Occasion Wear",
       description:
-        "Festive ethnic wear for Diwali, Eid and family celebrations: sharara sets, silk kurtas and embroidered ensembles.",
-    },
-  },
-  {
-    slug: "wedding-collection",
-    name: "Wedding Collection",
-    tagline: "For the main event",
-    intro:
-      "Bridal lehengas, heavily worked sarees and couture-level ensembles for the bride and the wedding party.",
-    subcategories: ["Bridal lehenga", "Bridal saree", "Reception", "Wedding guest"],
-    seo: {
-      title: "Wedding Collection",
-      description:
-        "Bridal lehengas, wedding sarees and reception looks with hand embroidery, ready to ship or made to measure.",
+        "Festive and occasion ethnic wear: sharara sets, gharara sets, Anarkali sets and party wear suits.",
     },
   },
   {
@@ -128,90 +88,25 @@ export const categories: CategoryContent[] = [
     name: "Dupattas",
     tagline: "The finishing touch",
     intro:
-      "Banarasi, phulkari, Chanderi and organza dupattas that lift a plain suit into an occasion outfit.",
-    subcategories: ["Banarasi", "Phulkari", "Chanderi", "Organza"],
+      "Cotton, chiffon, Chanderi and organza dupattas that lift a plain suit into an occasion outfit.",
+    subcategories: ["Cotton", "Chiffon", "Chanderi", "Organza", "Printed"],
     seo: {
       title: "Dupattas",
       description:
-        "Banarasi, phulkari, Chanderi and organza dupattas to complete any ethnic outfit.",
+        "Cotton, chiffon, Chanderi and organza dupattas to complete any ethnic outfit.",
     },
   },
   {
-    slug: "kurtis",
-    name: "Kurtis",
-    tagline: "Effortless everyday craft",
+    slug: "fusion-ethnic-wear",
+    name: "Fusion Ethnic Wear",
+    tagline: "Heritage, cut differently",
     intro:
-      "Breathable cotton, mulmul and block-printed kurtis tailored for workdays, errands and casual gatherings.",
-    subcategories: ["A-line", "Straight", "Anarkali", "Short kurtis"],
+      "Kurta-with-jacket sets, cape-style outfits and indo-western dresses that carry Indian weaves into contemporary silhouettes.",
+    subcategories: ["Kurta with jacket", "Dhoti pant sets", "Indo-western sets", "Cape-style outfits"],
     seo: {
-      title: "Kurtis",
+      title: "Fusion Ethnic Wear",
       description:
-        "Shop cotton, mulmul and handcrafted kurtis for work and everyday wear at HOUSE OF D'SEEHRA.",
-    },
-  },
-  {
-    slug: "ethnic-gowns",
-    name: "Ethnic Gowns",
-    tagline: "Fluid evening silhouettes",
-    intro:
-      "Floor-length embroidered and flared gowns crafted for receptions, sangeets and cocktail evenings.",
-    subcategories: ["Reception", "Cape gowns", "Silk gowns", "Embroidered"],
-    seo: {
-      title: "Ethnic Gowns",
-      description:
-        "Floor-length ethnic gowns with hand embroidery for receptions and evening celebrations.",
-    },
-  },
-  {
-    slug: "blouses",
-    name: "Blouses",
-    tagline: "Tailored to the drape",
-    intro:
-      "Brocade, raw silk and hand-embroidered saree blouses available ready-to-wear or stitched to measure.",
-    subcategories: ["Brocade", "Raw silk", "Embroidered", "Custom stitched"],
-    seo: {
-      title: "Blouses",
-      description:
-        "Brocade, raw silk and embroidered saree blouses, ready to wear or made to measure.",
-    },
-  },
-  {
-    slug: "ethnic-bottoms",
-    name: "Ethnic Bottoms",
-    tagline: "Paired with precision",
-    intro:
-      "Palazzos, shararas, churidars and tapered trousers cut to complement kurtas and tunics.",
-    subcategories: ["Palazzos", "Shararas", "Cigarette pants", "Skirts"],
-    seo: {
-      title: "Ethnic Bottoms",
-      description:
-        "Palazzos, shararas and tailored ethnic trousers in cotton, Chanderi and silk blends.",
-    },
-  },
-  {
-    slug: "accessories",
-    name: "Accessories",
-    tagline: "Heirloom accents",
-    intro:
-      "Potlis, embroidered clutches, stoles and finishing accents chosen to pair with your ensemble.",
-    subcategories: ["Potlis", "Clutches", "Stoles", "Hair accents"],
-    seo: {
-      title: "Accessories",
-      description:
-        "Embroidered potlis, clutches and ethnic accessories curated by HOUSE OF D'SEEHRA.",
-    },
-  },
-  {
-    slug: "custom-stitched",
-    name: "Custom-Stitched Outfits",
-    tagline: "Made to your measure",
-    intro:
-      "Bespoke lehengas, sarees with custom blouses and occasionwear tailored to your exact measurements.",
-    subcategories: ["Bridal", "Custom lehengas", "Custom blouses", "Anarkalis"],
-    seo: {
-      title: "Custom-Stitched Outfits",
-      description:
-        "Ethnic outfits tailored to your exact measurements and produced to order at HOUSE OF D'SEEHRA.",
+        "Fusion ethnic wear: jacket sets, cape-style outfits and indo-western dresses at HOUSE OF D'SEEHRA.",
     },
   },
 ];
@@ -221,72 +116,14 @@ export const collections: CollectionContent[] = [
     slug: "festive",
     name: "The Festive Edit",
     eyebrow: "Collection",
-    intro: "Rich colour, fine zari and silhouettes made for celebration.",
+    intro: "Rich colour, embroidery and silhouettes made for celebration.",
     story: [
       "The Festive Edit gathers our most celebratory pieces in one place: jewel tones, metallic thread and embroidery that catches the light.",
       "Each piece is chosen to be worn, danced in and remembered.",
     ],
     seo: {
       title: "The Festive Edit",
-      description: "Festive sarees, lehengas and Anarkalis in rich colour and zari.",
-    },
-  },
-  {
-    slug: "heritage-weaves",
-    name: "Heritage Weaves",
-    eyebrow: "Collection",
-    intro: "Handloom textures and traditional weaves, reimagined for today.",
-    story: [
-      "Heritage Weaves celebrates the textures of handloom: the slight irregularity, the weight, the story in the cloth.",
-      "We pair classic weaves with contemporary cuts so tradition feels current.",
-    ],
-    seo: {
-      title: "Heritage Weaves",
-      description:
-        "Handloom-inspired sarees and sets pairing classic weaves with contemporary cuts.",
-    },
-  },
-  {
-    slug: "made-to-measure",
-    name: "Made to Measure",
-    eyebrow: "Collection",
-    intro: "Your outfit, stitched to your measurements.",
-    story: [
-      "Select a design, share your measurements through our guided form, and we produce your outfit after you order.",
-      "Made-to-measure pieces have a production lead time, shown clearly on each product before you buy.",
-    ],
-    seo: {
-      title: "Made to Measure",
-      description: "Outfits stitched to your measurements, produced after you order.",
-    },
-  },
-  {
-    slug: "wedding",
-    name: "Wedding Trousseau",
-    eyebrow: "Collection",
-    intro: "Bridal lehengas, zardozi sarees and reception silhouettes.",
-    story: [
-      "Our Wedding Trousseau brings together heirloom weaves and bridal embroidery for pheras, sangeet and reception evenings.",
-      "Every piece can be ordered ready-to-ship or tailored to your measurements.",
-    ],
-    seo: {
-      title: "Wedding Trousseau",
-      description:
-        "Bridal lehengas, zardozi sarees and reception outfits at HOUSE OF D'SEEHRA.",
-    },
-  },
-  {
-    slug: "limited-edition",
-    name: "Limited Edition",
-    eyebrow: "Collection",
-    intro: "Small-batch weaves crafted in numbered runs.",
-    story: [
-      "Woven and embroidered in small batches with artisan clusters across India, never mass-reproduced.",
-    ],
-    seo: {
-      title: "Limited Edition",
-      description:
-        "Small-batch artisan weaves and embroidered occasionwear at HOUSE OF D'SEEHRA.",
+      description: "Festive suit sets, Anarkalis and sharara sets in rich colour and embroidery.",
     },
   },
 ];

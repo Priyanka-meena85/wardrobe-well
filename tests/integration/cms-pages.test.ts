@@ -90,6 +90,8 @@ describe("navigation resolves to real content", () => {
       "contact",
       "privacy",
       "terms",
+      "cookie-policy",
+      "refunds",
       "shipping",
       "returns",
       "size-guide",

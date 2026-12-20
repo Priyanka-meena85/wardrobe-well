@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Reveal } from "@/components/animations/reveal";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 import { PageHero } from "@/components/storefront/page-hero";
 import { Skeleton } from "@/components/ui/skeleton";
 import { siteConfig } from "@/config/site";
-import { getInfoPage, listInfoPages } from "@/modules/cms/pages.service";
+import { getInfoPage } from "@/modules/cms/pages.service";
 import { getFaqQaItems } from "@/modules/cms/faq";
-
-export async function generateStaticParams() {
-  const pages = await listInfoPages();
-  return pages.map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({
   params,
 }: PageProps<"/pages/[slug]">): Promise<Metadata> {
+  await connection();
   const page = await getInfoPage((await params).slug);
   return page ? { title: page.seo.title, description: page.seo.description } : {};
 }
 
 async function InfoContent({ params }: { params: PageProps<"/pages/[slug]">["params"] }) {
+  await connection();
   const page = await getInfoPage((await params).slug);
   if (!page) notFound();
 

@@ -40,8 +40,8 @@ const jobs: Job[] = [
     frame: true,
     sun: "#C5A46D",
     figs: [
-      { o: fig("lehenga", "#8E1B2C", "zari", 4), x: 760, y: -40, s: 0.74 },
-      { o: fig("saree", "#1F6B4A", "brocade", 6), x: 1080, y: 10, s: 0.7 },
+      { o: fig("salwar", "#8E1B2C", "sequin", 4), x: 760, y: -40, s: 0.74 },
+      { o: fig("kurta", "#1F6B4A", "chikankari", 6), x: 1080, y: 10, s: 0.7 },
       { o: fig("anarkali", "#C5A46D", "resham", 3), x: 1360, y: -10, s: 0.72 },
     ],
   },
@@ -65,18 +65,20 @@ const jobs: Job[] = [
     frame: true,
     sun: "#C5A46D",
     figs: [
-      { o: fig("lehenga", "#B8336A", "resham", 8), x: 840, y: -40, s: 0.76 },
+      { o: fig("anarkali", "#B8336A", "resham", 8), x: 840, y: -40, s: 0.76 },
       { o: fig("dress", "#1B2A44", "zari", 9), x: 1260, y: -10, s: 0.74 },
     ],
   },
   // Category tiles (4:5)
   ...[
-    ["sarees", fig("saree", "#1F6B4A", "brocade", 6), ["#DCEAF5", "#B9D0E4"]],
-    ["kurta-sets", fig("kurta", "#F3EBDD", "chikankari", 5), ["#F1ECE2", "#DCEAF5"]],
-    ["lehengas", fig("lehenga", "#8E1B2C", "zari", 4), ["#E9D9C2", "#C9A98F"]],
-    ["anarkalis", fig("anarkali", "#762F3A", "zari", 3), ["#DCEAF5", "#9FBCD6"]],
-    ["co-ord-sets", fig("coord", "#CDB78F", "border", 2), ["#F1ECE2", "#D6E3EE"]],
-    ["festive-wear", fig("salwar", "#B8336A", "sequin", 7), ["#2a3f57", "#193A56"]],
+    ["3-piece-suit-sets", fig("kurta", "#B5CFE4", "floral", 1), ["#F1ECE2", "#DCEAF5"]],
+    ["2-piece-suit-sets", fig("kurta", "#2F4E7A", "print", 0), ["#E9D9C2", "#DCEAF5"]],
+    ["ethnic-coord-sets", fig("coord", "#CDB78F", "border", 2), ["#F1ECE2", "#D6E3EE"]],
+    ["kurtis-tunics", fig("kurta", "#F1E7D3", "plain", 5), ["#F1ECE2", "#E5ECF2"]],
+    ["bottom-wear", fig("bottom", "#D8C7A8", "plain", 2), ["#F1ECE2", "#DCEAF5"]],
+    ["festive-occasion-wear", fig("salwar", "#762F3A", "sequin", 7), ["#2a3f57", "#193A56"]],
+    ["fusion-ethnic-wear", fig("dress", "#1B2A44", "zari", 9), ["#2a3f57", "#193A56"]],
+    ["dupattas", fig("dupatta", "#C5A46D", "brocade", 3), ["#F1ECE2", "#E9D9C2"]],
   ].map(([n, o, bg]) => ({
     file: `cat-${n}`,
     w: 800,
@@ -91,7 +93,7 @@ const jobs: Job[] = [
     ["festive", fig("salwar", "#D4A62A", "mirror", 7), ["#2a3f57", "#193A56"]],
     ["everyday", fig("kurta", "#B5CFE4", "floral", 5), ["#F6F1E6", "#E5ECF2"]],
     ["party", fig("dress", "#762F3A", "resham", 9), ["#1c2b40", "#315B82"]],
-    ["wedding", fig("lehenga", "#8E1B2C", "zari", 4), ["#F0E2CA", "#D8B98F"]],
+    ["wedding", fig("anarkali", "#8E1B2C", "zari", 4), ["#F0E2CA", "#D8B98F"]],
   ].map(([n, o, bg]) => ({
     file: `occasion-${n}`,
     w: 800,
@@ -109,7 +111,7 @@ const jobs: Job[] = [
     frame: true,
     sun: "#C5A46D",
     figs: [
-      { o: fig("saree", "#C5A46D", "brocade", 6), x: 150, y: -60, s: 0.78 },
+      { o: fig("dress", "#C5A46D", "brocade", 6), x: 150, y: -60, s: 0.78 },
       { o: fig("anarkali", "#DCEAF5", "zari", 3, "back"), x: 560, y: -10, s: 0.74 },
     ],
   },
@@ -120,13 +122,13 @@ const jobs: Job[] = [
     bg: ["#F6F1E6", "#DCEAF5"],
     arch: true,
     frame: true,
-    figs: single(fig("saree", "#315B82", "border", 6), 1000, 1250),
+    figs: single(fig("dress", "#315B82", "border", 6), 1000, 1250),
   },
   // Social gallery (square)
   ...[
-    ["a", fig("saree", "#8E1B2C", "zari", 6), ["#DCEAF5", "#B9D0E4"]],
+    ["a", fig("bottom", "#8E1B2C", "border", 6), ["#DCEAF5", "#B9D0E4"]],
     ["b", fig("coord", "#9FBCD6", "plain", 2), ["#F6F1E6", "#E9DFC9"]],
-    ["c", fig("lehenga", "#1F6B4A", "resham", 4), ["#F0E2CA", "#D8B98F"]],
+    ["c", fig("salwar", "#1F6B4A", "resham", 4), ["#F0E2CA", "#D8B98F"]],
     ["d", fig("kurta", "#E8B4B8", "floral", 5), ["#DCEAF5", "#F6F1E6"]],
     ["e", fig("dress", "#315B82", "zari", 9), ["#2a3f57", "#193A56"]],
     ["f", fig("anarkali", "#C5A46D", "sequin", 3, "back"), ["#F6F1E6", "#DCEAF5"]],
