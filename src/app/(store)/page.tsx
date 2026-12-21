@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { Parallax } from "@/components/animations/parallax";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { HeroCarousel } from "@/components/home/hero-carousel";
+import { HeroCarouselClient } from "@/components/home/hero-carousel-client";
+import { DEFAULT_HERO_SLIDES } from "@/components/home/hero-defaults";
 import {
   BestsellersRail,
   NewArrivalsRail,
@@ -111,9 +113,7 @@ export default function HomePage() {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Suspense
-        fallback={<div className="bg-wine-deep h-[34rem] sm:h-[38rem] lg:h-[44rem]" aria-hidden />}
-      >
+      <Suspense fallback={<HeroCarouselClient slides={DEFAULT_HERO_SLIDES} />}>
         <HeroCarousel />
       </Suspense>
 
