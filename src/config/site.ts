@@ -27,11 +27,21 @@ export const mainNav: NavItem[] = [
   { label: "New Arrivals", href: "/shop?flag=new&sort=newest" },
   { label: "3-Piece Sets", href: "/category/3-piece-suit-sets" },
   { label: "Co-ord Sets", href: "/category/ethnic-coord-sets" },
-  { label: "2-Piece Sets", href: "/category/2-piece-suit-sets" },
   { label: "Kurtis", href: "/category/kurtis-tunics" },
   { label: "Festive Wear", href: "/category/festive-occasion-wear" },
-  { label: "Fusion Wear", href: "/category/fusion-ethnic-wear" },
+  { label: "Sale", href: "/shop?onSale=1" },
+];
+
+/** All shop categories, one source of truth for the footer and the mobile menu drawer. */
+export const shopCategories: NavItem[] = [
+  { label: "New Arrivals", href: "/shop?flag=new&sort=newest" },
+  { label: "3-Piece Suit Sets", href: "/category/3-piece-suit-sets" },
+  { label: "2-Piece Suit Sets", href: "/category/2-piece-suit-sets" },
+  { label: "Ethnic Co-ord Sets", href: "/category/ethnic-coord-sets" },
+  { label: "Kurtis & Tunics", href: "/category/kurtis-tunics" },
   { label: "Bottom Wear", href: "/category/bottom-wear" },
+  { label: "Festive & Occasion Wear", href: "/category/festive-occasion-wear" },
+  { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
   { label: "Dupattas", href: "/category/dupattas" },
   { label: "Sale", href: "/shop?onSale=1" },
 ];
@@ -39,18 +49,7 @@ export const mainNav: NavItem[] = [
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Shop",
-    items: [
-      { label: "New Arrivals", href: "/shop?flag=new&sort=newest" },
-      { label: "3-Piece Suit Sets", href: "/category/3-piece-suit-sets" },
-      { label: "2-Piece Suit Sets", href: "/category/2-piece-suit-sets" },
-      { label: "Ethnic Co-ord Sets", href: "/category/ethnic-coord-sets" },
-      { label: "Kurtis & Tunics", href: "/category/kurtis-tunics" },
-      { label: "Bottom Wear", href: "/category/bottom-wear" },
-      { label: "Festive & Occasion Wear", href: "/category/festive-occasion-wear" },
-      { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
-      { label: "Dupattas", href: "/category/dupattas" },
-      { label: "Sale", href: "/shop?onSale=1" },
-    ],
+    items: shopCategories,
   },
   {
     title: "Client Care",
@@ -86,6 +85,15 @@ export const socialLinks: { label: string; href: string }[] = [
 ];
 
 export const megaMenu: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Shop",
+    items: [
+      { label: "2-Piece Suit Sets", href: "/category/2-piece-suit-sets" },
+      { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
+      { label: "Bottom Wear", href: "/category/bottom-wear" },
+      { label: "Dupattas", href: "/category/dupattas" },
+    ],
+  },
   {
     title: "Occasion",
     items: [

@@ -2,7 +2,7 @@ import { HeaderCartLink } from "@/components/cart/header-cart-link";
 import { Heart, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { mainNav, siteConfig } from "@/config/site";
+import { mainNav, shopCategories, siteConfig } from "@/config/site";
 import { AnnouncementBar } from "./announcement-bar";
 import { SearchOverlay } from "./search-overlay";
 import { MegaMenu } from "./mega-menu";
@@ -16,10 +16,10 @@ export function SiteHeader() {
     <header className="border-line bg-ivory/95 sticky top-0 z-40 border-b backdrop-blur">
       <AnnouncementBar messages={siteConfig.announcements} />
       <div className="container-header flex h-16 items-center gap-3">
-        <MobileNav items={mainNav} />
+        <MobileNav items={shopCategories} />
         <Link
           href="/"
-          className="mr-auto flex shrink-0 items-center gap-2 lg:mr-6"
+          className="mr-auto flex shrink-0 items-center gap-2 xl:mr-6"
           aria-label={`${siteConfig.name}, home`}
         >
           <Image
@@ -30,13 +30,13 @@ export function SiteHeader() {
             className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
             priority
           />
-          <span className="font-display text-wine hidden text-xl font-semibold tracking-wider whitespace-nowrap sm:inline sm:text-2xl">
+          <span className="font-display text-wine hidden text-lg font-semibold tracking-wider whitespace-nowrap sm:inline sm:text-xl xl:text-2xl">
             HOUSE OF D&apos;SEEHRA
           </span>
         </Link>
         <nav
           aria-label="Primary"
-          className="mr-auto hidden shrink-0 items-center gap-5 xl:gap-6 lg:flex"
+          className="mr-auto hidden shrink-0 items-center gap-4 2xl:gap-6 xl:flex"
         >
           {mainNav.map((item) => (
             <Link

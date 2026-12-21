@@ -13,10 +13,10 @@ export function MegaMenu() {
         className="text-ink hover:text-wine group-focus-within:text-wine text-sm tracking-wide whitespace-nowrap"
         aria-haspopup="true"
       >
-        Occasions &amp; Edits
+        Shop &amp; More
       </button>
-      <div className="border-line bg-surface shadow-soft invisible absolute top-full left-1/2 z-50 w-[36rem] -translate-x-1/2 translate-y-2 rounded-lg border p-6 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="grid grid-cols-3 gap-6">
+      <div className="border-line bg-surface shadow-soft invisible absolute top-full right-0 z-50 w-[44rem] max-w-[90vw] translate-y-2 rounded-lg border p-6 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {megaMenu.map((col) => (
             <div key={col.title}>
               <p className="eyebrow">{col.title}</p>
