@@ -277,6 +277,30 @@ export async function buildCartView(
   cart: CartLike,
   opts: { paymentMethod?: PaymentMethod; ownerUserId?: string } = {},
 ): Promise<CartView> {
+  if (cart.lines.length === 0 && !cart.couponCode) {
+    const pricing = computePricing({
+      lines: [],
+      coupon: null,
+      paymentMethod: opts.paymentMethod,
+    });
+    return {
+      pricedLines: [],
+      lines: [],
+      itemCount: 0,
+      subtotal: pricing.subtotal,
+      mrpTotal: pricing.mrpTotal,
+      savings: pricing.productSavings + pricing.couponDiscount,
+      couponCode: undefined,
+      couponDiscount: pricing.couponDiscount,
+      couponMessage: undefined,
+      shipping: pricing.shipping,
+      codFee: pricing.codFee,
+      total: pricing.total,
+      taxIncluded: pricing.taxIncluded,
+      freeShippingRemaining: pricing.freeShippingRemaining,
+      issues: [],
+    };
+  }
   await connectToDatabase();
   const ids = cart.lines.map((l) => l.variantId);
   const [variants, avail, holds] = await Promise.all([

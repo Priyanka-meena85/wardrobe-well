@@ -20,6 +20,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [needCode, setNeedCode] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const isRegister = mode === "register";
 
   const {
@@ -33,26 +34,35 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
 
   async function onSubmit(values: FormValues) {
     setSubmitting(true);
+    setServerError(null);
     try {
       const res = await fetch(`/api/v1/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, next }),
       });
-      const body = await res.json();
+      const body = await res.json().catch(() => null);
       if (!res.ok) {
         if (body?.error?.code === "MFA_REQUIRED") {
           setNeedCode(true);
           return;
         }
-        toast.error(body?.error?.message ?? "Something went wrong. Please try again.");
+        const msg =
+          body?.error?.message ??
+          (res.status >= 500
+            ? "Server error while connecting to the database. Please try again shortly."
+            : "Something went wrong. Please try again.");
+        setServerError(msg);
+        toast.error(msg);
         return;
       }
       if (isRegister) track("sign_up", { method: "email" });
-      router.replace(safeRedirectPath(body.data?.redirectTo, "/account"));
+      router.replace(safeRedirectPath(body?.data?.redirectTo, "/account"));
       router.refresh();
     } catch {
-      toast.error("Network error. Check your connection and try again.");
+      const msg = "Network error. Check your connection and try again.";
+      setServerError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -107,6 +117,14 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
             Open your authenticator app. Lost your phone? Use one of your recovery codes.
           </p>
         </Field>
+      ) : null}
+      {serverError ? (
+        <p
+          role="alert"
+          className="border-danger/30 bg-danger/10 text-danger rounded-md border px-3 py-2 text-sm"
+        >
+          {serverError}
+        </p>
       ) : null}
       <Button type="submit" size="lg" className="w-full" disabled={submitting}>
         {submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
