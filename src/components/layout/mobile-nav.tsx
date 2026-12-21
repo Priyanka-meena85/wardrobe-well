@@ -61,32 +61,32 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                     exit={{ opacity: 0 }}
                   />
                   <motion.aside
-                    className="bg-ivory border-line shadow-soft relative z-10 flex h-full w-[85%] max-w-sm flex-col overflow-y-auto border-r p-6"
+                    className="bg-ivory border-line shadow-soft relative z-10 flex h-dvh w-[85%] max-w-sm flex-col overflow-y-auto border-r px-5 py-4"
                     initial={{ x: "-100%" }}
                     animate={{ x: 0 }}
                     exit={{ x: "-100%" }}
                     transition={{ type: "tween", duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <div className="border-line flex items-center justify-between border-b pb-4">
-                      <span className="font-display text-wine text-xl font-semibold tracking-wider">
+                    <div className="border-line flex shrink-0 items-center justify-between border-b pb-3">
+                      <span className="font-display text-wine text-lg font-semibold tracking-wider">
                         HOUSE OF D&apos;SEEHRA
                       </span>
                       <button
                         type="button"
                         onClick={() => setOpen(false)}
                         aria-label="Close menu"
-                        className="text-ink hover:bg-ivory-dark inline-flex size-11 items-center justify-center rounded-md"
+                        className="text-ink hover:bg-ivory-dark inline-flex size-10 items-center justify-center rounded-md"
                       >
                         <X className="size-5" />
                       </button>
                     </div>
-                    <nav aria-label="Mobile" className="mt-4 flex flex-1 flex-col">
+                    <nav aria-label="Mobile" className="mt-2 flex flex-1 flex-col">
                       {items.map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="border-line font-heading text-ink hover:text-wine border-b py-4 text-lg"
+                          className="border-line font-heading text-ink hover:text-wine flex min-h-11 items-center border-b py-2.5 text-base"
                         >
                           {item.label}
                         </Link>
@@ -94,7 +94,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                       <Link
                         href="/account"
                         onClick={() => setOpen(false)}
-                        className="text-ink-muted hover:text-wine py-4 text-sm tracking-wide"
+                        className="text-ink-muted hover:text-wine mt-auto flex min-h-11 items-center pt-3 text-sm tracking-wide"
                       >
                         My Account
                       </Link>
