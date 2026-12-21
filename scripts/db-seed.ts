@@ -28,6 +28,7 @@ import {
 import { CATALOG, careFor, type CatalogProduct } from "./catalog-data";
 
 const unseed = process.argv.includes("--unseed");
+const refreshImages = process.argv.includes("--refresh-images");
 const SIZES = {
   std: ["XS", "S", "M", "L", "XL", "XXL"],
   free: ["FREE"],
@@ -148,7 +149,7 @@ async function attachImages(p: CatalogProduct, productId: Types.ObjectId) {
   const alreadyReal =
     existing.length === files.length && existing.every((m) => m.width === 900);
 
-  if (!alreadyReal) {
+  if (!alreadyReal || refreshImages) {
     await ProductMediaModel.deleteMany({ productId });
     await Promise.all(
       files.map(async (file, i) => {
