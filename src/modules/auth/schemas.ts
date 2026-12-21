@@ -25,6 +25,8 @@ export const loginSchema = z.object({
   /** Authenticator or recovery code, only needed when the account has two-step verification. */
   code: z.string().trim().max(20).optional(),
   next: z.string().optional(),
+  /** Which login surface this came from. Unset (customer /login) accepts any account type. */
+  portal: z.enum(["staff", "owner"]).optional(),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;

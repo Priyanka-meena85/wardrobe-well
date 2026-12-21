@@ -1,9 +1,12 @@
 import "server-only";
+import type { Types } from "mongoose";
 import { AppError } from "@/lib/api/errors";
 import { connectToDatabase } from "@/lib/db/mongoose";
+import { RoleModel } from "@/models/role.model";
 import { UserModel } from "@/models/user.model";
 import { checkSecondFactor } from "./mfa.service";
 import { LOCK_MINUTES, MAX_FAILED_LOGINS } from "./constants";
+import { hasPermission, WILDCARD_PERMISSION } from "./permissions";
 import { DUMMY_HASH, hashPassword, verifyPassword } from "./password";
 import type { LoginInput, RegisterInput } from "./schemas";
 import { createSession, type SessionMeta } from "./session.service";
@@ -83,6 +86,16 @@ export async function loginWithPassword(input: LoginInput, meta: SessionMeta) {
     throw new AppError("UNAUTHENTICATED", "Incorrect email or password");
   }
 
+  if (input.portal === "staff" || input.portal === "owner") {
+    const permissions = await resolveStaffPermissions(user);
+    if (user.accountType !== "STAFF" || !hasPermission(permissions, "admin.access")) {
+      throw new AppError("FORBIDDEN", "This sign-in is for staff accounts only");
+    }
+    if (input.portal === "owner" && !permissions.includes(WILDCARD_PERMISSION)) {
+      throw new AppError("FORBIDDEN", "This sign-in is for owner accounts only");
+    }
+  }
+
   if (user.mfaEnabled) {
     if (!input.code) {
       throw new AppError("MFA_REQUIRED", "Enter the code from your authenticator app");
@@ -116,4 +129,13 @@ export async function loginWithPassword(input: LoginInput, meta: SessionMeta) {
 
   const session = await createSession(user._id, meta);
   return { user, session };
+}
+
+/** Union of a staff user's role permissions. Empty for non-staff accounts. */
+async function resolveStaffPermissions(user: {
+  roleIds: Types.ObjectId[];
+}): Promise<string[]> {
+  if (user.roleIds.length === 0) return [];
+  const roles = await RoleModel.find({ _id: { $in: user.roleIds } }).lean();
+  return [...new Set(roles.flatMap((r) => r.permissions))];
 }

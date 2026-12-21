@@ -14,10 +14,19 @@ import { loginSchema, registerSchema } from "@/modules/auth/schemas";
 import { safeRedirectPath } from "@/lib/utils";
 
 type Mode = "login" | "register";
+type Portal = "staff" | "owner";
 
 type FormValues = { name?: string; email: string; password: string; code?: string };
 
-export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
+export function AuthForm({
+  mode,
+  next,
+  portal,
+}: {
+  mode: Mode;
+  next?: string;
+  portal?: Portal;
+}) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [needCode, setNeedCode] = useState(false);
@@ -40,7 +49,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       const res = await fetch(`/api/v1/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, next }),
+        body: JSON.stringify({ ...values, next, portal }),
       });
       const body = await res.json().catch(() => null);
       if (!res.ok) {
@@ -59,7 +68,9 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       }
       if (isRegister) track("sign_up", { method: "email" });
       void useCartStore.getState().refresh();
-      router.replace(safeRedirectPath(body?.data?.redirectTo, "/account"));
+      router.replace(
+        safeRedirectPath(body?.data?.redirectTo, portal ? "/admin/dashboard" : "/account"),
+      );
       router.refresh();
     } catch {
       const msg = "Network error. Check your connection and try again.";
@@ -131,29 +142,31 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       <Button type="submit" size="lg" className="w-full" disabled={submitting}>
         {submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
       </Button>
-      <p className="text-ink-muted text-center text-sm">
-        {isRegister ? (
-          <>
-            Already have an account?{" "}
-            <Link
-              href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
-              className="text-wine underline-offset-4 hover:underline"
-            >
-              Sign in
-            </Link>
-          </>
-        ) : (
-          <>
-            New to HOUSE OF D&apos;SEEHRA?{" "}
-            <Link
-              href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
-              className="text-wine underline-offset-4 hover:underline"
-            >
-              Create an account
-            </Link>
-          </>
-        )}
-      </p>
+      {portal ? null : (
+        <p className="text-ink-muted text-center text-sm">
+          {isRegister ? (
+            <>
+              Already have an account?{" "}
+              <Link
+                href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
+                className="text-wine underline-offset-4 hover:underline"
+              >
+                Sign in
+              </Link>
+            </>
+          ) : (
+            <>
+              New to HOUSE OF D&apos;SEEHRA?{" "}
+              <Link
+                href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
+                className="text-wine underline-offset-4 hover:underline"
+              >
+                Create an account
+              </Link>
+            </>
+          )}
+        </p>
+      )}
     </form>
   );
 }
