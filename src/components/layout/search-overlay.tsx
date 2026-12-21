@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { CloudImage } from "@/components/ui/cloud-image";
 import { localProductFallback } from "@/lib/media/cloudinary-url";
 import { formatINR } from "@/lib/money";
@@ -29,6 +30,11 @@ export function SearchOverlay({ className }: { className?: string }) {
   const [loading, setLoading] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const router = useRouter();
 
   useEffect(() => {
@@ -120,18 +126,20 @@ export function SearchOverlay({ className }: { className?: string }) {
       >
         <Search className="size-5" />
       </button>
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Search the collection"
-            className="bg-ivory/98 fixed inset-0 z-[60] overflow-y-auto backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {open ? (
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Search the collection"
+                  className="bg-ivory/98 fixed inset-0 z-[60] overflow-y-auto backdrop-blur-sm"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
             <motion.div
               className="container-page max-w-3xl pt-20 pb-16"
               initial={{ y: -24, opacity: 0 }}
@@ -295,8 +303,11 @@ export function SearchOverlay({ className }: { className?: string }) {
               </p>
             </motion.div>
           </motion.div>
-        ) : null}
-      </AnimatePresence>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

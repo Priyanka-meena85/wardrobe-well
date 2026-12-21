@@ -1,21 +1,29 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import type { NavItem } from "@/config/site";
 
 export function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prev;
     };
   }, [open]);
 
@@ -32,56 +40,72 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         <Menu className="size-5" />
       </button>
 
-      {open ? (
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          className="fixed inset-0 z-50 flex"
-        >
-          <div className="bg-ivory shadow-soft flex w-[85%] max-w-sm flex-col p-6">
-            <div className="flex items-center justify-between">
-              <span className="font-display text-wine text-xl font-semibold tracking-wider">
-                HOUSE OF D&apos;SEEHRA
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="hover:bg-ivory-dark inline-flex size-11 items-center justify-center rounded-md"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="mt-8 flex flex-col">
-              {items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="border-line font-heading text-ink hover:text-wine border-b py-4 text-lg"
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {open ? (
+                <div
+                  id="mobile-menu"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Menu"
+                  className="fixed inset-0 z-50 flex"
                 >
-                  {item.label}
-                </Link>
-              ))}
-              <Link
-                href="/account"
-                onClick={() => setOpen(false)}
-                className="text-ink-muted hover:text-wine py-4 text-sm tracking-wide"
-              >
-                My Account
-              </Link>
-            </nav>
-          </div>
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
-            className="bg-wine-deep/50 flex-1"
-          />
-        </div>
-      ) : null}
+                  <motion.button
+                    type="button"
+                    aria-label="Close menu"
+                    onClick={() => setOpen(false)}
+                    className="bg-wine-deep/55 absolute inset-0 backdrop-blur-[2px]"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  />
+                  <motion.aside
+                    className="bg-ivory border-line shadow-soft relative z-10 flex h-full w-[85%] max-w-sm flex-col overflow-y-auto border-r p-6"
+                    initial={{ x: "-100%" }}
+                    animate={{ x: 0 }}
+                    exit={{ x: "-100%" }}
+                    transition={{ type: "tween", duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div className="border-line flex items-center justify-between border-b pb-4">
+                      <span className="font-display text-wine text-xl font-semibold tracking-wider">
+                        HOUSE OF D&apos;SEEHRA
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setOpen(false)}
+                        aria-label="Close menu"
+                        className="text-ink hover:bg-ivory-dark inline-flex size-11 items-center justify-center rounded-md"
+                      >
+                        <X className="size-5" />
+                      </button>
+                    </div>
+                    <nav aria-label="Mobile" className="mt-4 flex flex-1 flex-col">
+                      {items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="border-line font-heading text-ink hover:text-wine border-b py-4 text-lg"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                      <Link
+                        href="/account"
+                        onClick={() => setOpen(false)}
+                        className="text-ink-muted hover:text-wine py-4 text-sm tracking-wide"
+                      >
+                        My Account
+                      </Link>
+                    </nav>
+                  </motion.aside>
+                </div>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
