@@ -1,6 +1,19 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
+import { ServerEnvError } from "@/config/env";
 import { AppError } from "./errors";
+
+function isDatabaseConnectivityError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const name = error.name ?? "";
+  return (
+    name === "MongooseServerSelectionError" ||
+    name === "MongoServerSelectionError" ||
+    name === "MongoNetworkError" ||
+    name === "MongoNetworkTimeoutError" ||
+    /ServerSelectionError|ECONNREFUSED|ETIMEDOUT/i.test(error.message)
+  );
+}
 
 /** Standard envelope: { success, data, message } or { success, error: { code, message } }. */
 export function ok<T>(data: T, message = "Request completed successfully", status = 200) {
@@ -37,8 +50,34 @@ export function failure(error: unknown) {
       { status: error.status },
     );
   }
-  // Never leak internals. Sentry capture is wired in the monitoring milestone.
+  // Never leak secrets or stack traces. Report safe diagnostics for DB/env misconfiguration.
   console.error("Unhandled API error", error);
+  if (error instanceof ServerEnvError) {
+    const keys = error.invalidKeys.length ? error.invalidKeys.join(", ") : "MONGODB_URI / AUTH_SECRET";
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          code: "INTERNAL_ERROR",
+          message: `Server configuration error: check ${keys} in environment variables.`,
+        },
+      },
+      { status: 500 },
+    );
+  }
+  if (isDatabaseConnectivityError(error)) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          code: "SERVICE_UNAVAILABLE",
+          message:
+            "Cannot reach database. Verify MongoDB Atlas Network Access allows 0.0.0.0/0 and MONGODB_URI is valid.",
+        },
+      },
+      { status: 503 },
+    );
+  }
   return NextResponse.json(
     {
       success: false,

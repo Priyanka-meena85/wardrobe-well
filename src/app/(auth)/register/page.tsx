@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/auth-form";
+import { safeRedirectPath } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Create account" };
 
-export default function RegisterPage() {
+async function RegisterForm({
+  searchParams,
+}: {
+  searchParams: PageProps<"/register">["searchParams"];
+}) {
+  const { next } = await searchParams;
+  const target = typeof next === "string" ? safeRedirectPath(next, "") : "";
+  return <AuthForm mode="register" next={target || undefined} />;
+}
+
+export default function RegisterPage(props: PageProps<"/register">) {
   return (
     <>
       <h1 className="font-heading text-ink mb-6 text-2xl">Create your account</h1>
-      <AuthForm mode="register" />
+      <Suspense fallback={<AuthForm mode="register" />}>
+        <RegisterForm searchParams={props.searchParams} />
+      </Suspense>
     </>
   );
 }

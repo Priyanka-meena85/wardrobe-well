@@ -92,16 +92,36 @@ const serverEnvSchema = z.object({
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
+export class ServerEnvError extends Error {
+  readonly invalidKeys: string[];
+  constructor(message: string, invalidKeys: string[]) {
+    super(message);
+    this.name = "ServerEnvError";
+    this.invalidKeys = invalidKeys;
+  }
+}
+
 let cached: ServerEnv | undefined;
 
 export function getServerEnv(): ServerEnv {
   if (cached) return cached;
-  const parsed = serverEnvSchema.safeParse(process.env);
+  const normalized: Record<string, string | undefined> = {};
+  for (const [k, v] of Object.entries(process.env)) {
+    if (typeof v === "string" && v.trim() === "" && k !== "SELLER_ADDRESS") {
+      normalized[k] = undefined;
+    } else {
+      normalized[k] = v;
+    }
+  }
+  const parsed = serverEnvSchema.safeParse(normalized);
   if (!parsed.success) {
+    const invalidKeys = [
+      ...new Set(parsed.error.issues.map((issue) => issue.path.join(".")).filter(Boolean)),
+    ];
     const details = parsed.error.issues
       .map((issue) => `  - ${issue.path.join(".")}: ${issue.message}`)
       .join("\n");
-    throw new Error(`Invalid server environment configuration:\n${details}`);
+    throw new ServerEnvError(`Invalid server environment configuration:\n${details}`, invalidKeys);
   }
   cached = parsed.data;
   return cached;

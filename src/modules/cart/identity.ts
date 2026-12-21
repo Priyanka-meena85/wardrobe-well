@@ -1,9 +1,9 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
-import { getServerEnv } from "@/config/env";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { CartModel } from "@/models";
+import { shouldUseSecureCookie } from "@/modules/auth/cookies";
 import { getCurrentUser } from "@/modules/auth/dal";
 import { hashSessionToken } from "@/modules/auth/session-token";
 import { toObjectId } from "@/modules/catalogue/catalogue.service";
@@ -46,7 +46,7 @@ export async function resolveCartOwner(create: boolean): Promise<CartOwner | nul
   const token = randomBytes(32).toString("base64url");
   jar.set(GUEST_CART_COOKIE, token, {
     httpOnly: true,
-    secure: getServerEnv().NODE_ENV === "production",
+    secure: await shouldUseSecureCookie(),
     sameSite: "lax",
     path: "/",
     maxAge: GUEST_CART_DAYS * 86_400,

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { track } from "@/lib/analytics/analytics";
+import { useCartStore } from "@/stores/cart-store";
 import { toast } from "@/stores/toast-store";
 import { loginSchema, registerSchema } from "@/modules/auth/schemas";
 import { safeRedirectPath } from "@/lib/utils";
@@ -57,6 +58,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         return;
       }
       if (isRegister) track("sign_up", { method: "email" });
+      void useCartStore.getState().refresh();
       router.replace(safeRedirectPath(body?.data?.redirectTo, "/account"));
       router.refresh();
     } catch {
@@ -133,7 +135,10 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="text-wine underline-offset-4 hover:underline">
+            <Link
+              href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
+              className="text-wine underline-offset-4 hover:underline"
+            >
               Sign in
             </Link>
           </>
@@ -141,7 +146,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           <>
             New to HOUSE OF D&apos;SEEHRA?{" "}
             <Link
-              href="/register"
+              href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
               className="text-wine underline-offset-4 hover:underline"
             >
               Create an account

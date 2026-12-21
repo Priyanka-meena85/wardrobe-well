@@ -23,7 +23,11 @@ const cache: MongooseCache = (globalForMongoose.__wwMongoose ??= {
 mongoose.set("strictQuery", true);
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
-  if (cache.conn) return cache.conn;
+  if (cache.conn && mongoose.connection.readyState === 1) return cache.conn;
+  if (cache.conn && mongoose.connection.readyState !== 1) {
+    cache.conn = null;
+    cache.promise = null;
+  }
 
   if (!cache.promise) {
     const env = getServerEnv();
