@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "HOUSE OF D'SEEHRA",
   tagline: "Tradition, Reimagined.",
   description:
-    "HOUSE OF D'SEEHRA is an Indian women's ethnic wear label: suit sets, co-ord sets, kurtis, festive and fusion wear, crafted with heritage techniques.",
+    "HOUSE OF D'SEEHRA is an Indian women's ethnic wear label: suit sets, co-ord sets, kurtis, bottom wear and festive wear, crafted with heritage techniques.",
   locale: "en_IN",
   currency: "INR",
   supportEmail: "care@houseofdseehra.in",

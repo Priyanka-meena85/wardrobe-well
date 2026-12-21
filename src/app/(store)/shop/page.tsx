@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/field";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Shop suit sets, co-ord sets, kurtis, festive and fusion wear from HOUSE OF D'SEEHRA.",
+    "Shop 3-piece and 2-piece suit sets, co-ord sets, kurtis, bottom wear and festive wear from HOUSE OF D'SEEHRA.",
 };
 
 export default function ShopPage(props: PageProps<"/shop">) {
@@ -19,7 +19,7 @@ export default function ShopPage(props: PageProps<"/shop">) {
       <PageHero
         eyebrow="All collections"
         title="Shop"
-        intro="Suit sets, co-ord sets, kurtis, festive and fusion wear."
+        intro="3-piece and 2-piece suit sets, co-ord sets, kurtis, bottom wear and festive wear."
         crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
         image="/images/site/cat-ethnic-coord-sets.jpg"
       />
