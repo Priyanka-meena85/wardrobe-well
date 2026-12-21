@@ -4,7 +4,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-1",
     imagePublicId: "/images/site/hero-1.jpg",
-    alt: "Illustration of three women in floral and embroidered 3-piece kurta suit sets",
+    alt: "3-piece floral and embroidered kurta, pant and dupatta suit sets",
     eyebrow: "3-Piece Suit Sets",
     title: "Elegance Woven in Every Thread",
     subtitle: "Kurta, pant and dupatta sets in breathable mulmul, cotton and chanderi.",
@@ -14,7 +14,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-2",
     imagePublicId: "/images/site/hero-2.jpg",
-    alt: "Illustration of two women in tailored ethnic co-ord sets",
+    alt: "Women in white and pistachio green Lucknowi chikankari ethnic co-ord sets",
     eyebrow: "Ethnic Co-ord Sets",
     title: "Matched, Modern & Effortless",
     subtitle: "Printed, cotton, office-wear and embroidered co-ord sets made to mix or pair.",
@@ -24,7 +24,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-3",
     imagePublicId: "/images/site/hero-3.jpg",
-    alt: "Illustration of two women in 2-piece kurta and pant suit sets with a pair of bottom wear palazzos",
+    alt: "Mustard block-printed kurta with straight pants and yellow chikankari 2-piece suit set",
     eyebrow: "2-Piece Suit Sets",
     title: "Everyday, Elevated",
     subtitle: "Kurta with pant, palazzo and skirt sets in soft cotton, rayon and mulmul.",
@@ -34,7 +34,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-4",
     imagePublicId: "/images/site/hero-4.jpg",
-    alt: "Illustration of two women in cotton kurtis, one plain and one mirror-work",
+    alt: "Embroidered terracotta cotton kurti and floral mirror-work kurti",
     eyebrow: "Kurtis & Tunics",
     title: "Comfort, Cut With Intention",
     subtitle: "Short, long and office-wear kurtis crafted in pure cotton and rayon.",
@@ -44,7 +44,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-5",
     imagePublicId: "/images/site/hero-5.jpg",
-    alt: "Illustration of two women in wide-leg palazzo bottom wear",
+    alt: "Wide-leg coral palazzo pants and tailored dark green straight cotton pants",
     eyebrow: "Bottom Wear",
     title: "Paired with Precision",
     subtitle: "Palazzos, straight pants, cigarette pants, shararas and skirts.",
@@ -54,7 +54,7 @@ export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     id: "default-hero-6",
     imagePublicId: "/images/site/hero-6.jpg",
-    alt: "Illustration of two women in a festive sequin salwar set and a zari-embroidered Anarkali",
+    alt: "Deep teal embroidered sharara set and yellow zari Anarkali festive suit",
     eyebrow: "Festive & Occasion Wear",
     title: "Made for the Main Event",
     subtitle: "Sharara sets, gharara sets, Anarkalis and wedding guest outfits.",
