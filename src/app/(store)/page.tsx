@@ -323,15 +323,15 @@ export default function HomePage() {
               Festive Savings &amp; Studio Exclusives
             </h2>
             <p className="text-ink-muted mt-3 text-sm leading-relaxed">
-              Explore marked-down silks, Anarkalis and ready-to-ship occasion pieces with
-              instant savings.
+              Explore marked-down suit sets, Anarkalis and ready-to-ship occasion pieces
+              with instant savings.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/shop?onSale=1" variant="primary">
                 Shop Offers &amp; Sale
               </ButtonLink>
-              <ButtonLink href="/collections/limited-edition" variant="outline">
-                Limited Edition
+              <ButtonLink href="/collections/premium" variant="outline">
+                Premium Collection
               </ButtonLink>
             </div>
           </div>

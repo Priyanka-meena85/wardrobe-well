@@ -19,12 +19,14 @@ import {
   CatalogueCollectionModel,
   CategoryModel,
   CouponModel,
+  HeroSlideModel,
   InventoryBalanceModel,
   ProductMediaModel,
   ProductModel,
   ProductVariantModel,
   WarehouseModel,
 } from "../src/models";
+import { DEFAULT_HERO_SLIDES } from "../src/components/home/hero-defaults";
 import { CATALOG, careFor, type CatalogProduct } from "./catalog-data";
 
 const unseed = process.argv.includes("--unseed");
@@ -388,6 +390,21 @@ async function main() {
         );
     }
     images += await attachImages(p, product._id);
+  }
+  if ((await HeroSlideModel.countDocuments()) === 0) {
+    for (const [i, s] of DEFAULT_HERO_SLIDES.entries()) {
+      await HeroSlideModel.create({
+        imagePublicId: s.imagePublicId,
+        alt: s.alt,
+        eyebrow: s.eyebrow,
+        title: s.title,
+        subtitle: s.subtitle,
+        primaryCta: s.primaryCta,
+        secondaryCta: s.secondaryCta,
+        sortOrder: i,
+        status: "active",
+      });
+    }
   }
   console.log(
     `seeded ${cmsCategories.length} categories, ${cmsCollections.length} collections, ${CATALOG.length} products, ${variants} variants, ${images} product images`,
