@@ -4,10 +4,10 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 const ITEMS = [
   {
     quote:
-      "The Banarasi saree arrived beautifully packed and the zari work is even finer in person. I wore it to my cousin’s wedding and got compliments all evening.",
+      "The Anarkali arrived beautifully packed and the zari work is even finer in person. I wore it to my cousin’s wedding and got compliments all evening.",
     name: "Priya S.",
     city: "Jaipur",
-    item: "Noor-e-Zari Banarasi Silk Saree",
+    item: "Royal Aabha Embroidered Anarkali",
   },
   {
     quote:
@@ -18,10 +18,10 @@ const ITEMS = [
   },
   {
     quote:
-      "Ordered my sangeet lehenga made to measure. The team checked my measurements twice and the fit was perfect. Delivery was on the date they promised.",
+      "Ordered my sharara set for sangeet night and it exceeded expectations. The sequin border photographs beautifully and the fit was true to size.",
     name: "Meera K.",
     city: "Bengaluru",
-    item: "Saanvi Sequin Sangeet Lehenga",
+    item: "Rangoli Sharara Festive Set",
   },
 ];
 

@@ -11,9 +11,9 @@ import { formatINR } from "@/lib/money";
 import type { ProductListItem } from "@/modules/catalogue/types";
 
 const SUGGESTIONS = [
-  "Banarasi saree",
-  "Chikankari kurta set",
-  "Bridal lehenga",
+  "Chikankari kurti",
+  "3-piece suit set",
+  "Sharara set",
   "Anarkali",
   "Co-ord set",
   "Dupatta",
