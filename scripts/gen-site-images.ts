@@ -30,43 +30,74 @@ const single = (o: FigureOpts, w: number, h: number) => {
 };
 
 const jobs: Job[] = [
-  // Hero slides (16:9). The left third stays empty for the headline.
+  // Hero slides (16:9), one per shop category. The left third stays empty for the headline.
   {
     file: "hero-1",
     w: 1920,
     h: 1080,
-    bg: ["#193A56", "#315B82"],
+    bg: ["#DCEAF5", "#F1ECE2"],
     arch: true,
-    frame: true,
-    sun: "#C5A46D",
     figs: [
-      { o: fig("salwar", "#8E1B2C", "sequin", 4), x: 760, y: -40, s: 0.74 },
-      { o: fig("kurta", "#1F6B4A", "chikankari", 6), x: 1080, y: 10, s: 0.7 },
-      { o: fig("anarkali", "#C5A46D", "resham", 3), x: 1360, y: -10, s: 0.72 },
+      { o: fig("kurta", "#B5CFE4", "floral", 1), x: 800, y: -20, s: 0.76 },
+      { o: fig("kurta", "#E8B4B8", "floral", 5), x: 1180, y: 10, s: 0.72 },
+      { o: fig("kurta", "#F3EBDD", "chikankari", 7), x: 1480, y: -10, s: 0.7 },
     ],
   },
   {
     file: "hero-2",
     w: 1920,
     h: 1080,
-    bg: ["#DCEAF5", "#F6F1E6"],
+    bg: ["#F1ECE2", "#D6E3EE"],
     arch: true,
     figs: [
-      { o: fig("kurta", "#F3EBDD", "chikankari", 5), x: 820, y: -20, s: 0.74 },
-      { o: fig("coord", "#9FBCD6", "border", 2), x: 1180, y: -20, s: 0.74 },
-      { o: fig("salwar", "#E8B4B8", "floral", 7), x: 1480, y: 20, s: 0.68 },
+      { o: fig("coord", "#CDB78F", "border", 2), x: 860, y: -20, s: 0.76 },
+      { o: fig("coord", "#9FBCD6", "plain", 6), x: 1300, y: 10, s: 0.72 },
     ],
   },
   {
     file: "hero-3",
     w: 1920,
     h: 1080,
-    bg: ["#2a1f33", "#315B82"],
+    bg: ["#E9D9C2", "#DCEAF5"],
+    arch: true,
+    figs: [
+      { o: fig("kurta", "#2F4E7A", "print", 0), x: 800, y: -20, s: 0.76 },
+      { o: fig("kurta", "#D4A62A", "chikankari", 4), x: 1200, y: 10, s: 0.72 },
+      { o: fig("bottom", "#D8C7A8", "plain", 8), x: 1480, y: 10, s: 0.7 },
+    ],
+  },
+  {
+    file: "hero-4",
+    w: 1920,
+    h: 1080,
+    bg: ["#F1ECE2", "#E5ECF2"],
+    arch: true,
+    figs: [
+      { o: fig("kurta", "#F1E7D3", "plain", 5), x: 840, y: -20, s: 0.76 },
+      { o: fig("kurta", "#E8B4B8", "mirror", 9), x: 1260, y: 10, s: 0.72 },
+    ],
+  },
+  {
+    file: "hero-5",
+    w: 1920,
+    h: 1080,
+    bg: ["#F1ECE2", "#DCEAF5"],
+    arch: true,
+    figs: [
+      { o: fig("bottom", "#D8C7A8", "plain", 2), x: 820, y: -10, s: 0.74 },
+      { o: fig("bottom", "#1F6B4A", "plain", 7), x: 1240, y: -10, s: 0.74 },
+    ],
+  },
+  {
+    file: "hero-6",
+    w: 1920,
+    h: 1080,
+    bg: ["#2a3f57", "#193A56"],
     frame: true,
     sun: "#C5A46D",
     figs: [
-      { o: fig("anarkali", "#B8336A", "resham", 8), x: 840, y: -40, s: 0.76 },
-      { o: fig("dress", "#1B2A44", "zari", 9), x: 1260, y: -10, s: 0.74 },
+      { o: fig("salwar", "#762F3A", "sequin", 7), x: 800, y: -40, s: 0.76 },
+      { o: fig("anarkali", "#D4A62A", "zari", 4), x: 1240, y: -10, s: 0.74 },
     ],
   },
   // Category tiles (4:5)
