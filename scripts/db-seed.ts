@@ -113,12 +113,6 @@ const CATEGORY_PHOTOS: Record<string, string[]> = {
     "occasion-festive.jpg",
     "social-f.jpg",
   ],
-  "fusion-ethnic-wear": [
-    "cat-fusion-ethnic-wear.jpg",
-    "occasion-party.jpg",
-    "social-e.jpg",
-  ],
-  dupattas: ["cat-dupattas.jpg", "social-e.jpg", "occasion-festive.jpg"],
 };
 
 const photoBufCache = new Map<string, Buffer>();
@@ -259,6 +253,12 @@ async function main() {
       { upsert: true, returnDocument: "after" },
     );
     catIds.set(c.slug, doc._id);
+  }
+  const removedCategories = await CategoryModel.deleteMany({
+    slug: { $nin: cmsCategories.map((c) => c.slug) },
+  });
+  if (removedCategories.deletedCount) {
+    console.log(`removed ${removedCategories.deletedCount} stale categories`);
   }
   for (const [i, c] of cmsCollections.entries()) {
     await CatalogueCollectionModel.findOneAndUpdate(

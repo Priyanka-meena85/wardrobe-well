@@ -9,8 +9,6 @@ const CATEGORIES = [
   { label: "Kurtis", slug: "kurtis-tunics", image: "/images/site/cat-kurtis-tunics.jpg" },
   { label: "Bottom Wear", slug: "bottom-wear", image: "/images/site/cat-bottom-wear.jpg" },
   { label: "Festive Wear", slug: "festive-occasion-wear", image: "/images/site/cat-festive-occasion-wear.jpg" },
-  { label: "Fusion Wear", slug: "fusion-ethnic-wear", image: "/images/site/cat-fusion-ethnic-wear.jpg" },
-  { label: "Dupattas", slug: "dupattas", image: "/images/site/cat-dupattas.jpg" },
 ] as const;
 
 /** Quick visual jump into the catalogue's main categories, shown above the shop toolbar. */

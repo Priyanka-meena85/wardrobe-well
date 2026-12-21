@@ -41,8 +41,6 @@ export const shopCategories: NavItem[] = [
   { label: "Kurtis & Tunics", href: "/category/kurtis-tunics" },
   { label: "Bottom Wear", href: "/category/bottom-wear" },
   { label: "Festive & Occasion Wear", href: "/category/festive-occasion-wear" },
-  { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
-  { label: "Dupattas", href: "/category/dupattas" },
   { label: "Sale", href: "/shop?onSale=1" },
 ];
 
@@ -89,9 +87,7 @@ export const megaMenu: { title: string; items: NavItem[] }[] = [
     title: "Shop",
     items: [
       { label: "2-Piece Suit Sets", href: "/category/2-piece-suit-sets" },
-      { label: "Fusion Ethnic Wear", href: "/category/fusion-ethnic-wear" },
       { label: "Bottom Wear", href: "/category/bottom-wear" },
-      { label: "Dupattas", href: "/category/dupattas" },
     ],
   },
   {

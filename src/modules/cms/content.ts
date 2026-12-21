@@ -26,19 +26,6 @@ export const categories: CategoryContent[] = [
     },
   },
   {
-    slug: "2-piece-suit-sets",
-    name: "2-Piece Suit Sets",
-    tagline: "Everyday, elevated",
-    intro:
-      "Kurta-and-pant, kurta-and-palazzo and kurta-and-skirt sets built for daily wear without the extra layer.",
-    subcategories: ["Kurta + Pant", "Kurta + Palazzo", "Kurta + Skirt", "Daily wear sets"],
-    seo: {
-      title: "2-Piece Suit Sets",
-      description:
-        "Shop 2-piece kurta sets in cotton and silk blends, paired with pants, palazzos or skirts.",
-    },
-  },
-  {
     slug: "ethnic-coord-sets",
     name: "Ethnic Co-ord Sets",
     tagline: "Matched, modern, effortless",
@@ -55,6 +42,19 @@ export const categories: CategoryContent[] = [
       title: "Ethnic Co-ord Sets",
       description:
         "Ethnic co-ord sets in cotton, Chanderi and printed weaves: polished, comfortable and easy to style.",
+    },
+  },
+  {
+    slug: "2-piece-suit-sets",
+    name: "2-Piece Suit Sets",
+    tagline: "Everyday, elevated",
+    intro:
+      "Kurta-and-pant, kurta-and-palazzo and kurta-and-skirt sets built for daily wear without the extra layer.",
+    subcategories: ["Kurta + Pant", "Kurta + Palazzo", "Kurta + Skirt", "Daily wear sets"],
+    seo: {
+      title: "2-Piece Suit Sets",
+      description:
+        "Shop 2-piece kurta sets in cotton and silk blends, paired with pants, palazzos or skirts.",
     },
   },
   {
@@ -93,43 +93,6 @@ export const categories: CategoryContent[] = [
       title: "Festive & Occasion Wear",
       description:
         "Festive and occasion ethnic wear: sharara sets, gharara sets, Anarkali sets and party wear suits.",
-    },
-  },
-  {
-    slug: "dupattas",
-    name: "Dupattas",
-    tagline: "The finishing touch",
-    intro:
-      "Cotton, chiffon, Chanderi and organza dupattas that lift a plain suit into an occasion outfit.",
-    subcategories: [
-      "Cotton dupattas",
-      "Chiffon dupattas",
-      "Chanderi dupattas",
-      "Organza dupattas",
-      "Printed dupattas",
-    ],
-    seo: {
-      title: "Dupattas",
-      description:
-        "Cotton, chiffon, Chanderi and organza dupattas to complete any ethnic outfit.",
-    },
-  },
-  {
-    slug: "fusion-ethnic-wear",
-    name: "Fusion Ethnic Wear",
-    tagline: "Heritage, cut differently",
-    intro:
-      "Kurta-with-jacket sets, cape-style outfits and indo-western dresses that carry Indian weaves into contemporary silhouettes.",
-    subcategories: [
-      "Kurta with jacket sets",
-      "Dhoti pant sets",
-      "Indo-western sets",
-      "Cape-style outfits",
-    ],
-    seo: {
-      title: "Fusion Ethnic Wear",
-      description:
-        "Fusion ethnic wear: jacket sets, cape-style outfits and indo-western dresses at HOUSE OF D'SEEHRA.",
     },
   },
 ];

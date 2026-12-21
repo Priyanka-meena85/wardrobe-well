@@ -16,7 +16,7 @@ const SUGGESTIONS = [
   "Sharara set",
   "Anarkali",
   "Co-ord set",
-  "Dupatta",
+  "Palazzo",
 ];
 
 const RECENT_KEY = "ww_recent_searches";

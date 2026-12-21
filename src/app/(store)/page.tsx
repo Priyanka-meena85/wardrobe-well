@@ -25,7 +25,7 @@ const homeCategories = [
   { slug: "ethnic-coord-sets", name: "Co-ord Sets", note: "Matched, modern" },
   { slug: "kurtis-tunics", name: "Kurtis", note: "Effortless everyday craft" },
   { slug: "festive-occasion-wear", name: "Festive Wear", note: "Made for celebrations" },
-  { slug: "fusion-ethnic-wear", name: "Fusion Wear", note: "Heritage, cut differently" },
+  { slug: "bottom-wear", name: "Bottom Wear", note: "Paired with precision" },
 ];
 
 const occasionImages: Record<string, { src: string; note: string }> = {

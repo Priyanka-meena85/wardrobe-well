@@ -77,8 +77,6 @@ const jobs: Job[] = [
     ["kurtis-tunics", fig("kurta", "#F1E7D3", "plain", 5), ["#F1ECE2", "#E5ECF2"]],
     ["bottom-wear", fig("bottom", "#D8C7A8", "plain", 2), ["#F1ECE2", "#DCEAF5"]],
     ["festive-occasion-wear", fig("salwar", "#762F3A", "sequin", 7), ["#2a3f57", "#193A56"]],
-    ["fusion-ethnic-wear", fig("dress", "#1B2A44", "zari", 9), ["#2a3f57", "#193A56"]],
-    ["dupattas", fig("dupatta", "#C5A46D", "brocade", 3), ["#F1ECE2", "#E9D9C2"]],
   ].map(([n, o, bg]) => ({
     file: `cat-${n}`,
     w: 800,
