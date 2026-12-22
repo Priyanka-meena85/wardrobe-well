@@ -12,6 +12,8 @@ export const siteConfig = {
   currency: "INR",
   supportEmail: "care@houseofdseehra.in",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919800000000",
+  /** Digits only, no "+". Used by the mobile sticky "Call Now" button. */
+  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? "919800000000",
   announcement: "Complimentary shipping across India on orders above ₹2,999",
   /** Rotating announcement bar messages. Keep offers factual: update when a real offer ends. */
   announcements: [

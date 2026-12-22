@@ -3,6 +3,7 @@ import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { MobileStickyCta } from "@/components/layout/mobile-sticky-cta";
 
 export default function StoreLayout({ children }: LayoutProps<"/">) {
   return (
@@ -19,8 +20,10 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <div className="h-14 sm:hidden" aria-hidden />
       <WhatsAppButton />
       <BackToTop />
+      <MobileStickyCta />
     </>
   );
 }
